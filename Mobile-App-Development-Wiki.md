@@ -7,6 +7,7 @@
 - Alejandra Bravo - 201613222 - a.bravo@uniandes.edu.co
 - Pablo Martinez Marquez - 202122937 - p.martinezm2@uniandes.edu.co
 - Juan Diego Sarmiento Sanchez - 202121484 - j.sarmientos@uniandes.edu.co
+- Santiago Castro Duque - 202122158 - s.castrod@uniandes.edu.co
 
 ---
 
