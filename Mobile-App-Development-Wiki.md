@@ -12,7 +12,7 @@
 
 ## Index:
 
-[Week 2 - MS2](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Mobile-App-Development-Wiki/_edit#ms2)
+[Week 2 - MS2](#ms2)
 
 # MS2 
 
