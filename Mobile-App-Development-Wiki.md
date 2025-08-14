@@ -39,7 +39,7 @@
 
 https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
-### Mariana Lozano interview - Problem 4
+
 
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
@@ -70,7 +70,7 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
 |-------------|-----------|----------|----------|----------|
-|             |           |          |          |          |
+|4|People keep unused clothes at home, throw them away or give them informally instead of using official donation channels.|Sort and store clothes temporarily, then give them directly to acquaintances or workers.|Limited otr not at all knowledge of official donation points, concerns about waste, and desire for convenience.|Urban residents with busy schedules, limited space, and access to mobile technology.|
 
 ---
 
@@ -90,6 +90,7 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 ### Mariana Lozano Interview - Problem 4
 
 
+[transcript for clothes interview by Mariana Lozano.pdf](https://github.com/user-attachments/files/21778189/transcript.for.clothes.interview.by.Mariana.Lozano.pdf)
 
 
 
