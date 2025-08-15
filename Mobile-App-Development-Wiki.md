@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 ### Pablo Martinez Interview - Problem 3
 
 
-https://github.com/user-attachments/assets/36c36f67-703b-4ef4-b8d8-6becb67384cf
+https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
 
 
