@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
 |-------------|-----------|----------|----------|----------|
-|         1      |    A person that has experienced delays and shortages when they are claiming their medical prescriptions.      |   By having to wait in long lines at the distribution center, sometimes returning multiple times because the medicine is out of stock.       | The amount of medications is not enough for the high demand; the distribution centers are always packed with people. There's few distribution centers for the amount of people that require medication and are affiliated to the EPS          | A patient who relies on EPS-affiliated pharmacies such as Cruz Verde or Audifarma to recieve their prescription         |
+|         1      |    Frequent delays and shortages in the distribution process of prescribed medications at EPS-affiliated pharmacies.    |   By having to wait in long lines at the distribution center, sometimes returning multiple times because the medicine is out of stock.       | The amount of medications is not enough for the high demand; the distribution centers are always packed with people. There's few distribution centers for the amount of people that require medication and are affiliated to the EPS          | A patient who relies on EPS-affiliated pharmacies such as Cruz Verde or Audifarma to recieve their prescription         |
 
 ---
 
