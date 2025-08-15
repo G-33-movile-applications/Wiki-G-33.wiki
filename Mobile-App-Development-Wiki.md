@@ -94,7 +94,10 @@ https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
 [transcript for clothes interview by Mariana Lozano.pdf](https://github.com/user-attachments/files/21778189/transcript.for.clothes.interview.by.Mariana.Lozano.pdf)
 
-Audio summary of this interview 
+#### Audio summary of this interview
+
+https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
+
 
 
 
