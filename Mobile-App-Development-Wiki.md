@@ -87,6 +87,7 @@ https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 |-------------|-----------|----------|----------|----------|
 | 3 | High difficulty when finding nearby, affordable, and varied vegetarian, vegan, and eco-friendly dining options, also uncertainty about which dishes are truly sustainable. | Relies on word-of-mouth, social media (TikTok), and manual menu checks to identify possible restaurants. | There are limited number of dedicated venues, lack of clear sustainability labeling, transportation constraints, and need to manage  student budget. | Urban vegetarians/vegans and eco-conscious eaters in Bogotá seeking convenient, trustworthy, and affordable food choices. |
 
+---
 
 ### Mariana Lozano Interview - Problem 4
 
