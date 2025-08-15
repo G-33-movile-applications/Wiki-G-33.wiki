@@ -134,6 +134,10 @@ https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
 ---
 
+## Brainstorm
+
+---
+
 ## Application Features
 
 | #  | Feature | Description |
