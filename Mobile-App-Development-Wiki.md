@@ -120,9 +120,12 @@ https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
 ### Journey Map - Problem #1:
 
-<img width="841" height="754" alt="Journey Map1" src="https://github.com/user-attachments/assets/8dee1de6-51f5-473d-aedc-6971a9423f39" />
+<img width="841" height="754" alt="Journey Map 1" src="https://github.com/user-attachments/assets/8dee1de6-51f5-473d-aedc-6971a9423f39" />
 
 
 ---
 
 ### Journey Map - Problem #4:
+
+<img width="833" height="748" alt="Joruney Map 2" src="https://github.com/user-attachments/assets/447ffbc6-91cb-47dd-8619-57b007c7b290" />
+
