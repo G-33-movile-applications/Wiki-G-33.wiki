@@ -131,3 +131,16 @@ https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
 <img width="833" height="748" alt="Joruney Map 2" src="https://github.com/user-attachments/assets/447ffbc6-91cb-47dd-8619-57b007c7b290" />
 
+## Application Features
+
+| #  | Feature | Description |
+|----|---------|-------------|
+| 1  | **Login** | Allows users to access the application using their registered credentials. |
+| 2  | **User Registration** | Process for creating new accounts by providing the required personal information. |
+| 3  | **Profile Management** | View and edit personal and contact information. |
+| 4  | **Authorizations** | Manage and verify medical authorizations required for certain acces to medicines. |
+| 5  | **Home Delivery Request** | Request the delivery of medicines or supplies to a registered address. |
+| 6  | **Pickup Request** | Schedule the pickup of medicines at a  registered physical location. |
+| 7  | **Medical Prescription History** | Record of past prescriptions, including medication details and dates. |
+| 8  | **Pharmacy Availability Check** | View the availability of medicines in partnered pharmacies. |
+| 9  | **Distribution Points Visualization ** | Interactive map or list showing available distribution points and their updated status. |
