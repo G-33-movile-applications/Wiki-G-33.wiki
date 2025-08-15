@@ -146,6 +146,23 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ## Brainstorm
 
+The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. For example, in the interview with Santiago Cabra, the main pain point identified was the frequent delays and shortages at EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients described long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment.
+
+When we analyzed the journey map, we observed this problem in multiple stages of the patient experience. The stages of Waiting in Line, Stock Verification, and Out of Stock Situation were especially critical — patients’ feelings shifted from hopeful or neutral to anxious, frustrated, and in some cases very hopeless. The Needs and Potential Opportunities for Improvement sections of the journey map gave us guidance when designing the various solutions to these pain points:
+
+- **Real-time inventory visibility** before visiting the pharmacy to prevent wasted trips.  
+- **Automatic alerts** when stock is replenished and alternative medicine suggestions if the original is unavailable.  
+- **Faster service** through digital appointment scheduling or virtual queues.  
+- **Delivery or multiple pickup points** to avoid congestion at main distribution centers.  
+
+These insights directly shaped several of the final solutions included in the initial prototype:
+
+- **Medicines in Prescription** and **Medicine Detail** solutions were designed to show clear stock availability, dosage, and alternative options in case of shortages.  
+- **Map** and **Store Inventory** solutions allow patients to locate the nearest branch with stock in real time.  
+- **Delivery** and **Pickup Scheduling** solutions address the need to reduce waiting time and travel burden.  
+- **Upload Prescription** and **Prescription History** solutions streamline documentation and give patients better visibility into their treatment timeline.  
+
+
 ---
 
 ## Application Features
