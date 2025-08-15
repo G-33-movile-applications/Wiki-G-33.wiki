@@ -78,8 +78,14 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
 ### Pablo Martinez Interview - Problem 3
 
-
+#### Audio of the interview
 https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
+
+#### Audio summary of the interview
+
+
+https://github.com/user-attachments/assets/1845d1dd-4de4-414d-8765-e0341baa460e
+
 
 
 
