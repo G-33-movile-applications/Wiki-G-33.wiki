@@ -64,13 +64,15 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 ### Santiago Castro Interview - Problem 2
 
 
+[transcriptRallySantiago.pdf](https://github.com/user-attachments/files/21782982/transcriptRallySantiago.pdf)
+
 
 
 
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
 |-------------|-----------|----------|----------|----------|
-|             |           |          |          |          |
+|      2       | There is no unified platform for rally drivers and enthusiasts to organize, visualize, and coordinate rally events in Colombia, preserving both the competitive and community spirit of the sport. | By creating a mobile application that integrates GPS navigation, car telemetry, route information, and a social community space where drivers can connect, share experiences, and keep track of events and rankings. | To revive the sense of camaraderie and accessibility from the golden years of Colombian rally racing, while improving safety, performance, and engagement through modern technology. This would help both veteran drivers and new generations participate more easily and safely. | - Primary users: Rally drivers, co-drivers, and rally teams in Colombia. - Secondary users: Rally fans, event organizers, and motorsport communities.                                       - Stakeholders: Motorsport associations, sponsors, and technology partners. |
 
 ---
 
