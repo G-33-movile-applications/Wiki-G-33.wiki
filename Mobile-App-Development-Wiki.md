@@ -146,7 +146,7 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ## Brainstorm
 
-The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. For example, in the interview with Santiago Cabra, the main pain point identified was the frequent delays and shortages at EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients described long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment.
+The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. In the interview done by Santiago Cabra, the main pain point identified were the frequent delays and shortages of medicine at the different EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients constantly describe long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment.
 
 When we analyzed the journey map, we observed this problem in multiple stages of the patient experience. The stages of Waiting in Line, Stock Verification, and Out of Stock Situation were especially critical. In the diagram the patients feelings shifted from hopeful or neutral to anxious, frustrated. The Needs and Potential Opportunities for Improvement sections of the journey map gave us guidance when designing the various solutions to these pain points:
 
