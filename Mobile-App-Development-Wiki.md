@@ -49,15 +49,17 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 ---
 
 ### Juan Sarmiento Interview - Problem 1
-
-
-
-
+---
+### Script for the interview (translated)
+[Interview_Juan_Diego_Sarmiento_1_medicament.pdf](https://github.com/user-attachments/files/21807824/Interview_Juan_Diego_Sarmiento_1_medicament.pdf)
+---
 
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
 |-------------|-----------|----------|----------|----------|
-|             |           |          |          |          |
+| 1           | There is an issue with the delivery of essential medicines | Since these medicines are mandatory for her health, she must buy them from different pharmacies, spending more money and wasting much more time | Because there is no availability or there are significant delays in the delivery of medicines, she must find another solution, as they are necessary for her treatment | In general, people who need any medicine prescribed by their EPS, some of whom may have more urgent needs regarding these medicines |
+
+
 
 ---
 
