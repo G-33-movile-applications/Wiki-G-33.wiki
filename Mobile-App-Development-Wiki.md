@@ -153,7 +153,7 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ---
 # Problem Selected 
-**Problem 1:  _Delays and Shortages in the Availability of Medications at EPS-affiliated Dispensing Centers_ | _Patients frequently face delays or are unable to obtain prescribed medications at EPS-associated dispensing centers, such as Cruz Verde and Audifarma, due to supply chain issues, stock mismanagement, and a lack of real-time inventory tracking across branches._ ** 
+**Problem 1**:  _Delays and Shortages in the Availability of Medications at EPS-affiliated Dispensing Centers_ | _Patients frequently face delays or are unable to obtain prescribed medications at EPS-associated dispensing centers, such as Cruz Verde and Audifarma, due to supply chain issues, stock mismanagement, and a lack of real-time inventory tracking across branches._  
 ## Brainstorm
 
 The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. In the interview done by Santiago Cabra, the main pain point identified were the frequent delays and shortages of medicine at the different EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients constantly describe long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment.
