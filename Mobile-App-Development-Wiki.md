@@ -36,9 +36,13 @@
 
 ### Santiago Cabra Interview - Problem 1
 
+#### Audio of the Interview
 
 https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
+#### Summary of the Interview
+
+https://github.com/user-attachments/assets/fb9860ef-89f8-4ff8-899b-80f674e45eef
 
 
 
