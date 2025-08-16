@@ -173,6 +173,8 @@ These insights directly shaped several of the final solutions included in the in
 - **Delivery** and **Pickup Scheduling** solutions address the need to reduce waiting time and travel burden.  
 - **Upload Prescription** and **Prescription History** solutions streamline documentation and give patients better visibility into their treatment timeline.  
 
+### General ideas 
+<img width="1241" height="685" alt="image" src="https://github.com/user-attachments/assets/e971bab9-a93b-4d5d-9939-2468012d3f18" />
 
 ---
 
