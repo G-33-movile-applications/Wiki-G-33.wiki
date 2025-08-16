@@ -114,9 +114,11 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ### Alejandra Bravo Interview - Problem 4
 
+#### Audio interview
 [2025-08-15 19-35-09.mp3](https://github.com/user-attachments/files/21805004/2025-08-15.19-35-09.mp3)
 
-
+#### Audio summary of this interview
+[WhatsApp-Ptt-2025-08-15-at-8.18.44-PM.mp3](https://github.com/user-attachments/files/21805651/WhatsApp-Ptt-2025-08-15-at-8.18.44-PM.mp3)
 
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
