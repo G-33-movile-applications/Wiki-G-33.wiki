@@ -52,6 +52,10 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 ---
 ### Script for the interview (translated)
 [Interview_Juan_Diego_Sarmiento_1_medicament.pdf](https://github.com/user-attachments/files/21807824/Interview_Juan_Diego_Sarmiento_1_medicament.pdf)
+### Interview Summary
+https://github.com/user-attachments/assets/d2b4c591-54b3-4aee-b45b-2f8f1a1140ee
+
+
 ---
 
 
