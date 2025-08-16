@@ -67,6 +67,7 @@ https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 [transcriptRallySantiago.pdf](https://github.com/user-attachments/files/21782982/transcriptRallySantiago.pdf)
 
 
+https://github.com/user-attachments/assets/1b6ade0f-78b9-4d69-abd3-f73a14519355
 
 
 
