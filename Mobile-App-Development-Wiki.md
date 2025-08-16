@@ -153,17 +153,18 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ---
 # Problem Selected 
-**Problem 1**:  _Delays and Shortages in the Availability of Medications at EPS-affiliated Dispensing Centers_ | _Patients frequently face delays or are unable to obtain prescribed medications at EPS-associated dispensing centers, such as Cruz Verde and Audifarma, due to supply chain issues, stock mismanagement, and a lack of real-time inventory tracking across branches._  
+**Problem 1**:  _Delays and Shortages in the Availability of Medications at EPS-affiliated Dispensing Centers_
+ 
 ## Brainstorm
 
-The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. In the interview done by Santiago Cabra, the main pain point identified were the frequent delays and shortages of medicine at the different EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients constantly describe long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment.
+The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. In the interview done by Santiago Cabra, the main pain point identified were the frequent delays and shortages of medicine at the different EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients constantly describe long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment. This problem was also addressed in the interview conducted by Juan Diego Sarmiento, in which the required medicine was often unavailable, causing a major inconvenience since it must be taken. As a result, it had to be purchased in another pharmacy outside the EPS. 
 
 When we analyzed the journey map, we observed this problem in multiple stages of the patient experience. The stages of Waiting in Line, Stock Verification, and Out of Stock Situation were especially critical. In the diagram the patients feelings shifted from hopeful or neutral to anxious, frustrated. The Needs and Potential Opportunities for Improvement sections of the journey map gave us guidance when designing the various solutions to these pain points:
 
 - **Real-time inventory visibility** before visiting the pharmacy to prevent wasted trips.  
 - **Automatic alerts** when stock is replenished and alternative medicine suggestions if the original is unavailable.  
 - **Faster service** through digital appointment scheduling or virtual queues.  
-- **Delivery or multiple pickup points** to avoid congestion at main distribution centers.  
+- **Delivery or multiple pickup points** to avoid congestion at main distribution centers and to increase the probability for the user to find the medicine.  
 
 These insights directly shaped several of the final solutions included in the initial prototype:
 
@@ -175,8 +176,9 @@ These insights directly shaped several of the final solutions included in the in
 
 ---
 
+ 
 ## Application Features
-
+From the brainstorming, the following features have been decided.
 | #  | Feature | Description |
 |----|---------|-------------|
 | 1  | **Login** | Allows users to access the application using their registered credentials. |
