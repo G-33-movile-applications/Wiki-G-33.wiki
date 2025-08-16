@@ -197,3 +197,9 @@ From the brainstorming, the following features have been decided.
 
 [Figma Prototype](https://www.figma.com/design/VpXzSwzsIEA3VW3w8l3Eqe/Mobile-App-Prototype?node-id=0-1&p=f&t=GWvx8Z5EdgMGJ4mv-0)
 
+### Video
+
+
+https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
+
+
