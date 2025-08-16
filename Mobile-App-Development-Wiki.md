@@ -192,3 +192,8 @@ From the brainstorming, the following features have been decided.
 | 7  | **Medical Prescription History** | Record of past prescriptions, including medication details and dates. |
 | 8  | **Pharmacy Availability Check** | View the availability of medicines in partnered pharmacies. |
 | 9  | **Distribution Points Visualization** | Interactive map or list showing available distribution points and their updated status. |
+
+## Prototype
+
+[Figma Prototype](https://www.figma.com/design/VpXzSwzsIEA3VW3w8l3Eqe/Mobile-App-Prototype?node-id=0-1&p=f&t=GWvx8Z5EdgMGJ4mv-0)
+
