@@ -114,14 +114,14 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ### Alejandra Bravo Interview - Problem 4
 
-
+[2025-08-15 19-35-09.mp3](https://github.com/user-attachments/files/21805004/2025-08-15.19-35-09.mp3)
 
 
 
 
 | **Problem** | **What?** | **How?** | **Why?** | **Who?** |
 |-------------|-----------|----------|----------|----------|
-|             |           |          |          |          |
+|4|People have unused clothes that are taking space due to the lack of information regarding where to donate them or swap them to give them a better use|Giving them to acquaintances that either work for them or family members|Not enough information regarding donation spots or being able to check what clothes are available either to be sold second-handed or swapped|Urban working people with limited time to either drop the clothes or do a proper research regarding swapping/donating spots or second-handed stores|
 
 ---
 
