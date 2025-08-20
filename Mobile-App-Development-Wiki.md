@@ -17,6 +17,8 @@
 
 [Week 3 - MS3](#ms3)
 
+---
+
 # MS2 
 
 ---
@@ -215,5 +217,13 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 ---
 
 # MS3
+
+---
+
+## Emphaty Maps
+
+---
+
+## Personas
 
 
