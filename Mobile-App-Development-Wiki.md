@@ -222,6 +222,9 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ## Emphaty Maps
 
+<img width="610" height="833" alt="image" src="https://github.com/user-attachments/assets/e0fec518-47a3-4bd5-bc98-cde938b3c5ba" />
+
+
 ---
 
 ## Personas
