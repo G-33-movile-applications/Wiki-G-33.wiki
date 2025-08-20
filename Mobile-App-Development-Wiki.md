@@ -15,6 +15,8 @@
 
 [Week 2 - MS2](#ms2)
 
+[Week 3 - MS3](#ms3)
+
 # MS2 
 
 ---
@@ -208,7 +210,10 @@ From the brainstorming, the following features have been decided.
 
 ### Video
 
-
 https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
+
+---
+
+# MS3
 
 
