@@ -40,7 +40,7 @@
 
 https://github.com/user-attachments/assets/43352d2a-5f63-4d3c-bfd8-a880b54525f5
 
-#### Summary of the Interview
+#### Audio summary of the Interview
 
 https://github.com/user-attachments/assets/fb9860ef-89f8-4ff8-899b-80f674e45eef
 
@@ -54,9 +54,11 @@ https://github.com/user-attachments/assets/fb9860ef-89f8-4ff8-899b-80f674e45eef
 
 ### Juan Sarmiento Interview - Problem 1
 ---
-### Script for the interview (translated)
+
+#### Script for the interview (translated)
 [Interview_Juan_Diego_Sarmiento_1_medicament.pdf](https://github.com/user-attachments/files/21807824/Interview_Juan_Diego_Sarmiento_1_medicament.pdf)
-### Interview Summary
+
+#### Summary of the Interview
 https://github.com/user-attachments/assets/d2b4c591-54b3-4aee-b45b-2f8f1a1140ee
 
 
@@ -73,9 +75,11 @@ https://github.com/user-attachments/assets/d2b4c591-54b3-4aee-b45b-2f8f1a1140ee
 
 ### Santiago Castro Interview - Problem 2
 
+#### Script for the interview (translated)
 
 [transcriptRallySantiago.pdf](https://github.com/user-attachments/files/21782982/transcriptRallySantiago.pdf)
 
+#### Audio of the Interview
 
 https://github.com/user-attachments/assets/1b6ade0f-78b9-4d69-abd3-f73a14519355
 
@@ -90,10 +94,10 @@ https://github.com/user-attachments/assets/1b6ade0f-78b9-4d69-abd3-f73a14519355
 ### Pablo Martinez Interview - Problem 3
 
 #### Audio of the interview
+
 https://github.com/user-attachments/assets/1c0c5ada-0632-4e83-8376-1d0c94bf7a67
 
-#### Audio summary of the interview
-
+#### Audio summary of the Interview
 
 https://github.com/user-attachments/assets/1845d1dd-4de4-414d-8765-e0341baa460e
 
@@ -108,6 +112,7 @@ https://github.com/user-attachments/assets/1845d1dd-4de4-414d-8765-e0341baa460e
 
 ### Mariana Lozano Interview - Problem 4
 
+#### Script for the interview (translated)
 
 [transcript for clothes interview by Mariana Lozano.pdf](https://github.com/user-attachments/files/21778189/transcript.for.clothes.interview.by.Mariana.Lozano.pdf)
 
@@ -125,10 +130,10 @@ https://github.com/user-attachments/assets/5419ce2f-4e6e-4f89-bd86-7b3a181afce0
 
 ### Alejandra Bravo Interview - Problem 4
 
-#### Audio interview
+#### Audio of the Interview
 [2025-08-15 19-35-09.mp3](https://github.com/user-attachments/files/21805004/2025-08-15.19-35-09.mp3)
 
-#### Audio summary of this interview
+#### Audio summary of the Interview
 [WhatsApp-Ptt-2025-08-15-at-8.18.44-PM.mp3](https://github.com/user-attachments/files/21805651/WhatsApp-Ptt-2025-08-15-at-8.18.44-PM.mp3)
 
 
