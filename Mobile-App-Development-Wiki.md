@@ -224,9 +224,16 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 <img width="610" height="833" alt="image" src="https://github.com/user-attachments/assets/e0fec518-47a3-4bd5-bc98-cde938b3c5ba" />
 
+---
+
+<img width="812" height="836" alt="image" src="https://github.com/user-attachments/assets/c3625a64-f035-4c0f-b9da-4109ccd6a77f" />
 
 ---
 
 ## Personas
+
+![persona_profile](https://github.com/user-attachments/assets/79bd11fd-e4ce-4403-91c5-3f7f46ba404d)
+
+
 
 
