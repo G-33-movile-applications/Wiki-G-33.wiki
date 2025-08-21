@@ -230,7 +230,7 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ---
 
-## Personas
+## Persona's Profile
 
 ![persona_profile](https://github.com/user-attachments/assets/79bd11fd-e4ce-4403-91c5-3f7f46ba404d)
 
