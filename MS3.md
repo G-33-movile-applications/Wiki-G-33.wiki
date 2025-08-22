@@ -9,7 +9,7 @@
 <hr style="border: none; border-top: 1px dashed #de2;">
 <img width="1012" height="1100" alt="Empathy map 4 group 33" src="https://github.com/user-attachments/assets/6a2b6213-7872-428c-8e8f-ddacbdc592f2" />
 <hr style="border: none; border-top: 1px dashed #de2;">
-<img width="1012" height="1100" alt="image" src="https://github.com/user-attachments/assets/eb014fb5-7666-4614-8216-0cc4d7319942" />
+<img width="3256" height="4028" alt="Empathy map 2ç group 33" src="https://github.com/user-attachments/assets/5613b9be-8873-48d5-9739-0f4b2f9917fa" />
 <hr style="border: none; border-top: 1px dashed #de2;">
 <img width="1012" height="1110" alt="Captura de pantalla 2025-08-22 095023" src="https://github.com/user-attachments/assets/a85db25d-2cc6-465e-a3b6-71dc3b2e8fca" />
 
