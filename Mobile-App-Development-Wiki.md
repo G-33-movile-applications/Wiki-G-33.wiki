@@ -222,15 +222,15 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ## Emphaty Maps
 
-<img width="812" height="900" alt="Empathy map 1 group 33" src="https://github.com/user-attachments/assets/1d23266d-1486-4b6e-b4ef-31bd14bac5dd" />
+<img width="812" height="1100" alt="Empathy map 1 group 33" src="https://github.com/user-attachments/assets/1d23266d-1486-4b6e-b4ef-31bd14bac5dd" />
 
 <hr style="border: none; border-top: 1px dashed #de2;">
 
-<img width="812" height="900" alt="image" src="https://github.com/user-attachments/assets/c3625a64-f035-4c0f-b9da-4109ccd6a77f" />
+<img width="812" height="1100" alt="image" src="https://github.com/user-attachments/assets/c3625a64-f035-4c0f-b9da-4109ccd6a77f" />
 
 <hr style="border: none; border-top: 1px dashed #de2;">
 
-<img width="812" height="900" alt="Empathy map 2ç group 33" src="https://github.com/user-attachments/assets/befa444d-c4ed-4427-8a24-0752cede0533" />
+<img width="812" height="1100" alt="Empathy map 2ç group 33" src="https://github.com/user-attachments/assets/befa444d-c4ed-4427-8a24-0752cede0533" />
 
 
 ---
