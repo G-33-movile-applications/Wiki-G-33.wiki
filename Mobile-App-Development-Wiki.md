@@ -239,5 +239,8 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ![Persona Profile 1 g33](https://github.com/user-attachments/assets/8e6a5a4e-3d56-4706-bf49-b5094124e584)
 
+![PersonaAndres](https://github.com/user-attachments/assets/209555a3-898d-44a5-959d-7656bca51e31)
+
+
 
 
