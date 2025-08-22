@@ -8,6 +8,7 @@ To select our final idea, we followed a process that combined divergence and con
 * Convergence: After gathering this information, we compared the four alternatives based on the we evidence collected. The interviews showed us that our initial assumpsion were correct, then the journey maps we made were especially helpful, because they showed us where the pain points were most critical. We noticed that the problem of delays and shortages of medications in EPS dispensing centers had the highest impact on people’s health and daily lives. With the impact of the interviews and the Journey Maps we decided for it , a issue that was both urgent and recurrent, affecting a wide population.
 
 Finally, using these techniques, we decided to converge on Problem 1 (medications) as our semester project, since it combined a significant social impact, clear pain points, and strong validation from our user research.
+
 ---
 
 ## Emphaty Maps
