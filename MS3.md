@@ -20,6 +20,7 @@ These insights directly shaped several of the final solutions included in the in
 
 ### General ideas 
 <img width="1241" height="685" alt="image" src="https://github.com/user-attachments/assets/e971bab9-a93b-4d5d-9939-2468012d3f18" />
+
 ---
 ## Decision Process
 
