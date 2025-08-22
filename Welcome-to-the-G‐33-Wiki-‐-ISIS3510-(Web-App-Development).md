@@ -1,4 +1,4 @@
-# Welcome to the G-33 Wiki - ISIS3510 (Web App Development)
+
 
 ## Group Members:
 
