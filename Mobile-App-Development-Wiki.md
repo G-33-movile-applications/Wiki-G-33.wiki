@@ -232,7 +232,7 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ![persona_profile](https://github.com/user-attachments/assets/79bd11fd-e4ce-4403-91c5-3f7f46ba404d)
 
-<hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;">
+<hr style="border: none; border-top: 1px dashed #ddd;">
 
 ![Persona Profile 1 g33](https://github.com/user-attachments/assets/8e6a5a4e-3d56-4706-bf49-b5094124e584)
 
