@@ -1,4 +1,13 @@
+---
+## Decision Process
 
+To select our final idea, we followed a process that combined divergence and convergence strategies, as taught in class.
+
+* Divergence: At the beginning, we generated and explored several problem ideas (medication shortages, rally event management, specialized food services, and second-hand clothing platforms). To better understand each one, we applied techniques such as interviews with potential users and the creation of customer journey maps for the most interesting ideas in our perspective. This allowed us to capture a wide range of insights about the needs, frustrations, and opportunities linked to each problem.
+
+* Convergence: After gathering this information, we compared the four alternatives based on the we evidence collected. The interviews showed us that our initial assumpsion were correct, then the journey maps we made were especially helpful, because they showed us where the pain points were most critical. We noticed that the problem of delays and shortages of medications in EPS dispensing centers had the highest impact on people’s health and daily lives. With the impact of the interviews and the Journey Maps we decided for it , a issue that was both urgent and recurrent, affecting a wide population.
+
+Finally, using these techniques, we decided to converge on Problem 1 (medications) as our semester project, since it combined a significant social impact, clear pain points, and strong validation from our user research.
 ---
 
 ## Emphaty Maps
