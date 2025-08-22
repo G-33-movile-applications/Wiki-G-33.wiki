@@ -232,6 +232,9 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 <img width="1012" height="1100" alt="image" src="https://github.com/user-attachments/assets/eb014fb5-7666-4614-8216-0cc4d7319942" />
 
+<img width="838" height="1110" alt="Captura de pantalla 2025-08-22 095023" src="https://github.com/user-attachments/assets/a85db25d-2cc6-465e-a3b6-71dc3b2e8fca" />
+
+
 ---
 
 ## Persona's Profile
@@ -243,6 +246,9 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 ![Persona Profile 1 g33](https://github.com/user-attachments/assets/8e6a5a4e-3d56-4706-bf49-b5094124e584)
 
 ![PersonaAndres](https://github.com/user-attachments/assets/209555a3-898d-44a5-959d-7656bca51e31)
+
+<img width="1521" height="1636" alt="Persona5" src="https://github.com/user-attachments/assets/52540e24-b859-4d6e-a201-89ea6af92032" />
+
 
 
 
