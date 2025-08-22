@@ -2,6 +2,24 @@
 
 ## **Brainstorm**
 
+The performed brainstorming process was based on the insights gathered from patient interviews and the journey mapping exercise. In the interview done by Santiago Cabra, the main pain point identified were the frequent delays and shortages of medicine at the different EPS-affiliated pharmacies, such as Cruz Verde or Audifarma. Patients constantly describe long waiting times in queues, often having to return multiple times because medicines were out of stock. This not only caused frustration but also created unnecessary health risks due to delays in starting or continuing treatment. This problem was also addressed in the interview conducted by Juan Diego Sarmiento, in which the required medicine was often unavailable, causing a major inconvenience since it must be taken. As a result, it had to be purchased in another pharmacy outside the EPS. 
+
+When we analyzed the journey map, we observed this problem in multiple stages of the patient experience. The stages of Waiting in Line, Stock Verification, and Out of Stock Situation were especially critical. In the diagram the patients feelings shifted from hopeful or neutral to anxious, frustrated. The Needs and Potential Opportunities for Improvement sections of the journey map gave us guidance when designing the various solutions to these pain points:
+
+- **Real-time inventory visibility** before visiting the pharmacy to prevent wasted trips.  
+- **Automatic alerts** when stock is replenished and alternative medicine suggestions if the original is unavailable.  
+- **Faster service** through digital appointment scheduling or virtual queues.  
+- **Delivery or multiple pickup points** to avoid congestion at main distribution centers and to increase the probability for the user to find the medicine.  
+
+These insights directly shaped several of the final solutions included in the initial prototype, as we also checked similar webpages related to this issue (Colsubsidio) where the only feature available was ordering your meds online, which usually meant having to wait multiple days as the selected date and the selected time slot wouldn't usually be the one where the medications arrived, adding up the fact that the only option was paying the meds collection fee plus an expensive delivery, even if the prescription didn't end up arriving in full due to availability issuesm which ended up creating issues regarding time management and also people having to claim the rest of the meds in person paying twice the collecting fee and wasting time and money, after reviewing multiple webpages we saw an opportunity in our app, where we chose this features to solve the main pain points studied:
+
+- **Medicines in Prescription** and **Medicine Detail** solutions were designed to show clear stock availability, dosage, and alternative options in case of shortages.  
+- **Map** and **Store Inventory** solutions allow patients to locate the nearest branch with stock in real time.  
+- **Delivery** and **Pickup Scheduling** solutions address the need to reduce waiting time and travel burden.  
+- **Upload Prescription** and **Prescription History** solutions streamline documentation and give patients better visibility into their treatment timeline.  
+
+### General ideas 
+<img width="1241" height="685" alt="image" src="https://github.com/user-attachments/assets/e971bab9-a93b-4d5d-9939-2468012d3f18" />
 ---
 ## Decision Process
 
