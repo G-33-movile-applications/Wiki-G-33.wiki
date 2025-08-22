@@ -1,4 +1,8 @@
 ---
+
+## **Brainstorm**
+
+---
 ## Decision Process
 
 To select our final idea, we followed a process that combined divergence and convergence strategies, as taught in class.
@@ -73,4 +77,4 @@ Pharmacy Availability Check – View real-time stock information in partnered ph
 
 Distribution Points Map – Locate the nearest branch with available stock.
 
-## **Brainstorm**
+
