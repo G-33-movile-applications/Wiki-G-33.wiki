@@ -15,7 +15,7 @@
 
 [Week 2 - MS2](#ms2)
 
-[Week 3 - MS3](#ms3)
+[Week 3 - MS3](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/MS3)
 
 ---
 
