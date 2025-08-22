@@ -230,7 +230,7 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 <img width="1012" height="1100" alt="Empathy map 2ç group 33" src="https://github.com/user-attachments/assets/befa444d-c4ed-4427-8a24-0752cede0533" />
 
-<img width="835" height="890" alt="image" src="https://github.com/user-attachments/assets/59ee7e4c-fa20-422d-9f41-e90c8a099bd4" />
+<img width="1012" height="1100" alt="empathy map valeria" src="https://github.com/user-attachments/assets/59ee7e4c-fa20-422d-9f41-e90c8a099bd4" />
 
 ---
 
