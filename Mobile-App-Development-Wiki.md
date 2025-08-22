@@ -222,7 +222,7 @@ https://github.com/user-attachments/assets/c64f5ec0-7de4-43c7-97e9-4f645febb71b
 
 ## Emphaty Maps
 
-<img width="610" height="833" alt="image" src="https://github.com/user-attachments/assets/e0fec518-47a3-4bd5-bc98-cde938b3c5ba" />
+<img width="3256" height="4028" alt="Empathy map 1 group 33" src="https://github.com/user-attachments/assets/1d23266d-1486-4b6e-b4ef-31bd14bac5dd" />
 
 <img width="812" height="836" alt="image" src="https://github.com/user-attachments/assets/c3625a64-f035-4c0f-b9da-4109ccd6a77f" />
 
