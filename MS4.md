@@ -34,6 +34,9 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 # **Analytic persona**
 
+![AnalitycPersona](https://github.com/user-attachments/assets/64e95445-060c-40d9-8949-aa0db04abe43)
+
+
 # **Problems-Alternative-Solutions (PAS)**
 
 # **Context Canvas for the selected problem.**
