@@ -42,7 +42,9 @@ Distribution Points Map – Locate the nearest branch with available stock.
 # **Context Canvas for the selected problem.**
 
 # **Business questions.**
+
 ## Type 1: 1 question
+1. What is the percentage of failed login attempts and on which devices or operating systems do they happen most often?
 
 ## Type 2: 4 questions
 
@@ -51,8 +53,6 @@ Distribution Points Map – Locate the nearest branch with available stock.
 2. How do older adults usually manage their pickup scheduling — independently through the app or with family support?
 3. Which method do patients find more effective for checking medicine availability — searching directly or using the map of pharmacies?
  
-
-
 ## Type 4: 1 question
 
 ## Type 5: 1 question
