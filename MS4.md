@@ -44,9 +44,9 @@ Distribution Points Map – Locate the nearest branch with available stock.
 ## Type 2: 4 questions
 
 ## Type 3: 3 questions
-1. Do patients prefer using the delivery option or scheduling a pickup at a distribution point?
-2. Do older adults prefer scheduling pickups themselves in the app, or do they rely on family accounts to do it for them?
-3. Do patients prefer checking medicine availability through the search bar or the map of pharmacies?
+1. What factors influence patients when choosing between home delivery and pharmacy pickup?
+2. How do older adults usually manage their pickup scheduling — independently through the app or with family support?
+3. Which method do patients find more effective for checking medicine availability — searching directly or using the map of pharmacies?
  
 
 
