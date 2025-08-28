@@ -34,11 +34,11 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 # **Analytic persona**
 
-# ** Problems-Alternative-Solutions (PAS)**
+# **Problems-Alternative-Solutions (PAS)**
 
-# ** Context Canvas for the selected problem.**
+# **Context Canvas for the selected problem.**
 
-# **Business questions. **
+# **Business questions.**
 • Type 1: 1 question
 
 • Type 2: 4 questions
@@ -49,4 +49,4 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 • Type 5: 1 question
 
-#  **VD Map. **
+#  **VD Map**
