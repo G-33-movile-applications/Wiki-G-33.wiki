@@ -1,34 +1,52 @@
-. [Max 0 points] You have to write two short descriptions, one for the problem
-selected and the other for the proposed solution.
-“If you do not deliver this, your deliverable will not be graded. These two
-descriptions must be at the beginning of the MS4 page.”
+# **Short descriptions, one for the problem selected and the other for the proposed solution.**
 
-2. [Max 1 points] You have to add 1 extra persona (It must be an analytics
-persona) for the problem. An analytic persona is different from a perspective
-user.
-“The Persona must follow the guidelines specified on chapter 3 of the book.”
+Problem Context and solution
+Patients frequently face delays or are unable to obtain prescribed medications at EPS-associated dispensing centers, such as Cruz Verde and Audifarma, due to supply chain issues, stock mismanagement, and a lack of real-time inventory tracking across branches. This situation not only affects treatment continuity but also generates frustration and distrust in the healthcare system.
 
-3. [Max 2 points] You have to include a Problems-Alternative-Solutions (PAS)
-diagram in your report. It must have at least YX PAS.
-YX:
-a. At least 12 for the groups of 6
-b. At least 10 for the groups of 5
-c. At least 8 for the groups of 4
-d. At least 6 for the groups of 3
-“These PAS must follow the guidelines of the slides/book of the course.”
+To solve this problem, we propose the development of a mobile application designed to provide patients with real-time access to medication availability, improve service efficiency, and reduce unnecessary waiting or travel. The app would integrate pharmacy inventory systems, delivery options, and digital management of prescriptions to streamline the entire process. In general, this solution addresses the key issues by:
 
-4. [Max 3 points] You have to provide a Context Canvas for the selected
-problem.
-“The content of the CC is specified in class/slides/book.”
+Giving patients real-time visibility of stock levels at different distribution points.
 
-5. [Max 3 points] You have to deliver 10 business questions. It must have at
-least the specified number of questions per type as follows:
+Offering alerts, alternatives, and delivery/pickup options to ensure continuity of treatment.
+
+Reducing congestion in pharmacies through virtual queues and scheduling.
+
+Simplifying administrative processes by storing authorizations and prescription history in one place.
+
+Application Features
+The app’s core functionality is based on the insights gained from interviews and journey mapping. Its features include:
+
+Login & Registration – Secure access and personalized user profiles.
+
+Profile Management – Edit and maintain contact and medical details.
+
+Authorizations – Manage and verify medical authorizations digitally.
+
+Home Delivery Request – Request medicines to be delivered to a registered address.
+
+Pickup Request – Schedule medicine pickup at a preferred location.
+
+Prescription History – Access records of past prescriptions and treatment timelines.
+
+Pharmacy Availability Check – View real-time stock information in partnered pharmacies.
+
+Distribution Points Map – Locate the nearest branch with available stock.
+
+# **Analytic persona**
+
+# ** Problems-Alternative-Solutions (PAS)**
+
+# ** Context Canvas for the selected problem.**
+
+# **Business questions. **
 • Type 1: 1 question
+
 • Type 2: 4 questions
+
 • Type 3: 3 questions
+
 • Type 4: 1 question
+
 • Type 5: 1 question
 
-6. [Max 1 points] You must provide a VD Map. It must display all the 10
-business questions (previously defined). The data sources used must be
-obtainable through the designed solution or must be publicly available
+#  **VD Map. **
