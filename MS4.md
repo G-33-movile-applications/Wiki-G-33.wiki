@@ -39,14 +39,19 @@ Distribution Points Map – Locate the nearest branch with available stock.
 # **Context Canvas for the selected problem.**
 
 # **Business questions.**
-• Type 1: 1 question
+## Type 1: 1 question
 
-• Type 2: 4 questions
+## Type 2: 4 questions
 
-• Type 3: 3 questions
+## Type 3: 3 questions
+1. Do patients prefer using the delivery option or scheduling a pickup at a distribution point?
+2. Do older adults prefer scheduling pickups themselves in the app, or do they rely on family accounts to do it for them?
+3. Do patients prefer checking medicine availability through the search bar or the map of pharmacies?
+ 
 
-• Type 4: 1 question
 
-• Type 5: 1 question
+## Type 4: 1 question
+
+## Type 5: 1 question
 
 #  **VD Map**
