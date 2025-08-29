@@ -38,6 +38,10 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 
 # **Problems-Alternative-Solutions (PAS)**
+| **P (Problem)** | **A (Alternatives)** | **S (Solution)** |
+|-----------------|-----------------------|------------------|
+| I face endless bureaucracy when claiming my EPS medication: long lines, excessive paperwork, and unclear requirements. | - Continue waiting in person and wasting valuable time.<br>- Ask relatives to claim medicines for her, losing independence.<br>- Pay out-of-pocket at private pharmacies, which is costly. | A simplified EPS service with digital reminders, clear instructions, and reduced paperwork, ensuring patients receive their medication on time without unnecessary stress. |
+| Luz María owns a smartphone but struggles to use EPS digital platforms, which are not designed for older adults. | - Ignore digital tools and rely only on in-person visits, wasting time.<br>- Depend on her children or others to manage online processes for her.<br>- Risk delays or missed treatments due to confusion with the system. | Develop a senior-friendly EPS mobile app with intuitive navigation, step-by-step guidance, and direct medication requests, allowing Luz María to manage her health independently. |
 
 # **Context Canvas for the selected problem.**
 
