@@ -58,6 +58,8 @@ Distribution Points Map – Locate the nearest branch with available stock.
 3. Which method do patients find more effective for checking medicine availability — searching directly or using the map of pharmacies?
  
 ## Type 4: 1 question
+1. What times of the month do most patients request refills, and how could partner pharmacies use this information to optimize their promotions or inventory?
+
 
 ## Type 5: 1 question
 
