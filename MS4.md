@@ -55,6 +55,8 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 # **Context Canvas for the selected problem.**
 
+<img width="736" height="751" alt="image" src="https://github.com/user-attachments/assets/18e7b4ad-75e4-4a28-9fef-eb23d3b79331" />
+
 # **Business questions.**
 
 ## Type 1: 1 question
