@@ -57,4 +57,6 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 ## Type 5: 1 question
 
+1. Which areas show the highest concentration of pharmacy visits by people?
+
 #  **VD Map**
