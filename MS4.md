@@ -85,4 +85,7 @@ Distribution Points Map – Locate the nearest branch with available stock.
 
 #  **VD Map**
 
-<img width="1500" height="1259" alt="VD MAP" src="https://github.com/user-attachments/assets/d4bbb34f-9df6-4e69-b0e7-a02e25187845" />
+<img src="https://github.com/user-attachments/assets/d4bbb34f-9df6-4e69-b0e7-a02e25187845"
+     alt="VD MAP"
+     width="800"
+     style="transform: rotate(90deg);"/>
