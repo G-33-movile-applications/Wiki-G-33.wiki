@@ -84,3 +84,5 @@ Distribution Points Map – Locate the nearest branch with available stock.
 1. Which areas show the highest concentration of pharmacy visits by people?
 
 #  **VD Map**
+
+<img width="9616" height="6259" alt="VD MAP" src="https://github.com/user-attachments/assets/d4bbb34f-9df6-4e69-b0e7-a02e25187845" />
