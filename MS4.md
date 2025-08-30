@@ -68,7 +68,7 @@ Distribution Points Map – Locate the nearest branch with available stock.
 1. How long does a user take to request a medicine through the app?
 2. How long ago was the last time the user claimed their medications?
 3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
-4. Does the app notify the user in time before their prescription expires?
+4. How many prespricptions expire by user? 
 
 ## Type 3: 3 questions
 1. What factors influence patients when choosing between home delivery and pharmacy pickup?
