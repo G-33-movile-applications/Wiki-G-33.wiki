@@ -65,7 +65,7 @@ Distribution Points Map – Locate the nearest branch with available stock.
 1. What is the percentage of failed login attempts and on which devices or operating systems do they happen most often?
 
 ## Type 2: 4 questions
-1. How long does a user take to request a medicine through the app?
+1. How many medicines does a user request through the app?
 2. How long ago was the last time the user claimed their medications?
 3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
 4. How many prespricptions expire by user? 
