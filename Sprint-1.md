@@ -4,6 +4,8 @@
 
 ## Context Canvas of the Proposed Solution
 
+<img width="1100" height="900" alt="ContextCanvas" src="https://github.com/user-attachments/assets/3538d986-d166-403a-899b-134787f7a59c" />
+
 ## Personas: Prospective and Analytics Profiles
 
 ## Empathy Maps Related to the Problem
