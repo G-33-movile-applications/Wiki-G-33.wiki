@@ -26,6 +26,21 @@
 
 ## Empathy Maps Related to the Problem
 
+<img width="1012" height="1100" alt="Empathy map 1 group 33" src="https://github.com/user-attachments/assets/1d23266d-1486-4b6e-b4ef-31bd14bac5dd" />
+<hr style="border: none; border-top: 1px dashed #de2;">
+
+<img width="1012" height="1100" alt="Empathy map 3 group 33" src="https://github.com/user-attachments/assets/f804b4bb-9979-4fe2-aed2-ca2f9953ba6e" />
+<hr style="border: none; border-top: 1px dashed #de2;">
+
+<img width="1012" height="1100" alt="Empathy map 4 group 33" src="https://github.com/user-attachments/assets/6a2b6213-7872-428c-8e8f-ddacbdc592f2" />
+<hr style="border: none; border-top: 1px dashed #de2;">
+
+<img width="1012" height="1100" alt="Empathy map 2ç group 33" src="https://github.com/user-attachments/assets/5613b9be-8873-48d5-9739-0f4b2f9917fa" />
+<hr style="border: none; border-top: 1px dashed #de2;">
+
+<img width="1012" height="1110" alt="Captura de pantalla 2025-08-22 095023" src="https://github.com/user-attachments/assets/a85db25d-2cc6-465e-a3b6-71dc3b2e8fca" />
+
+
 ## Business Questions
 
 ## VD Map: Data Sources and Business Question Mapping
