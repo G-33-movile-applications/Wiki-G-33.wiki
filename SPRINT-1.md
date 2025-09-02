@@ -43,29 +43,33 @@
 
 ## Business Questions
 
-## Type 1: 1 question
+### Type 1: 1 question
 1. What is the percentage of failed login attempts and on which devices or operating systems do they happen most often?
 
-## Type 2: 4 questions
+### Type 2: 4 questions
 1. How many medicines does a user request through the app?
 2. How long ago was the last time the user claimed their medications?
 3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
 4. How many prespricptions expire by user? 
 
-## Type 3: 3 questions
+### Type 3: 3 questions
 1. What factors influence patients when choosing between home delivery and pharmacy pickup?
 2. How do older adults usually manage their pickup scheduling — independently through the app or with family support?
 3. Which method do patients find more effective for checking medicine availability — searching directly or using the map of pharmacies?
  
-## Type 4: 1 question
+### Type 4: 1 question
 1. What times of the month do most patients request refills, and how could partner pharmacies use this information to optimize their promotions or inventory?
 
 
-## Type 5: 1 question
-
+### Type 5: 1 question
 1. Which areas show the highest concentration of pharmacy visits by people?
 
 ## VD Map: Data Sources and Business Question Mapping
+
+<img src="https://github.com/user-attachments/assets/d4bbb34f-9df6-4e69-b0e7-a02e25187845"
+     alt="VD MAP"
+     width="1200"
+     style="transform: rotate(90deg);"/>
 
 ## FS: Functional Scenarios Using the Book’s Framework
 
