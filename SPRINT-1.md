@@ -84,26 +84,43 @@ Juan usually spends hours waiting in line at his EPS pharmacy just to find out h
 Instead of wasting time, Juan can go straight to the pharmacy where he knows his medicine will be ready, saving him from unnecessary stress and delays.
 
 ### FS2
-### FS3
-### FS4
-### FS5
-### FS6
-### FS7
-### FS8
-### FS9
-### FS10
-### FS11
-### FS12
+
+María just came back from her doctor’s appointment with a new prescription for Metformin. She struggles with paperwork and hates visiting multiple offices to submit her prescription.
+1. Sitting comfortably at home, María opens the mobile app and taps on “Upload Prescription.”
+2. She takes a picture of her doctor’s handwritten prescription with her phone’s camera.
+3. the app automatically verifies the prescription with the EPS authorization system and securely stores it in her personal history. 
+4. A few hours later, the pharmacy updates its inventory and the system detects that Metformin is back in stock at her local branch.
+5. María receives a friendly push notification: “Good news! Your Metformin prescription is now available at EPS Pharmacy Calle 80. Would you like to pick it up tomorrow or request home delivery?”
+6. María, who prefers not to travel, taps “Home Delivery,” and the system confirms delivery for the next morning.
+
+Thanks to the app, María avoids confusion, paperwork, and unnecessary trips. She gets her medicine at home without hassle, improving her quality of life.
+
 
 
 ## QS: Quality Scenarios Using the Book’s Framework
 
-### QS 1
 
-| QS |  |
+
+| QS1: | High Response Time During Medicine Search |
 |---|---|
-| ***Scenario name*** | Real-time medicine availability and pickup scheduling |
-| ***Quality attributes*** | Performance (fast query response), usability, accuracy |
-| ***App status and context*** | The user opens the mobile app to check for a specific chronic medication |
-| ***Changes in the context*** | The system queries multiple EPS-affiliated pharmacies’ inventories in real time and identifies availability |
-| ***System reaction*** | The app shows the nearest pharmacies with stock, lets the user schedule a pickup time, and sends a confirmation notification. |
+| ***Scenario name*** | Delay in retrieving real-time medicine availability |
+| ***Quality attributes*** | Performance, responsiveness |
+| ***App status and context*** | The user searches for a specific medicine (Losartan 50 mg) in the mobile app. |
+| ***Changes in the context*** | Due to high demand (flu season), the EPS inventory servers are overloaded and the query takes longer than expected |
+| ***System reaction*** | The app shows a progress indicator, retries the request automatically, and returns the results within the 3-second threshold. If the delay exceeds the limit, the app notifies the user and suggests retrying later. |
+
+| QS2: | Data Privacy During Prescription Upload |
+|---|---|
+| ***Scenario name*** | Secure handling of uploaded prescriptions |
+| ***Quality attributes*** | Security, confidentiality, compliance |
+| ***App status and context*** | The elderly patient uploads a new prescription photo to the app |
+| ***Changes in the context*** | The photo contains sensitive medical information that must comply with Colombian health data regulations |
+| ***System reaction*** | The app encrypts the prescription data before sending it to the server, authenticates the user session, and confirms secure storage. The user is notified with a confirmation message that their prescription was successfully uploaded and is safely stored. |
+
+| QS: |  |
+|---|---|
+| ***Scenario name*** |  |
+| ***Quality attributes*** | |
+| ***App status and context*** |  |
+| ***Changes in the context*** |  |
+| ***System reaction*** |  |
