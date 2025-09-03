@@ -98,6 +98,29 @@ Thanks to the app, María avoids confusion, paperwork, and unnecessary trips. Sh
 
 ### FS3
 
+Carlos is a patient with hypertension who often loses track of which prescriptions he has already submitted to the EPS. Sometimes, when he goes to the pharmacy, he is unsure if the prescription on paper is still valid or if he already uploaded it in the system.
+
+1. One afternoon, Carlos opens the mobile app and taps on “Prescription History.”
+2. The app shows him a clear timeline of all the prescriptions he has uploaded, with dates and their corresponding medicines.
+3. He selects his latest prescription for Amlodipine and Losartan, and the system expands the medicines details and if they are currently linked to any pharmacy stock search.
+4. Carlos feels reassured because he no longer has to depend on scattered paper prescriptions. He can confirm at any moment what medicines he should be taking and when the prescription was last uploaded.
+
+With this visibility, he goes to the pharmacy confident that he is carrying the right information, reducing confusion and saving time.
+
+### FS4
+
+Lucía is a caregiver for her mother, who takes multiple medications daily. One of her biggest frustrations is having to visit different EPS pharmacies just to confirm if all medicines are available.
+
+1. From her living room, Lucía opens the mobile app and goes to “Prescription History”
+2. She visualiazes the prescriptions that have been uploaded and selects one that has three medicines prescribed for her mother: Enalapril, Atorvastatin, and Furosemide.
+3. The app instantly checks real-time inventories across all EPS-affiliated pharmacies in her city for the medicines in the prescription.
+4. It shows her a consolidated result: two medicines are available at Pharmacy A, while the third one is available at Pharmacy B.
+5. Instead of traveling to both places, the app suggests “Delivery” from the central warehouse.
+6. Lucía confirms the option, and the system schedules one single delivery with all three medicines for the next morning.
+
+By centralizing inventory and offering smart delivery, Lucía avoids stress, multiple trips, and ensures her mother’s treatment arrives complete and on time.
+
+
 ## QS: Quality Scenarios Using the Book’s Framework
 
 
