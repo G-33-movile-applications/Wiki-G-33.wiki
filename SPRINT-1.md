@@ -96,6 +96,7 @@ María just came back from her doctor’s appointment with a new prescription fo
 Thanks to the app, María avoids confusion, paperwork, and unnecessary trips. She gets her medicine at home without hassle, improving her quality of life.
 
 
+### FS3
 
 ## QS: Quality Scenarios Using the Book’s Framework
 
@@ -117,7 +118,7 @@ Thanks to the app, María avoids confusion, paperwork, and unnecessary trips. Sh
 | ***Changes in the context*** | The photo contains sensitive medical information that must comply with Colombian health data regulations |
 | ***System reaction*** | The app encrypts the prescription data before sending it to the server, authenticates the user session, and confirms secure storage. The user is notified with a confirmation message that their prescription was successfully uploaded and is safely stored. |
 
-| QS: |  |
+| QS3: |  |
 |---|---|
 | ***Scenario name*** |  |
 | ***Quality attributes*** | |
