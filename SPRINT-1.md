@@ -118,10 +118,19 @@ Thanks to the app, María avoids confusion, paperwork, and unnecessary trips. Sh
 | ***Changes in the context*** | The photo contains sensitive medical information that must comply with Colombian health data regulations |
 | ***System reaction*** | The app encrypts the prescription data before sending it to the server, authenticates the user session, and confirms secure storage. The user is notified with a confirmation message that their prescription was successfully uploaded and is safely stored. |
 
-| QS3: |  |
+| QS3: | Delivery and Pickup Scheduling for Medicine Collection |
 |---|---|
-| ***Scenario name*** |  |
-| ***Quality attributes*** | |
-| ***App status and context*** |  |
-| ***Changes in the context*** |  |
-| ***System reaction*** |  |
+| ***Scenario name*** | Efficient scheduling to reduce waiting times |
+| ***Quality attributes*** | Performance, availability, convenience |
+| ***App status and context*** | The user selects home delivery or schedules a pickup time at the nearest pharmacy. |
+| ***Changes in the context*** | During peak hours or flu season, pharmacy staff and logistics partners experience high workload and congestion.|
+| ***System reaction*** | The app shows available delivery windows and pickup slots in real time, confirms the booking instantly, and notifies the user if there are changes or delays. In case of unavailability, the app suggests alternative pickup points or delivery slots. |
+
+| QS4: | Real-Time Stock Visibility Before Pharmacy Visit |
+|---|---|
+| ***Scenario name*** | Checking medicine availability prior to visiting the pharmacy |
+| ***Quality attributes*** | Usability, reliability, accuracy |
+| ***App status and context*** | The user checks availability of Amoxicillin 500 mg in nearby EPS-affiliated pharmacies through the app. |
+| ***Changes in the context*** | The medicine is low in stock at some branches, and inventory data is being updated frequently in real time.|
+| ***System reaction*** | The app retrieves updated stock information from multiple branches, displays it on a map with availability indicators (in stock, low stock, out of stock), and suggests the nearest pharmacy with confirmed stock. If no branch has availability, it proactively recommends alternatives.|
+
