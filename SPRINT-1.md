@@ -220,3 +220,20 @@ Thanks to the app’s suggestions, Pedro avoids treatment delays and unnecessary
 |App status and context | The system must notify the user when a previously out-of-stock medicine becomes available.|
 |Changes in the context | Due to server congestion or unstable mobile networks, push notifications could be delayed.|
 |System reaction | The system retries sending the notification until confirmation of delivery is received. If the push fails, the app falls back to sending an SMS or email alert to ensure the user is informed in time.|
+
+| QS7:| Accessibility for Elderly Users|
+|-- | -- |
+| Scenario name | Senior-friendly accessibility features |
+| **Quality attributes** | Usability, accessibility, inclusivity |
+| **App status and context** | An elderly user opens the app to check medicine availability and upload prescriptions. |
+| **Changes in the context** | The user struggles with small fonts, complex navigation, or poor visibility. |
+| **System reaction** | The app provides accessibility options such as large fonts, high-contrast mode, and voice assistance. It remembers the user’s preferred settings and applies them automatically across all screens, ensuring ease of use. |
+
+
+|QS8: |System Reliability During API Failures|
+|-- | -- |
+| Scenario name | Resilient behavior when EPS inventory APIs are down |
+| **Quality attributes** | Reliability, fault tolerance, resilience |
+| **App status and context** | The user searches for a prescribed medicine (e.g., Atorvastatin) across EPS pharmacies. |
+| **Changes in the context** | The external EPS pharmacy API is temporarily unavailable or returns errors. |
+| **System reaction** | The app displays a clear message: “Real-time stock information is temporarily unavailable.” It falls back to the last cached stock data (with timestamp) and suggests retrying later. Once the API recovers, the app automatically updates and notifies the user with the latest stock availability. |
