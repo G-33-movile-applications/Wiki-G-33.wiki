@@ -119,11 +119,27 @@ Lucía is a caregiver for her mother, who takes multiple medications daily. One 
 6. Lucía confirms the option, and the system schedules one single delivery with all three medicines for the next morning.
 
 By centralizing inventory and offering smart delivery, Lucía avoids stress, multiple trips, and ensures her mother’s treatment arrives complete and on time.
+### FS5
+Andrés usually forgets whether he already requested his medicine for the month, which often causes confusion at the pharmacy.
+1. At home, he opens the mobile app and taps on “My Orders.”
+2. The app shows him a clear list of all his recent medicine requests, including status: “Pending approval,” “Ready for pickup,” or “Delivered.”
+3. He notices that his request for Losartan is already confirmed for pickup tomorrow.
+4. To avoid a wasted trip, Andrés schedules delivery instead, tapping on “Change to Home Delivery.”
+5. The system updates the order and confirms delivery for the next morning.
+This way, Andrés avoids duplicate requests and always knows the exact status of his medicines.
+
+### FS6
+
+Paola is traveling to Medellín for work but needs to pick up her daily medication.
+1. From the hotel, she opens the mobile app and updates her “Current Location.”
+2. The app detects EPS pharmacies in Medellín instead of Bogotá.
+3. She searches for her prescribed Metformin and sees real-time stock in nearby branches.
+4. Paola reserves a pickup at a pharmacy 5 minutes from her hotel.
+5. At the pharmacy, she shows her QR code, and the staff delivers her reserved medicine without issues.
+Thanks to location-aware services, Paola can access her treatment seamlessly even while traveling.
 
 
 ## QS: Quality Scenarios Using the Book’s Framework
-
-
 
 | QS1: | High Response Time During Medicine Search |
 |---|---|
@@ -157,3 +173,18 @@ By centralizing inventory and offering smart delivery, Lucía avoids stress, mul
 | ***Changes in the context*** | The medicine is low in stock at some branches, and inventory data is being updated frequently in real time.|
 | ***System reaction*** | The app retrieves updated stock information from multiple branches, displays it on a map with availability indicators (in stock, low stock, out of stock), and suggests the nearest pharmacy with confirmed stock. If no branch has availability, it proactively recommends alternatives.|
 
+| QS5: | Offline Mode for Prescription History |
+|-- | -- |
+|Scenario name | Accessing prescription history without internet |
+|Quality attributes | Availability, usability, resilience|
+|App status and context | The user tries to check previously uploaded prescriptions but has no internet connection (e.g., in rural areas).|
+|Changes in the context | Network connection is unavailable or unstable.|
+|System reaction | The app retrieves the last synchronized prescription history from secure local storage on the phone, displaying it clearly. Once internet is restored, the app updates the data in the background.|
+
+| QS5: | Offline Mode for Prescription History |
+|-- | -- |
+|Scenario name | Ensuring timely delivery of medicine availability alerts|
+|Quality attributes | Reliability, performance, user engagement|
+|App status and context | The system must notify the user when a previously out-of-stock medicine becomes available.|
+|Changes in the context | Due to server congestion or unstable mobile networks, push notifications could be delayed.|
+|System reaction | The system retries sending the notification until confirmation of delivery is received. If the push fails, the app falls back to sending an SMS or email alert to ensure the user is informed in time.|
