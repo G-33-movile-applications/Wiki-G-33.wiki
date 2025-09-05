@@ -170,6 +170,29 @@ Pedro goes to his EPS pharmacy only to find out that his prescribed hypertension
 
 Thanks to the app’s suggestions, Pedro avoids treatment delays and unnecessary trips.
 
+### FS9 
+
+Miguel is a patient with limited mobility due to arthritis. Going to the pharmacy is physically exhausting, and he often relies on neighbors to pick up his medication.
+
+1. Today, he opens the app and selects the new option “Assign Caregiver.”
+2. He enters his daughter’s name, ID, and phone number. The app instantly generates a digital authorization linked to her profile.
+3. When his daughter arrives at the pharmacy, she shows the QR code authorization on her own phone.
+4. The pharmacist scans it, verifies her identity, and delivers Miguel’s medicines without extra paperwork.
+5. Later, Miguel receives a notification: “Your daughter picked up your Enalapril at Pharmacy Calle 19 at 3:45 pm.”
+
+This feature allows Miguel to remain independent while delegating collection to trusted family, reducing barriers to access and ensuring continuity of treatment.
+
+### FS10
+
+Laura's recent visit to the doctor while checking her thyroid medication ended up in the doctor changing her prescription from 100 Levothyroxine to 125, and she's worried cause in 5 days she has her scheduled delivery of medication.
+
+1. Instead of calling and doing multiple steps, she logs in the mobile app.
+2. She goes to her profile and clicks her current prescription.
+3. She then taps the three dots and update.
+4. She uploads her new prescription and finalizes the process.
+
+Thanks to the app’s option of updating her current prescription, she will now get her actual medication.
+
 
 ## QS: Quality Scenarios Using the Book’s Framework
 
