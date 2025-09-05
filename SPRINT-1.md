@@ -43,8 +43,9 @@
 
 ## Business Questions
 
-### Type 1: 1 question
+### Type 1: 2 questions
 1. What is the percentage of failed login attempts and on which devices or operating systems do they happen most often?
+2. How many users open the app daily and how long do they stay active in a single session?
 
 ### Type 2: 4 questions
 1. How many medicines does a user request through the app?
@@ -52,17 +53,20 @@
 3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
 4. How many prespricptions expire by user? 
 
-### Type 3: 3 questions
+### Type 3: 4 questions
 1. What factors influence patients when choosing between home delivery and pharmacy pickup?
 2. How do older adults usually manage their pickup scheduling — independently through the app or with family support?
 3. Which method do patients find more effective for checking medicine availability — searching directly or using the map of pharmacies?
+4. How do patients interact with prescription upload and history features, and which improvements could make the process easier?
  
-### Type 4: 1 question
+### Type 4: 2 question
 1. What times of the month do most patients request refills, and how could partner pharmacies use this information to optimize their promotions or inventory?
+2. What patterns can be identified in the most frequently requested medicines, and how could this information help pharmacies improve their stock planning?
 
 
-### Type 5: 1 question
+### Type 5: 2 question
 1. Which areas show the highest concentration of pharmacy visits by people?
+2. What is the average response time for real-time medicine availability checks across different pharmacies?
 
 ## VD Map: Data Sources and Business Question Mapping
 
