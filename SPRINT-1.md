@@ -147,6 +147,29 @@ Paola is traveling to Medellín for work but needs to pick up her daily medicati
 
 Thanks to location-aware services, Paola can access her treatment seamlessly even while traveling.
 
+### FS7
+Sofía is a patient with diabetes who often forgets to take her pills on time. Missing doses has affected her health before.
+
+1. She opens the app and activates the “Medicine Reminder” feature.
+2. The app syncs with her prescription history and automatically sets reminders at the times indicated by her doctor.
+3. At 8:00 pm, Sofía receives a push notification: “Time to take your Metformin.”
+4. She taps on “Taken” to confirm. The system updates her adherence record.
+5. After a week, the app shows her a simple graph of her adherence rate, helping her stay motivated.
+
+With reminders and progress tracking, Sofía feels more confident in keeping her treatment under control.
+
+### FS8 
+
+Pedro goes to his EPS pharmacy only to find out that his prescribed hypertension medicine, Atenolol, is out of stock.
+
+1. Instead of leaving frustrated, he checks the mobile app.
+2. He searches for Atenolol, but the app shows it’s unavailable at all nearby branches.
+3. However, the app suggests two authorized alternatives: Propranolol and Metoprolol, both approved by his EPS for the same condition.
+4. Pedro sees that Metoprolol is in stock at a pharmacy close to his office.
+5. He discusses the alternative with his doctor, uploads the new prescription, and schedules a pickup.
+
+Thanks to the app’s suggestions, Pedro avoids treatment delays and unnecessary trips.
+
 
 ## QS: Quality Scenarios Using the Book’s Framework
 
