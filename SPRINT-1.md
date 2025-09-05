@@ -260,3 +260,19 @@ Thanks to the app’s option of updating her current prescription, she will now 
 | **App status and context** | The user searches for a prescribed medicine (e.g., Atorvastatin) across EPS pharmacies. |
 | **Changes in the context** | The external EPS pharmacy API is temporarily unavailable or returns errors. |
 | **System reaction** | The app displays a clear message: “Real-time stock information is temporarily unavailable.” It falls back to the last cached stock data (with timestamp) and suggests retrying later. Once the API recovers, the app automatically updates and notifies the user with the latest stock availability. |
+
+|QS9: |Slow Network on Mobile Data|
+|-- | -- |
+| Scenario name | App performance under slow 3G connection |
+| **Quality attributes** | Performance, resilience, responsiveness |
+| **App status and context** | The user searches for “Metformin” while connected to a weak 3G mobile network. |
+| **Changes in the context** | The request to the EPS server takes longer than usual due to poor network speed. |
+| **System reaction** | The app loads a lightweight version of results (text only, without heavy images), shows a progress indicator, and allows the user to retry or switch to cached data until the connection improves. |
+
+|QS10: |Session Timeout for Inactivity|
+|-- | -- |
+| Scenario name | Automatic logout after inactivity |
+| **Quality attributes** | Security, usability |
+| **App status and context** | The user logs into the app to check prescriptions but then leaves the phone unattended. |
+| **Changes in the context** | No interaction is detected in the app for 5 minutes. |
+| **System reaction** | The app automatically logs the user out and shows a message: “For your security, the session has expired. Please log in again.” |
