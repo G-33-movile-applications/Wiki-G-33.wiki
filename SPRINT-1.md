@@ -120,22 +120,27 @@ Lucía is a caregiver for her mother, who takes multiple medications daily. One 
 
 By centralizing inventory and offering smart delivery, Lucía avoids stress, multiple trips, and ensures her mother’s treatment arrives complete and on time.
 ### FS5
-Andrés usually forgets whether he already requested his medicine for the month, which often causes confusion at the pharmacy.
+
+Andrés usually forgets whether he already requested his medicine for the month, which often causes confusion at the pharmacy and wastes him time.
+
 1. At home, he opens the mobile app and taps on “My Orders.”
 2. The app shows him a clear list of all his recent medicine requests, including status: “Pending approval,” “Ready for pickup,” or “Delivered.”
 3. He notices that his request for Losartan is already confirmed for pickup tomorrow.
 4. To avoid a wasted trip, Andrés schedules delivery instead, tapping on “Change to Home Delivery.”
 5. The system updates the order and confirms delivery for the next morning.
+6. The next morning Andrés checkcs the phone again and it says it was delivered the day before. 
 This way, Andrés avoids duplicate requests and always knows the exact status of his medicines.
-
+wasd
 ### FS6
 
 Paola is traveling to Medellín for work but needs to pick up her daily medication.
-1. From the hotel, she opens the mobile app and updates her “Current Location.”
+
+1. From the hotel, she opens the mobile app and it updates her “Current Location.”
 2. The app detects EPS pharmacies in Medellín instead of Bogotá.
 3. She searches for her prescribed Metformin and sees real-time stock in nearby branches.
 4. Paola reserves a pickup at a pharmacy 5 minutes from her hotel.
 5. At the pharmacy, she shows her QR code, and the staff delivers her reserved medicine without issues.
+
 Thanks to location-aware services, Paola can access her treatment seamlessly even while traveling.
 
 
@@ -181,7 +186,7 @@ Thanks to location-aware services, Paola can access her treatment seamlessly eve
 |Changes in the context | Network connection is unavailable or unstable.|
 |System reaction | The app retrieves the last synchronized prescription history from secure local storage on the phone, displaying it clearly. Once internet is restored, the app updates the data in the background.|
 
-| QS5: | Offline Mode for Prescription History |
+| QS6: | Offline Mode for Prescription History |
 |-- | -- |
 |Scenario name | Ensuring timely delivery of medicine availability alerts|
 |Quality attributes | Reliability, performance, user engagement|
