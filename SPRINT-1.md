@@ -276,3 +276,10 @@ Thanks to the app’s option of updating her current prescription, she will now 
 | **App status and context** | The user logs into the app to check prescriptions but then leaves the phone unattended. |
 | **Changes in the context** | No interaction is detected in the app for 5 minutes. |
 | **System reaction** | The app automatically logs the user out and shows a message: “For your security, the session has expired. Please log in again.” |
+
+## Etics Video 
+--
+
+https://github.com/user-attachments/assets/b07dbb69-d7b3-451c-ab85-ae9d131e0005
+
+
