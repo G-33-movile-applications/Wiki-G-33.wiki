@@ -70,10 +70,8 @@
 
 ## VD Map: Data Sources and Business Question Mapping
 
-<img src="https://github.com/user-attachments/assets/d4bbb34f-9df6-4e69-b0e7-a02e25187845"
-     alt="VD MAP"
-     width="1200"
-     style="transform: rotate(90deg);"/>
+<img width="1012" height="1100" alt="VD MAP sprint 1" src="https://github.com/user-attachments/assets/0105b78b-2fa8-459d-8bea-5708201e690e" />
+
 
 ## FS: Functional Scenarios Using the Book’s Framework
 
