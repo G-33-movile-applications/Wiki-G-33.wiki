@@ -23,4 +23,5 @@
 
 [Week 5 - SPRINT 1](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/SPRINT-1)
 
+[Week 6 - MS6](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/MS6)
 
