@@ -36,20 +36,8 @@ Our color palette conveys **calm, trust, and accessibility**, all essential in a
 
 ---
 
-### (iv) UI Prototype
-The prototype was designed in **Figma**, including:  
-- **Login/Register** screen.  
-- Main screen with a **medicine search bar** and available stock.  
-- **Cart and checkout process**.  
-- **Alerts/reminders section**.  
-
----
-
-### (v) Navigational Patterns
-- **Bottom navigation bar** with main sections: *Home, Search, Orders, Profile*.  
-- **Side drawer** for additional settings and support.  
-- **Linear checkout flow** (cart → address → payment → confirmation).  
-- **Floating Action Buttons (FABs)** for quick actions (e.g., “Add medicine”).  
-
+### (iv) UI Prototype & (v) Navigational Patterns
+The prototype was designed in **Figma**
+[Figma Link](https://www.figma.com/proto/VpXzSwzsIEA3VW3w8l3Eqe/Mobile-App-Prototype?node-id=80-572&t=Pf3h9sI37TU5POkA-1)
 ---
 
