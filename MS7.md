@@ -50,12 +50,19 @@ Building on our initial MS6 design, we have now applied the concepts to the **na
 
 ### (vi) Implemented Native Views
 
+The following views have been implemented in the native Kotlin prototype, applying the defined UI/UX design system:
 
-1. **Login & Registration View** – authentication with profile setup.  
-2. **Medicine Availability View** – map and list results with real-time updates.  
-3. **Prescription Upload View** – take/upload photo with EPS authorization.  
-4. **Prescription History View** – timeline of medicines with dates and statuses.  
-5. **Order Tracking View** – shows request status: pending, confirmed, ready, delivered.  
-6. **Profile & Settings View** – user info, accessibility options, notifications.  
+1. **Medical_Login** – secure login screen for EPS users.  
+2. **Medical_Register** – registration form for new patients.  
+3. **Medical_Main** – main dashboard with quick access to core features.  
+4. **Medical_User_Profile** – user profile management, including personal info and accessibility settings.  
+5. **Medical_Locations_Map** – map view showing nearby EPS pharmacies with real-time stock availability.  
+6. **Medical_File_Upload** – prescription upload feature with camera/gallery support.  
+7. **Medical_Store_Inventory** – detailed inventory view for a selected pharmacy branch.  
+8. **Prescription_History** – timeline of uploaded prescriptions with status and dates.  
+9. **Delivery_Request** – interface to schedule home deliveries.  
+10. **Prescription_Detail** – expanded view showing medicine details, dosage, and EPS validation.  
+11. **Medicines_Inventory** – list view showing medicine stock, availability, and alternatives.  
 
----
+
+
