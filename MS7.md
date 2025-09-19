@@ -65,4 +65,5 @@ The following views have been implemented in the native Kotlin prototype, applyi
 11. **Medicines_Inventory** – list view showing medicine stock, availability, and alternatives.  
 
 
-
+## 3. Navigable mockups
+[Navigable mockups](https://www.figma.com/proto/VpXzSwzsIEA3VW3w8l3Eqe/Mobile-App-Prototype?node-id=80-582&t=5KX8MClY6PZTHnNW-1&scaling=min-zoom&content-scaling=fixed&page-id=80%3A572)
