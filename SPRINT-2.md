@@ -39,11 +39,10 @@ Data includes:
 
 * Data is stored in **Firebase Firestore** collections.
 
-  * `users` → patient profile and authentication metadata.
-  * `authorizations` → prescription files, NFC-scan records, approval status, expiry_date.
-  * `deliveries` → delivery requests, order_type (delivery/pickup), status, timestamps.
-  * `distribution_points` → pharmacy_id, location (lat/lon), current_stock, last_update.
-  * `events` (optional) → raw event log for auditing and streaming.
+  * `users`
+  * `authorizations` 
+  * `deliveries` 
+  * `distribution_points` 
 
 ---
 
