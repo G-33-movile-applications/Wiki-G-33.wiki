@@ -9,7 +9,7 @@ Type 4:
 2. What patterns can be identified in the most frequently requested medicines, and how could this information help pharmacies improve their stock planning?
 
 # Analitycs Pipeline
-<img width="1840" height="226" alt="Pipeline" src="https://github.com/user-attachments/assets/dc55f7c3-6284-4a77-ab7b-a2edca0a639f" />
+<img width="1640" height="126" alt="Pipeline" src="https://github.com/user-attachments/assets/dc55f7c3-6284-4a77-ab7b-a2edca0a639f" />
 
 
 ---
