@@ -1,10 +1,14 @@
 # Implemented Bussines Questions
+
 Type 2: 
+
 1. How many medicines does a user request through the app?
 2. How long ago was the last time the user claimed their medications?
 3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
 4. How many prespricptions expire by user?
+
 Type 4:
+
 1. What times of the month do most patients request refills, and how could partner pharmacies use this information to optimize their promotions or inventory?
 2. What patterns can be identified in the most frequently requested medicines, and how could this information help pharmacies improve their stock planning?
 
