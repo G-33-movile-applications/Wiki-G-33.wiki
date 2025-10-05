@@ -13,7 +13,8 @@ Type 4:
 2. What patterns can be identified in the most frequently requested medicines, and how could this information help pharmacies improve their stock planning?
 
 # Analitycs Pipeline
-<img width="1640" height="126" alt="Pipeline" src="https://github.com/user-attachments/assets/dc55f7c3-6284-4a77-ab7b-a2edca0a639f" />
+
+<img width="1011" height="567" alt="imagen" src="https://github.com/user-attachments/assets/d4e1269f-4547-45a0-8f35-42693f185c71" />
 
 
 ---
@@ -253,5 +254,9 @@ The Factory ensures that the correct subclass or configuration is created dynami
 - Distance calculation  
 - Real-time updates from Firestore backend  
 - Custom info windows for pharmacy details  
+
+#Ethics video
+[Youtube video](https://youtu.be/fs2csGs4cqw)
+
 
  
