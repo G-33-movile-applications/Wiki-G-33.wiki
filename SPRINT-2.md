@@ -1,17 +1,67 @@
 # Implemented Bussines Questions
 
-Type 2: 
+## Kotlin:
+### Type 1 – Failed Login Attempts by Device Type and OS Version
 
-1. How many medicines does a user request through the app?
-2. How long ago was the last time the user claimed their medications?
-3. What is the most used option by the user when claiming his medicine? Delivery or pickup?
-4. How many prespricptions expire by user?
+Answer:
+Using Firebase Authentication analytics, the app can log each failed login attempt together with device metadata (Android version, manufacturer, and model).
+These events are stored in Firestore under a “login_attempts” collection. By analyzing this data daily, we can identify if a specific OS version (e.g., Android 13) or device type causes more login issues.
 
-Type 4:
+This data can later be visualized in the dashboard module, showing a chart with the percentage of failed logins segmented by OS/device.
+Understanding these differences helps improve accessibility and user experience, for instance, by optimizing authentication flows or fixing compatibility bugs.
 
-1. What times of the month do most patients request refills, and how could partner pharmacies use this information to optimize their promotions or inventory?
-2. What patterns can be identified in the most frequently requested medicines, and how could this information help pharmacies improve their stock planning?
+### Type 1 – Daily Active Users and Session Duration
 
+Answer:
+The app records when users open and close the app through lifecycle events in HomeActivity and ProfileActivity.
+Each session start and end time is stored in Firestore under a “user_sessions” collection.
+
+By calculating the duration between both timestamps, the system determines how long users stay active in a single session.
+Aggregating this data daily allows monitoring of engagement trends — for example, how often patients check medicine availability or use delivery features.
+These insights can later be presented in a dashboard for the development team to improve retention and usability.
+
+### Type 3 – Factors Influencing Delivery vs. Pickup Choice
+
+Answer:
+This analysis focuses on how patients use the “Pedidos” (orders) feature — whether they choose home delivery or pickup at a pharmacy.
+
+The app’s Profile screen records each user’s preferred mode (stored as part of their account preferences), while the Home and Prescription views record actual order behavior.
+By comparing these records, we can identify key factors such as:
+
+Distance to pharmacy (from the Map view),
+
+Medicine availability (from Prescriptions module),
+
+and patient profile data (from Profile view).
+
+This information helps determine whether convenience, location, or stock availability drives the user’s decision, providing valuable insights for optimizing logistics and pharmacy services.
+
+### Type 4 – Patterns in Frequently Requested Medicines
+
+Answer:
+The Prescription module stores all uploaded and requested medicines in Firestore with timestamps and location data.
+By analyzing these entries, we can identify patterns such as:
+
+Most requested medicines (e.g., for chronic conditions like hypertension or diabetes),
+
+Peak request times (morning, afternoon, night),
+
+and Geographic trends (pharmacies with highest demand).
+
+This data supports stock management by helping pharmacies predict which medicines are needed and when.
+These insights could be visualized in a dashboard showing top medicines and their temporal or spatial trends.
+
+### Type 5 – Areas with Highest Concentration of Pharmacy Visits
+
+Answer:
+Each pedido (order) is linked to a specific pharmacy location through its latitude and longitude.
+By grouping all orders based on coordinates, we can calculate density clusters of pharmacy visits.
+
+Implementing a heat map in the Map view (Google Maps API) allows us to visualize which areas of Bogotá have the highest concentration of visits.
+Areas highlighted in red indicate more pedidos or higher demand.
+
+This feature helps EPS partners identify high-demand zones, optimize inventory distribution, and plan potential new branches or delivery routes.
+The calculation can be done by aggregating all coordinates within a defined geographic radius and representing them as intensity values on the map.
 # Analitycs Pipeline
 
 <img width="1011" height="567" alt="imagen" src="https://github.com/user-attachments/assets/d4e1269f-4547-45a0-8f35-42693f185c71" />
