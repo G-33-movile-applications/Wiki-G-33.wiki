@@ -1,6 +1,5 @@
 # Implemented Bussines Questions
 
-## Kotlin:
 ### Type 1 – Failed Login Attempts by Device Type and OS Version
 
 Answer:
