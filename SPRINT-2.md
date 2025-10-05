@@ -9,6 +9,22 @@ By calculating the duration between these timestamps, the system determines how 
 This information will be visualized in a **Looker dashboard**, providing insights for the development team to improve retention and overall app usability.  
 
 ---
+### Type 2 -Most used option by the user when claiming his medicine
+**Answer**
+We answered this by analyzing the pedidos collection in Firestore (synced into BigQuery).
+Each order (pedido) contains a field that specifies whether the medicine was delivered to the user’s home or picked up in a pharmacy (entregaEnTienda or delivery flag).
+
+By aggregating this field, we were able to determine the relative distribution of delivery vs. pickup across all orders.
+
+
+**If Delivery dominates:** Pharmacies and logistics partners need to strengthen last-mile delivery operations (inventory synchronization, driver availability, delivery windows).
+
+
+**If Pickup dominates:** Focus on pharmacy in-store experience (shorter queues, stock availability, faster claim process).
+
+We made an in-app dashboard as funtionality
+
+---
 
 ### Type 3 – Factors Influencing Delivery vs. Pickup Choice  
 **Answer:**  
