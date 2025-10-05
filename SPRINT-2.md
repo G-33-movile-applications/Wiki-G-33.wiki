@@ -73,6 +73,11 @@ Data includes:
 
 
 # Architectural Desing
+## Arquitectural styles and patterns Implemented
+<img width="1080" height="1022" alt="Arquitectural Style" src="https://github.com/user-attachments/assets/a36ff628-d183-4619-9e2c-82d010847548" />
+
+## Desging Patterns Implemented 
+<img width="1080" height="1214" alt="Pattern arquitecture" src="https://github.com/user-attachments/assets/0d44862a-d4fa-4bc2-9606-625e60b7f6e4" />
 
 # Implemented Functionalitites
 
