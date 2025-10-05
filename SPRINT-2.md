@@ -167,4 +167,91 @@ The Factory ensures that the correct subclass or configuration is created dynami
 | 4  | **Authorizations** | Manage and verify medical authorizations required for certain acces to medicines. |
 | 5  | **Home Delivery Request** | Request the delivery of medicines or supplies to a registered address. |
 | 6  | **Distribution Points Visualization** | Interactive map or list showing available distribution points and their updated status. |
+
+# Implemented Features
+
+## Sensor-Based Functionality: GPS for Pharmacy Locator
+
+**Implemented in:** `MapScreen`  
+**Uses:** Device's GPS sensor via `Geolocator` package
+
+**Features:**
+- Requests location permissions  
+- Gets real-time user location  
+- Shows nearby pharmacies within 5km radius  
+- Calculates distances using Haversine formula  
+- Updates markers automatically  
+- Includes recenter button for quick navigation  
+
+## Analytics Pipeline: Delivery vs Pickup Analysis
+
+**Implemented in:** `DeliveryAnalyticsScreen`
+
+**Features:**
+- Visualizes delivery vs pickup preferences  
+- Shows monthly trends in a bar chart  
+- Calculates percentages for each delivery method  
+- Supports date range filtering  
+- Real-time data updates from Firestore  
+
+## Context-Aware Functionality: Smart Delivery Timing
+
+**Implemented in:** `MapScreen`
+**Features**
+- Time of day  
+- User's location  
+- Pharmacy operating hours  
+- Historical delivery patterns 
+
+## Smart Features: Location-Based Services
+
+**Implemented in:** `MapScreen`
+
+**Features:**
+- Auto-sorts pharmacies by proximity  
+- Shows only relevant nearby locations (within 5km)  
+- Updates in real-time as user moves  
+- Provides distance-aware pharmacy recommendations  
+
+
+## Smart Features: Location-Based Services
+
+**Implemented in:** `MapScreen`
+
+**Features:**
+- Auto-sorts pharmacies by proximity  
+- Shows only relevant nearby locations (within 5km)  
+- Updates in real-time as user moves  
+- Provides distance-aware pharmacy recommendations  
+
+
+
+## User Authentication: Secure Login System
+
+**Implemented in:** `LoginScreen`
+
+**Features:**
+- Email/password authentication  
+- Form validation  
+- Error handling  
+- Secure password storage  
+- "Remember me" functionality  
+- Password recovery option  
+- Registration flow  
+
+
+
+## External Services: Google Maps Integration
+
+**Implemented in:** `MapScreen`
+
+**Features:**
+- Google Maps API integration  
+- Custom markers for pharmacies  
+- Interactive map controls  
+- Location search  
+- Distance calculation  
+- Real-time updates from Firestore backend  
+- Custom info windows for pharmacy details  
+
  
