@@ -208,6 +208,31 @@ The Factory ensures that the correct subclass or configuration is created dynami
 * Centralizes object creation logic.
 * Simplifies code and avoids repetitive conditionals in other layers.
 
+## Tactics
+### Modifiability & Maintainability
+- Goal: Make the application easy to modify, extend, and maintain over time.
+
+#### Tactics
+1. Apply MVVM + Repository + Facade to decouple the UI from business logic and data access layers.
+1. Use Dependency Injection (DI) with tools like get_it, riverpod, or provider to easily swap implementations.
+1. Define clear interfaces for repositories and services (e.g., IUserRepository, IMedicamentRepository), allowing for easier mocking and testing.
+1. Feature modularization: split the app into functional modules (auth, medicaments, orders, profile).
+1. Leverage the Facade pattern to orchestrate repositories and shield the ViewModel from internal details.
+1. Separate business logic into reusable services to minimize cross-dependencies.
+
+### Scalability
+
+- Goal: Support increasing numbers of users and transactions without performance degradation.
+
+####Tactics: 
+
+1. Logically separate Firestore collections by entity or client type to improve query performance.
+1. Leverage Pub/Sub or Cloud Messaging for event-driven and distributed processing.
+1. Implement pagination and lazy loading for large data lists to avoid over-fetching.
+1. Optimize indexes and queries in Firebase to reduce latency and improve throughput.
+1. Monitor scalability metrics via Firebase Performance and Google Looker dashboards to detect bottlenecks early.
+
+
 # Implemented Functionalitites
 
 | #  | Feature | Description |
