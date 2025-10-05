@@ -224,7 +224,7 @@ The Factory ensures that the correct subclass or configuration is created dynami
 
 - Goal: Support increasing numbers of users and transactions without performance degradation.
 
-####Tactics: 
+#### Tactics: 
 
 1. Logically separate Firestore collections by entity or client type to improve query performance.
 1. Leverage Pub/Sub or Cloud Messaging for event-driven and distributed processing.
