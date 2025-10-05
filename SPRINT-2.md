@@ -74,10 +74,86 @@ Data includes:
 
 # Architectural Desing
 ## Arquitectural styles and patterns Implemented
+
 <img width="480" height="1022" alt="Arquitectural Style" src="https://github.com/user-attachments/assets/a36ff628-d183-4619-9e2c-82d010847548" />
+### Layer Arquitecture
+Layer | Description
+-- | --
+Presentation Layer | Implemented with Flutter and Kotlin, it provides the user interface and handles all interactions.
+Domain Layer | Contains ViewModels and business logic.
+Data Layer | Responsible for data persistence and retrieval via repositories, connecting through the API Gateway to Firebase services.
+Integration Layer | Uses an API Gateway to centralize communication between the mobile app and backend services (Firebase Functions, Firestore, Auth, etc.).
+Analytics Layer | Extracts and transforms data using Google Looker for business intelligence and visualization.
+
+The system follows a layered architecture combined with an event-driven communication model and an API Gateway for backend interaction.
+This structure allows scalability, maintainability, and clear separation of concerns between UI, business logic, and data access.
+
+### MVVM Pattern
+The app follows the Model–View–ViewModel (MVVM) pattern to separate UI from business logic:
+* Model: Represents data structures such as users, medicaments, and pharmacies.
+* View: Composed of Flutter widgets and Kotlin views that display state reactively.
+* ViewModel: Acts as the intermediary, binding UI events to data logic and repositories.
+#### Rationale:
+* Improved testability (logic separated from UI).
+* Reactive updates to the interface when data changes.
+* Cleaner state management using providers
+
+### Api Gate way
+All external communication from the Flutter app passes through an API Gateway, which routes requests to the appropriate Firebase services or backend endpoints.
+
+#### Rationale:
+* Centralized control over authentication, routing, and rate limiting.
+* Easier to secure and monitor the communication flow.
+* Decouples the app from direct database access, improving maintainability.
+
+### Event-Driven Backend
+The backend uses event-driven principles, primarily through Firebase triggers or Pub/Sub topics.
+Whenever a data change occurs (e.g., new prescription created or medication updated), events propagate through the system automatically.
+
+#### Rationale:
+* Enables asynchronous communication between components.
+* Supports real-time updates to the frontend without manual refresh.
+* Improves scalability by decoupling services.
 
 ## Desging Patterns Implemented 
 <img width="1080" height="1214" alt="Pattern arquitecture" src="https://github.com/user-attachments/assets/0d44862a-d4fa-4bc2-9606-625e60b7f6e4" />
+
+### Repository Pattern
+
+Each entity (User, Medicament, Pharmacy, etc.) has its own repository responsible for CRUD operations and communication with the data source.
+#### Rationale:
+* Abstracts data access logic.
+* Facilitates testing and mocking of data layers.
+* Supports multiple data sources (local cache, Firebase, REST APIs) with minimal UI changes.
+### Singleton Pattern
+A single ActiveUserSession instance manages the logged-in user’s data and context throughout the application.
+#### Rationale:
+* Ensures a single global point of access to session data.
+* Prevents inconsistencies or duplicate session states.
+* Simplifies access to user-related information across all layers.
+
+### Observer Pattern
+Implemented naturally in Flutter through state management tools (such as ChangeNotifier, ValueNotifier, etc.), allowing widgets and views to react automatically to state or data changes.
+#### Rationale:
+* Promotes reactive UI updates.
+* Eliminates manual UI refreshes.
+* Provides a robust mechanism for decoupled communication between data sources and the interface.
+
+### Façade Pattern
+The Facade layer centralizes the access to repositories and exposes simple, unified methods to the ViewModel and Model.
+#### Rationale:
+* Reduces complexity by hiding multiple repository interactions.
+* Creates a clear contract between the ViewModel and the data logic.
+* Facilitates maintenance by decoupling the UI from underlying implementations.
+
+### Factory Pattern
+Used in the creation of Medicament objects, since there are multiple types (e.g., tablets, syrups, injectables).
+The Factory ensures that the correct subclass or configuration is created dynamically.
+
+#### Rationale:
+* Promotes extensibility for new medicament types.
+* Centralizes object creation logic.
+* Simplifies code and avoids repetitive conditionals in other layers.
 
 # Implemented Functionalitites
 
