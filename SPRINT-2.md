@@ -1,66 +1,49 @@
 # Implemented Bussines Questions
 
-### Type 1 – Failed Login Attempts by Device Type and OS Version
+### Type 1 – Daily Active Users and Session Duration  
+**Answer:**  
+User activity data is captured through lifecycle events triggered in the `HomeActivity` and `ProfileActivity` screens. Each session’s start and end timestamps are stored in Firestore under the `user_sessions` collection.  
 
-Answer:
-Using Firebase Authentication analytics, the app can log each failed login attempt together with device metadata (Android version, manufacturer, and model).
-These events are stored in Firestore under a “login_attempts” collection. By analyzing this data daily, we can identify if a specific OS version (e.g., Android 13) or device type causes more login issues.
+By calculating the duration between these timestamps, the system determines how long users stay active during a single session. Aggregating this data on a daily basis allows monitoring of engagement trends — for example, how frequently patients check medicine availability or use delivery features.  
 
-This data can later be visualized in the dashboard module, showing a chart with the percentage of failed logins segmented by OS/device.
-Understanding these differences helps improve accessibility and user experience, for instance, by optimizing authentication flows or fixing compatibility bugs.
+This information will be visualized in a **Looker dashboard**, providing insights for the development team to improve retention and overall app usability.  
 
-### Type 1 – Daily Active Users and Session Duration
+---
 
-Answer:
-The app records when users open and close the app through lifecycle events in HomeActivity and ProfileActivity.
-Each session start and end time is stored in Firestore under a “user_sessions” collection.
+### Type 3 – Factors Influencing Delivery vs. Pickup Choice  
+**Answer:**  
+This analysis focuses on how patients interact with the **Pedidos (orders)** feature — specifically whether they choose **home delivery** or **in-store pickup**.  
 
-By calculating the duration between both timestamps, the system determines how long users stay active in a single session.
-Aggregating this data daily allows monitoring of engagement trends — for example, how often patients check medicine availability or use delivery features.
-These insights can later be presented in a dashboard for the development team to improve retention and usability.
+The user’s preferred mode of delivery is recorded in their profile settings, while actual order behavior is stored in the `pedidos` collection. By comparing these data points, Looker can help identify the main drivers behind each user’s choice, such as:  
 
-### Type 3 – Factors Influencing Delivery vs. Pickup Choice
+- **Distance to pharmacy** (from `puntos_fisicos` and the Map view)  
+- **Medicine availability** (from `prescripciones` and `medicamentos` data)  
+- **Patient profile** (demographics and preferences from the Profile view)  
 
-Answer:
-This analysis focuses on how patients use the “Pedidos” (orders) feature — whether they choose home delivery or pickup at a pharmacy.
+These insights help determine whether **convenience**, **location**, or **stock availability** most influence patient decisions, allowing optimization of logistics and pharmacy service offerings.  
 
-The app’s Profile screen records each user’s preferred mode (stored as part of their account preferences), while the Home and Prescription views record actual order behavior.
-By comparing these records, we can identify key factors such as:
+---
 
-Distance to pharmacy (from the Map view),
+### Type 4 – Patterns in Frequently Requested Medicines  
+**Answer:**  
+The Prescription module stores all uploaded and requested medicines in Firestore, including timestamps and pharmacy location data.  
 
-Medicine availability (from Prescriptions module),
+By analyzing these records in BigQuery and visualizing them in Looker, we can uncover patterns such as:  
+- The **most requested medicines** (e.g., for chronic treatments like hypertension or diabetes)  
+- **Peak request hours** (morning, afternoon, or night)  
+- **Geographic trends** (pharmacies or areas with higher demand)  
 
-and patient profile data (from Profile view).
+These insights support **pharmacy inventory planning**, helping forecast demand and optimize stock levels. Looker dashboards can display the top medicines and their trends over time or across locations.  
 
-This information helps determine whether convenience, location, or stock availability drives the user’s decision, providing valuable insights for optimizing logistics and pharmacy services.
+---
 
-### Type 4 – Patterns in Frequently Requested Medicines
+### Type 5 – Areas with the Highest Concentration of Pharmacy Visits  
+**Answer:**  
+Each `pedido` (order) references a pharmacy location via latitude and longitude stored in the `puntos_fisicos` collection. By grouping all orders by coordinates, we can identify **density clusters** that represent high concentrations of visits.  
 
-Answer:
-The Prescription module stores all uploaded and requested medicines in Firestore with timestamps and location data.
-By analyzing these entries, we can identify patterns such as:
+A **heat map visualization** in Looker (or within the app using the Google Maps API) can highlight zones with greater pharmacy activity — for instance, red areas indicating high volumes of pedidos.  
 
-Most requested medicines (e.g., for chronic conditions like hypertension or diabetes),
-
-Peak request times (morning, afternoon, night),
-
-and Geographic trends (pharmacies with highest demand).
-
-This data supports stock management by helping pharmacies predict which medicines are needed and when.
-These insights could be visualized in a dashboard showing top medicines and their temporal or spatial trends.
-
-### Type 5 – Areas with Highest Concentration of Pharmacy Visits
-
-Answer:
-Each pedido (order) is linked to a specific pharmacy location through its latitude and longitude.
-By grouping all orders based on coordinates, we can calculate density clusters of pharmacy visits.
-
-Implementing a heat map in the Map view (Google Maps API) allows us to visualize which areas of Bogotá have the highest concentration of visits.
-Areas highlighted in red indicate more pedidos or higher demand.
-
-This feature helps EPS partners identify high-demand zones, optimize inventory distribution, and plan potential new branches or delivery routes.
-The calculation can be done by aggregating all coordinates within a defined geographic radius and representing them as intensity values on the map.
+This analysis enables **EPS partners** to detect high-demand regions, optimize logistics, adjust stock distribution, and plan potential new pharmacy branches or delivery routes.  
 # Analitycs Pipeline
 
 <img width="1011" height="567" alt="imagen" src="https://github.com/user-attachments/assets/d4e1269f-4547-45a0-8f35-42693f185c71" />
