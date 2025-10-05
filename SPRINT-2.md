@@ -76,7 +76,9 @@ Data includes:
 ## Arquitectural styles and patterns Implemented
 
 <img width="480" height="1022" alt="Arquitectural Style" src="https://github.com/user-attachments/assets/a36ff628-d183-4619-9e2c-82d010847548" />
+
 ### Layer Arquitecture
+
 Layer | Description
 -- | --
 Presentation Layer | Implemented with Flutter and Kotlin, it provides the user interface and handles all interactions.
