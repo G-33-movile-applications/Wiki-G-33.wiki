@@ -255,7 +255,7 @@ The Factory ensures that the correct subclass or configuration is created dynami
 - Real-time updates from Firestore backend  
 - Custom info windows for pharmacy details  
 
-#Ethics video
+# Ethics video
 [Youtube video](https://youtu.be/fs2csGs4cqw)
 
 
