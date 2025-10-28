@@ -1,6 +1,6 @@
 
 # Kotlin
-- [KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/_new#mymeds-app---complete-implementation-of-coroutines-and-dispatchers)
+- [KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation#kotlin-multithreading-technical-documentation)
 - [implement strategies for managing local storage](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation/_edit#-complete-persistence-documentation---mymeds-app)
 
 ## KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION
