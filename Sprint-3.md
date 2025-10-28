@@ -1,18 +1,14 @@
 <html>
-<body>
-<!--StartFragment--><html><head></head><body><p>Here you go—the entire content translated to English and kept in pure Markdown (structure, tables, code blocks, and formatting preserved):</p>
-<hr>
-<h1>Literals</h1>
+
 <h2>Flutter</h2>
-<ul>
-<li>
-<p><a href="https://chatgpt.com/g/g-p-68e0986c5ec08191b0f63e04e5ac9a36-moviles/c/url">text</a></p>
-</li>
-</ul>
+
+
+
+
 <h2>Kotlin</h2>
 <ul>
 <li>
-<p><a href="https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3#documentaci%C3%B3n-t%C3%A9cnica-de-multithreading-kotlin">KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION</a></p>
+[multithreading-technical-documentation](url)
 </li>
 </ul>
 <hr>
