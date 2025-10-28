@@ -5,16 +5,12 @@
 
 
 
-<h2>Kotlin</h2>
-<ul>
-<li>
-[multithreading-technical-documentation](url)
-</li>
-</ul>
-<hr>
-<h2>KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION</h2>
-<h3>MyMeds App – Complete Implementation of Coroutines and Dispatchers</h3>
-<hr>
+## Kotlin
+1) [multithreading-technical-documentation](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3#kotlin-multithreading-technical-documentation)
+
+### KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION
+#### MyMeds App – Complete Implementation of Coroutines and Dispatchers</h3>
+
 <h3>✅ REQUIREMENTS MET</h3>
 <p>This documentation covers the multithreading implementation across <strong>3 different activities</strong>:</p>
 
