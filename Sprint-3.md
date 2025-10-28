@@ -1,3 +1,11 @@
+
+Literales:
+# FLutter
+- [text](url)
+
+# Kotlin
+- [DOCUMENTACIÓN TÉCNICA DE MULTITHREADING KOTLIN](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3#documentaci%C3%B3n-t%C3%A9cnica-de-multithreading-kotlin)
+
 ## DOCUMENTACIÓN TÉCNICA DE MULTITHREADING KOTLIN
 ### MyMeds App - Implementación Completa de Corrutinas y Dispatchers
 
