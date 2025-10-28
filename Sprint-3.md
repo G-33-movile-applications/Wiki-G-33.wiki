@@ -4,7 +4,7 @@ Literals:
 - [text](url)
 
 # Kotlin
-- [KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3#documentaci%C3%B3n-t%C3%A9cnica-de-multithreading-kotlin)
+- [KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION](hhttps://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3#kotlin-multithreading-technical-documentation)
 
 ## KOTLIN MULTITHREADING TECHNICAL DOCUMENTATION
 ### MyMeds App - Complete Implementation of Coroutines and Dispatchers
