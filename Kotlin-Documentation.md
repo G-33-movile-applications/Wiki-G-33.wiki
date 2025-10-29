@@ -80,13 +80,10 @@
     parsedMedications = medications
 }
 </code></pre>
-<p><strong>Incorrect vs Correct Usage</strong>:</p>
-<pre><code class="language-kotlin">// INCORRECT: Crash from modifying UI from I/O thread
-viewModelScope.launch(Dispatchers.IO) {
-    processing = true  // CalledFromWrongThreadException
-}
+<p><strong>Correct Usage</strong>:</p>
+<pre><code class="language-kotlin">
 
-// CORRECT: Context switch to Main
+//Context switch to Main
 viewModelScope.launch(Dispatchers.IO) {
     withContext(Dispatchers.Main) {
         processing = true  // Safe
