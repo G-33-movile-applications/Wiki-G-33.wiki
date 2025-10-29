@@ -9,5 +9,8 @@
 
 ## Eventual Connectivity Strategies
 
+### Type 2 
+How many medicines does a user request through the app?
+
 ## Bussines Questions
  
