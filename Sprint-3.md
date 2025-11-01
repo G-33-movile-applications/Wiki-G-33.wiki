@@ -270,15 +270,37 @@ Adopting a consistent caching strategy will significantly improve the user exper
 
 ## Bussines Questions
 
-### Type 2 
-- How many medicines does a user request & when was te last time the user claimed a medicine?
-### Type 3
-- What is the demand split (delivery vs pickup) by city and hour-of-day, and where would scheduling/options add most value?
-### Type 4
-- What times of the month do most patients request refills? 
-### Type 5
-- How does price vs distance trade-off influence pharmacy choice; what is the elasticity curve?  
-- How many sessions attempt to add >20 medicines, and what is the average basket size of these sessions?
+### Type 2 (Descriptive KPIs)
+
+- How many medicines does a user request through the app?
+Source: orders + order_items.
+
+- How long ago was the user’s last pickup/delivery claim?
+Source: orders.status=DELIVERED → now - deliveredAt.
+
+### Type 3 (Behavioral splits)
+
+- Demand split (delivery vs pickup) by city and hour‑of‑day; where would scheduling/options add value?
+Source: orders w/ deliveryType, city, createdAt hour bucket.
+
+% of users who set at least one medication reminder.
+Source: reminders grouped by userId.
+
+### Type 4 (Trends / seasonality)
+
+- What times of the month do most patients request refills?
+Source: refill_requests by day‑of‑month histogram.
+
+Which pharmacies fulfill the highest % of items on first attempt?
+Source: order_items w/ fulfilledAt and attempt=1 flag.
+
+### Type 5 (Elasticity / power‑user behavior)
+
+- Price vs distance trade‑off and elasticity curve.
+Source: catalog_prices + geodistance snapshot at order time.
+
+- How many sessions try to add >20 medicines; avg basket size of those sessions?
+Source: client events cart_add grouped by sessionId.
 
 ## Ethics Video 
 
