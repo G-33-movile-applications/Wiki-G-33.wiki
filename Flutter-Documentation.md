@@ -17,7 +17,7 @@
 - **Eventual Connectivity:** Full offline delivery queue system that synchronizes with Firestore when connectivity is restored.  
 - **Business Analytics:** Added Type 2 business question analytics—showing user medicine count and last claim date—using async aggregation and caching.
 
----
+
 
 ## Multithreading / Asynchronous Implementation
 
@@ -76,7 +76,6 @@ connectionStream.listen((status) {
 });
 ```
 
----
 
 ## Caching Strategies
 
@@ -116,7 +115,7 @@ if (cache.isValid(key)) {
 - TTL validation and SWR mechanism (**10 points**)  
 - Fully functional offline rendering
 
----
+
 
 ## Local Storage Implementation
 
@@ -152,7 +151,6 @@ void clearUserSession();
 - Preferences management with TTL validation (**5 points**)  
 - Fully integrated local session flow (**10 points**)
 
----
 
 ## Eventual Connectivity Implementation
 
@@ -197,7 +195,6 @@ if (!connectivityService.isConnected) {
 - Local storage persistence (**20 points**)  
 - Fully asynchronous, non-blocking sync logic (**20 points**)
 
----
 
 ## Business Analytics Implementation – Type 2 Question
 
@@ -250,7 +247,7 @@ Firestore → AppRepositoryFacade.getUserMedicineStats()
 - Caching & offline support (**10 points**)  
 - Analytics integration in UI (**10 points**)
 
----
+
 
 ## Architecture & Data Flow Summary
 
