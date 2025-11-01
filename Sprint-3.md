@@ -121,11 +121,28 @@ Direct upload to Firebase Firestore
 Data cleared from local state after success
 
 
--Reconnection:
+- Reconnection:
 1. WorkManager automatically triggers NfcSyncWorker
 2. Uploads all pending prescriptions
 3. Removes successfully synced entries from Room database
 
+- Caching and Retrieving Strategy:
+ ``` // Check network first
+if (isNetworkAvailable()) {
+    saveToFirebase(currentUserId, dataToSave, onComplete)
+} else {
+    // Queue for later sync
+    viewModelScope.launch(Dispatchers.IO) {
+        val nfcDataJson = gson.toJson(dataToSave)
+        val offlinePrescription = NfcPrescriptionEntity(
+            userId = currentUserId,
+            nfcDataJson = nfcDataJson
+        )
+        offlineNfcDao.insert(offlinePrescription)
+        scheduleSync()  // WorkManager handles retry
+    }
+}
+```
 
 - Possible Antipatterns:
 
@@ -134,6 +151,33 @@ Data cleared from local state after success
 3. Not cleaning up synced data, risking duplicate uploads
 4. Blocking UI thread during network operations
 
+### 5.2 Login and Session Management
+
+Scenario: User tries to log in without connection or wants to maintain session across app restarts.
+Strategy (System stimuli and responses):
+
+Firebase Authentication handles credential validation (requires network)
+Session persistence:
+
+DataStore Preferences stores "Keep me signed in" flag
+Last login timestamp enables auto-login for 7 days
+Valid session + enabled preference = bypass login screen
+
+
+- Offline handling:
+
+1. If logged in: stored session allows app access (main screen loads cached data)
+2. If not logged in + no network: "No connection. Please log in when the network is restored."
+3. Logout clears session data completely
+
+
+
+- Possible Antipatterns:
+
+1. Generic connection errors without actionable guidance
+2. App freezing on login screen without network
+3. Not persisting session (repeated logins)
+4. Plain-text credential storage in SharedPreferences
 
 6. Example folder / module structure
 /data
