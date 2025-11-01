@@ -2,15 +2,15 @@
 
 ## Features List
 
-### Juan Diego
+### Juan Diego:
 #### Sprint 2
 #### Sprint 3
 
-### Pablo
+### Pablo:
 #### Sprint 2
 #### Sprint 3
 
-### Santiago
+### Santiago:
 #### Sprint 2
 
 1. **Analytics View**
