@@ -1,4 +1,4 @@
-# Design Solutions Eventual Conectivity 
+# Eventual Conectivity Solutions
 
 ## Solution #1
 
@@ -93,3 +93,9 @@ On startup, if Wi‑Fi is available and there’s a pending update, ProfileSyncS
 
 ## Solution #2
 ## Solution #3
+
+# Local Storage Solutions
+
+# Multi-threading Solutions
+
+# Caching Solutions
