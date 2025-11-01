@@ -8,36 +8,36 @@
 # General Info 
 
 ## Eventual Connectivity Strategies
-# Caching Strategy for the App  
-## 1. Objective  
+### Caching Strategy for the App  
+### 1. Objective  
 - Improve **resilience** against network disconnections: if there is no network, the app should still work with data previously loaded.  
 - Improve **user experience**: avoid blank screens, infinite spinners, loss of information.  
 - Optimize **network usage** and latency: leverage cached data when valid, refresh only when necessary.
 
-## 2. Philosophy  
+### 2. Philosophy  
 - *“On-network response → cache”*: every time the app makes a successful network request, store the result in the local cache.  
 - *“Fallback to cache”*: if the network request fails (due to disconnection, timeout, etc.), the app retrieves the available data in the cache.  
 - Define expiration/validity policies to avoid showing data that is too old without warning.  
 - Maintain an “offline-first” layer for certain critical functionalities (for example, viewing recent data) and “deferred synchronization” for others (for example, submissions done offline that will attempt when network returns).
 
-## 3. Scope / Typical Usage  
-### 3.1 Read-use cases  
+### 3. Scope / Typical Usage  
+#### 3.1 Read-use cases  
 - When loading the main screen (“home”), the app tries to make a request.  
   - If network OK: load the data, show to the user, and save it in cache.  
   - If fails or no network: retrieve from cache, show whatever is available, and indicate to the user that the data may be outdated.  
 - When viewing user profile, history, notifications, etc: use the same flow.  
-### 3.2 Write-use cases or critical actions  
+#### 3.2 Write-use cases or critical actions  
 - If the user performs an action that requires network (e.g., submit review, book appointment, etc) but there is no connection:  
   - Save locally the pending action (in a “submission queue”).  
   - When reconnection is detected, process the queue and synchronize with the backend.  
 - On registration or login, if there is no network, show clear warnings, and/or prevent advancing until reconnection, depending on the case.
 
-## 4. Architecture / Technical Components  
-### 4.1 Local storage  
+### 4. Architecture / Technical Components  
+#### 4.1 Local storage  
 - Read cache: lightweight database or key-value storage, e.g., SQLite, Room (Android), Hive (Flutter).  
 - Pending actions queue: persistent local storage for actions to be sent later.  
 - Metadata: store timestamp of last fetch, sync status, etc.  
-### 4.2 Network request logic  
+#### 4.2 Network request logic  
 Pseudocode:
 
 ```text
@@ -197,5 +197,11 @@ Adopting a consistent caching strategy will significantly improve the user exper
 ## Bussines Questions
 
 ### Type 2 
-How many medicines does a user request through the app?
- 
+- How many medicines does a user request & last time the user claimed las medicine?
+### Type 3
+- What is the demand split (delivery vs pickup) by city and hour-of-day, and where would scheduling/options add most value?
+### Type 4
+- What times of the month do most patients request refills? 
+### Type 5
+- How does price vs distance trade-off influence pharmacy choice; what is the elasticity curve?  
+- How many sessions attempt to add >20 medicines, and what is the average basket size of these sessions?
