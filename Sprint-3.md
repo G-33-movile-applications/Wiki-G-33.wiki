@@ -37,6 +37,7 @@
 - Read cache: lightweight database or key-value storage, e.g., SQLite, Room (Android), Hive (Flutter).  
 - Pending actions queue: persistent local storage for actions to be sent later.  
 - Metadata: store timestamp of last fetch, sync status, etc.  
+
 #### 4.2 Network request logic  
 Pseudocode:
 
@@ -99,7 +100,80 @@ For another functionality (“notifications”): the data is cached the first ti
 
 Use of a storage queue for pending submissions (e.g., submit a review when connection is recovered).
 
-5. Recommendations for your project
+
+### Eventual Connectivity Scenarios
+
+#### 5.1 Register
+
+Scenario: Tap Registrar; network drops before request.
+
+Strategy
+
+Persist the form as a draft in Room (signup_drafts).
+
+Banner/toast: “Guardando tu registro… podrás reintentar cuando haya internet.”
+
+On reopen: prefill from draft. On success: delete draft. Idempotent by email.
+
+Antipatterns
+
+No feedback; advancing past server‑validation while offline; not persisting the form.
+
+Data: all form fields, timestamps, form version.
+Justification: prevents data loss; clear retry path.
+
+#### 5.2 Login
+
+Scenario: Login without connection.
+
+Strategy
+
+Keep last authenticated session (Encrypted DataStore + user_snapshots).
+
+If session exists → limited offline mode (read‑only). Else, block with clear message.
+
+Cerrar sesión wipes local session and tokens.
+
+#### 5.3 Profile
+
+Cache profile; render cached instantly if offline.
+
+Live sections show requires connection placeholders.
+
+When online, merge and clear “stale” markers.
+
+#### 5.4 Home Dashboard
+
+Render last known good state from Room + in‑memory LRU.
+
+Pull‑to‑refresh and background retries with banners (Sin conexión, Reintentando…).
+
+#### 5.5 Upload Prescription (PDF/Photo + OCR)
+
+Save locally first (encrypted file + metadata status local_only|queued|processing|synced|failed).
+
+Defer cloud OCR via PrescriptionUploadWorker when network is available.
+
+UI badge: Pendiente de sincronizar with retry/cancel.
+
+#### 5.6 Create Cart & Checkout (Order)
+
+If offline, disable Confirmar; offer Guardar como borrador.
+
+Persist order_drafts with idempotency key. OrderSyncWorker posts on reconnect.
+
+Never capture payments offline; if capture later fails, mark payment_pending and notify.
+
+#### 5.7 Delete Prescription (online‑only rule)
+
+Block deletion without internet; explain inline. Allow local archive (soft‑hide) until server confirms hard delete.
+
+#### 5.8 Pharmacy Catalog & Inventory
+
+Cache last catalog per pharmacy with version; after TTL mark stale and show availability buckets (Low/Med/High) instead of exact counts. 
+
+
+6. Recommendations for your project
 
 Define which endpoints should follow this strategy: data lists, catalogs, user profile, etc.
 
