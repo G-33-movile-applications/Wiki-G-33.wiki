@@ -8,39 +8,39 @@
 # General Info 
 
 ## Eventual Connectivity Strategies
-# Estrategia de Caching para la App  
-## 1. Objetivo  
-- Mejorar la **resiliencia** frente a desconexiones de red: si no hay red, que la app aún pueda funcionar con datos previamente cargados.  
-- Mejorar la **experiencia de usuario**: evitar pantallas en blanco, “spinners” infinitos, pérdidas de información.  
-- Optimizar el **uso de red** y la latencia: aprovechar datos en caché cuando es válido, refrescar sólo cuando sea necesario.
+# Caching Strategy for the App  
+## 1. Objective  
+- Improve **resilience** against network disconnections: if there is no network, the app should still work with data previously loaded.  
+- Improve **user experience**: avoid blank screens, infinite spinners, loss of information.  
+- Optimize **network usage** and latency: leverage cached data when valid, refresh only when necessary.
 
-## 2. Filosofía  
-- *“On-network response → cache”*: cada vez que la app realiza una petición de red exitosa, se almacena el resultado en la caché local.  
-- *“Fallback a caché”*: si la petición de red falla (por desconexión, timeout, etc.), la app recupera los datos disponibles en la caché.  
-- Definir políticas de expiración / validez para evitar mostrar datos demasiado antiguos sin aviso.  
-- Mantener una capa de “offline-first” en ciertas funcionalidades críticas (por ejemplo, visualización de datos recientes) y “sincronización diferida” en otras (por ejemplo, envíos realizados offline que se intentarán cuando haya red).
+## 2. Philosophy  
+- *“On-network response → cache”*: every time the app makes a successful network request, store the result in the local cache.  
+- *“Fallback to cache”*: if the network request fails (due to disconnection, timeout, etc.), the app retrieves the available data in the cache.  
+- Define expiration/validity policies to avoid showing data that is too old without warning.  
+- Maintain an “offline-first” layer for certain critical functionalities (for example, viewing recent data) and “deferred synchronization” for others (for example, submissions done offline that will attempt when network returns).
 
-## 3. Alcance / Uso típico  
-### 3.1 Casos de uso de lectura  
-- Al cargar la pantalla principal (“home”), la app intenta hacer una petición.  
-  - Si red OK: cargar los datos, mostrar al usuario, y guardarlos en caché.  
-  - Si falla o no hay red: recuperar del caché, mostrar lo que haya, e indicar al usuario que puede haber datos desactualizados.  
-- Al ver perfil del usuario, historial, notificaciones, etc: usar el mismo flujo.  
-### 3.2 Casos de uso de escritura o acciones críticas  
-- Si el usuario realiza una acción que requiere red (ej: enviar review, reservar cita, etc) pero no hay conexión:  
-  - Guardar localmente la acción pendiente (en “cola de envío”).  
-  - Cuando se detecte reconexión, procesar la cola y sincronizar con el backend.  
-- Al registrarse o logearse, si no hay red, mostrar avisos claros, y/o impedir avanzar hasta reconexión, dependiendo del caso.
+## 3. Scope / Typical Usage  
+### 3.1 Read-use cases  
+- When loading the main screen (“home”), the app tries to make a request.  
+  - If network OK: load the data, show to the user, and save it in cache.  
+  - If fails or no network: retrieve from cache, show whatever is available, and indicate to the user that the data may be outdated.  
+- When viewing user profile, history, notifications, etc: use the same flow.  
+### 3.2 Write-use cases or critical actions  
+- If the user performs an action that requires network (e.g., submit review, book appointment, etc) but there is no connection:  
+  - Save locally the pending action (in a “submission queue”).  
+  - When reconnection is detected, process the queue and synchronize with the backend.  
+- On registration or login, if there is no network, show clear warnings, and/or prevent advancing until reconnection, depending on the case.
 
-## 4. Arquitectura / Componentes técnicos  
-### 4.1 Almacenamiento local  
-- Caché de lectura: base de datos ligera o almacenamiento key-value, por ejemplo: SQLite, Room (Android), Hive (Flutter).  
-- Cola de acciones pendientes: almacenamiento local persistente para acciones que se enviarán luego.  
-- Metadatos: almacenar timestamp de último fetch, estado de sincronización, etc.  
-### 4.2 Lógica de petición de red  
-Pseudocódigo:
+## 4. Architecture / Technical Components  
+### 4.1 Local storage  
+- Read cache: lightweight database or key-value storage, e.g., SQLite, Room (Android), Hive (Flutter).  
+- Pending actions queue: persistent local storage for actions to be sent later.  
+- Metadata: store timestamp of last fetch, sync status, etc.  
+### 4.2 Network request logic  
+Pseudocode:
 
-```Dart
+```text
 func fetchData(endpoint) -> Data {
   if (networkAvailable()) {
     try {
@@ -48,15 +48,15 @@ func fetchData(endpoint) -> Data {
       cache.save(endpoint, data, timestamp=now)
       return data
     } catch (error) {
-      // red disponible pero fallo u otro error
+      // network available but failed or another error
       if (cache.has(endpoint)) {
         return cache.get(endpoint)
       } else {
-        throw error  // o manejar “no datos”
+        throw error  // or handle “no data”
       }
     }
   } else {
-    // sin red
+    // no network
     if (cache.has(endpoint)) {
       return cache.get(endpoint)
     } else {
@@ -64,58 +64,58 @@ func fetchData(endpoint) -> Data {
     }
   }
 }
-```
-4.3 Política de expiración / validez
 
-Al almacenar en caché, registrar timestampLastFetch.
+4.3 Expiration / validity policy
 
-Al recuperar de caché con red disponible, evaluar si el dato es “demasiado antiguo” (por ejemplo, mayor a X minutos/hours) y en ese caso forzar una petición de red o mostrar aviso de “datos desactualizados”.
+When caching, record timestampLastFetch.
 
-Opcional: usar un “cache invalidation” para ciertos endpoints críticos (por ejemplo, listas que cambian frecuentemente).
+When retrieving from cache with network available, evaluate if the data is “too old” (for example, older than X minutes/hours) and in that case force a network request or show a “data outdated” warning.
 
-4.4 Detección de red / reconexión
+Optional: use “cache invalidation” for certain critical endpoints (for example, lists that change frequently).
 
-Monitorear cambios en conectividad (WiFi, 4G/5G, offline).
+4.4 Network detection / reconnection
 
-Cuando se detecta reconexión tras offline, intentar tareas pendientes:
+Monitor changes in connectivity (WiFi, 4G/5G, offline).
 
-Enviar cola de acciones escritas offline.
+When reconnection is detected after offline, attempt pending tasks:
 
-Refrescar datos en caché si corresponde.
+Send queued offline-written actions.
 
-4.5 Visualización de estado de la caché / red
+Refresh cached data if appropriate.
 
-Mostrar al usuario que está “offline” o “mostrando datos en caché” cuando aplica.
+4.5 Cache/network state UI
 
-Usar UI de “pull to refresh” para que el usuario pueda forzar actualización cuando red vuelve.
+Show the user that they are “offline” or “viewing cached data” when applicable.
 
-Evitar spinners indefinidos o pantallas de bloqueo sin explicación.
+Use a “pull to refresh” UI so the user can force an update when the network returns.
 
-4.6 Ejemplos de implementación (tomados de los sprints)
+Avoid indefinite spinners or blocking screens without explanation.
 
-En uno de los proyectos, para la pantalla de “Home Page”: si no hay conexión, se muestra directamente los datos de caché y se habilita “pull to refresh” para intentar de nuevo.
+4.6 Implementation examples (taken from the sprints)
 
-Para otra funcionalidad (“notifications”): los datos se cachean la primera vez que se obtienen con red, luego se muestran offline y cuando vuelve la red se sincroniza nuevas notificaciones.
+In one of the projects, for the “Home Page” screen: if there is no connection, it displays directly the cached data and enables “pull to refresh” to try again.
 
-Uso de una cola de almacenamiento para envíos pendientes (por ejemplo, enviar review cuando se recupere conexión).
+For another functionality (“notifications”): the data is cached the first time it is obtained with network, then displayed offline and when the network returns new notifications are synchronized.
 
-5. Recomendaciones para tu proyecto
+Use of a storage queue for pending submissions (e.g., submit a review when connection is recovered).
 
-Define qué endpoints deben seguir esta estrategia: listas de datos, catálogos, perfil usuario, etc.
+5. Recommendations for your project
 
-Define qué datos no deben cachearse o deben tener acceso únicamente online (por ejemplo, datos de login/registro que requieren verificación en backend).
+Define which endpoints should follow this strategy: data lists, catalogs, user profile, etc.
 
-Define capacidad máxima de caché (por ejemplo, número de elementos, tamaño en MB) y políticas de expulsión (por ejemplo LRU).
+Define which data should not be cached or should be accessible only online (for example login/registration data that requires backend verification).
 
-Implementa pruebas con simulación de estado offline/online para verificar que la app se comporta correctamente.
+Define maximum cache capacity (e.g., number of items, size in MB) and eviction policies (e.g., LRU).
 
-Ofrece feedback visual al usuario cuando está en modo offline o usando datos en caché, para evitar confusión.
+Implement tests with offline/online state simulation to verify that the app behaves correctly.
 
-Monitorea métricas: tasa de fallos por conexión, porcentaje de usuarios que usan la app en modo offline, tiempo hasta última sincronización.
+Provide visual feedback to the user when in offline mode or using cached data, to avoid confusion.
 
-Documenta la estrategia en el equipo para que otros desarrolladores sepan cuándo usar caché, cuándo invalidarla, etc.
+Monitor metrics: failure rate due to connectivity, percentage of users using the app offline, time since last synchronization.
 
-6. Ejemplo de estructura de carpetas / módulos
+Document the strategy in the team so other developers know when to use cache, when to invalidate, etc.
+
+6. Example folder / module structure
 /data
   /local
     CacheManager.swift / CacheManager.kt / cache_manager.dart
@@ -129,70 +129,69 @@ Documenta la estrategia en el equipo para que otros desarrolladores sepan cuánd
 /utils
   NetworkChecker.kt / network_checker.dart
 
-7. Flujo de datos completo
+7. Full data flow
 
-Usuario abre pantalla → check de conectividad.
+User opens screen → check connectivity.
 
-Si red disponible → petición al servidor.
+If network available → send request to server.
 
-Respuesta recibida → mostrar datos + guardar en caché con timestamp.
+Response received → show data + save in cache with timestamp.
 
-Si la petición falla → revisar caché:
+If request fails → check cache:
 
-Si hay datos válidos → mostrar caché + aviso.
+If valid data exists → show cache + warning.
 
-Si no hay datos → mostrar mensaje de error / indicar que no hay datos.
+If no data → show error message / indicate no data.
 
-Si red no disponible → cargar directamente desde caché:
+If network not available → load directly from cache:
 
-Si hay datos → mostrarlo + indicar “estás offline / viendo datos guardados”.
+If data present → show it + indicate “you are offline / viewing stored data”.
 
-Si no hay datos → mostrar pantalla de “sin datos por falta de conexión”.
+If no data → show “no data due to lack of connection” screen.
 
-Cuando usuario realiza una acción de escritura (por ejemplo “enviar review”):
+When the user performs a write action (for example “submit review”):
 
-Si red disponible → enviar al servidor normalmente.
+If network available → send normally to server.
 
-Si red no disponible → guardar la acción en la cola local con estado “pendiente”.
+If network not available → store the action in the local queue with status “pending”.
 
-Cuando reconexión detectada → tratar cola pendiente: intentar enviar. Si éxito → borrar de cola; si falla → mantener o marcar error. También entonces, si corresponde, refrescar datos principales desde la red y actualizar caché.
+When reconnection detected → process the pending queue: try to send. If success → remove from queue; if fails → keep or mark error. Also then, if appropriate, refresh main data from network and update cache.
 
-8. Consideraciones de validación / seguridad
+8. Validation / Security Considerations
 
-Asegúrate de que los datos almacenados en caché no incluyan información sensible sin cifrar (por ejemplo tokens, credenciales).
+Ensure that cached data does not include sensitive information without encryption (for example tokens, credentials).
 
-Define tiempo máximo que se considera seguro usar datos en caché antes de requerir una actualización.
+Define maximum time that it is safe to use cached data before requiring an update.
 
-Maneja bien los conflictos de sincronización: por ejemplo, si una acción pendiente se realizó offline pero al reconectar el estado en el servidor cambió (slot ya reservado, dato modificado). Debes notificar al usuario del resultado.
+Handle synchronization conflicts properly: for example, if a pending action was done offline but when reconnecting the server state changed (slot already reserved, data modified). The user should be notified of the result.
 
-Evita pérdidas de memoria o crecimiento ilimitado de la caché o cola offline.
+Avoid memory leaks or unlimited growth of the cache or offline queue.
 
-9. Check-list para el equipo
+9. Team Check-list
 
- Identificar endpoints aptos para caching.
+ Identify endpoints suitable for caching.
 
- Definir capacidad y políticas de caché (expiración, LRU, etc).
+ Define cache capacity and policies (expiration, LRU, etc).
 
- Implementar módulo de detección de conectividad.
+ Implement connectivity detection module.
 
- Implementar flujo “on network response → cache”.
+ Implement “on network response → cache” flow.
 
- Implementar flujo “fallback al caché” en caso de fallo de red.
+ Implement “fallback to cache” flow on network failure.
 
- Implementar cola de acciones pendientes para escrituras offline.
+ Implement queue of pending actions for offline writes.
 
- Añadir UI para mostrar estado offline / datos en caché.
+ Add UI to show offline state / cached data.
 
- Añadir métricas / logs para ver comportamiento de caching.
+ Add metrics / logs for caching behavior.
 
- Probar escenarios offline/online (registro, login, lectura, acción pendiente).
+ Test offline/online scenarios (registration, login, read, pending write).
 
- Documentar la estrategia en la wiki del proyecto.
+ Document the strategy in the project wiki.
 
-10. Conclusión
+10. Conclusion
 
-Adoptar una estrategia consistente de caching mejorará significativamente la experiencia de usuario cuando la red sea inestable o nula, y aportará robustez a tu aplicación. Asegúrate de adaptar los detalles a tu stack tecnológico (Android nativo, Flutter, React Native, etc), pero los principios clave — petición de red, almacenamiento, fallback, sincronización — se mantienen.
-
+Adopting a consistent caching strategy will significantly improve the user experience when the network is unstable or absent, and will add robustness to your application. Make sure to adapt the details to your technology stack (native Android, Flutter, React Native, etc.), but the key principles — network request, storage, fallback, synchronization — remain the same.
 
 
 ## Bussines Questions
