@@ -101,7 +101,7 @@ For another functionality (“notifications”): the data is cached the first ti
 Use of a storage queue for pending submissions (e.g., submit a review when connection is recovered).
 
 
-### Eventual Connectivity Scenarios
+### 5. Eventual Connectivity Scenarios
 
 #### 5.1 Register
 
