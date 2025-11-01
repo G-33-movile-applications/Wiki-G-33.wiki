@@ -205,3 +205,11 @@ Adopting a consistent caching strategy will significantly improve the user exper
 ### Type 5
 - How does price vs distance trade-off influence pharmacy choice; what is the elasticity curve?  
 - How many sessions attempt to add >20 medicines, and what is the average basket size of these sessions?
+
+## Ethics Video 
+
+https://github.com/user-attachments/assets/7297d4e2-7f78-44d9-baee-d31aaa882432
+
+
+
+
