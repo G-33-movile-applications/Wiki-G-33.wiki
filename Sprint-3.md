@@ -103,7 +103,7 @@ Use of a storage queue for pending submissions (e.g., submit a review when conne
 
 ### 5. Eventual Connectivity Scenarios
 
-#### #### 5.1 Upload Prescription via NFC
+#### 5.1 Upload Prescription via NFC
 
 Scenario: User scans an NFC tag containing prescription data but loses connection before upload to Firebase Firestore.
 Strategy (System stimuli and responses):
@@ -117,23 +117,22 @@ Visual feedback: "✅ Guardado localmente. Se sincronizará cuando haya conexió
 
 
 - Online path:
-> Direct upload to Firebase Firestore
-> Data cleared from local state after success
+Direct upload to Firebase Firestore
+Data cleared from local state after success
 
 
 -Reconnection:
+1. WorkManager automatically triggers NfcSyncWorker
+2. Uploads all pending prescriptions
+3. Removes successfully synced entries from Room database
 
-> WorkManager automatically triggers NfcSyncWorker
-> Uploads all pending prescriptions
-> Removes successfully synced entries from Room database
 
+- Possible Antipatterns:
 
--Possible Antipatterns:
-
-> Not informing users about local storage, causing confusion
-> Attempting upload without checking network status
-> Not cleaning up synced data, risking duplicate uploads
-> Blocking UI thread during network operations
+1. Not informing users about local storage, causing confusion
+2. Attempting upload without checking network status
+3. Not cleaning up synced data, risking duplicate uploads
+4. Blocking UI thread during network operations
 
 
 6. Example folder / module structure
