@@ -96,6 +96,104 @@ On startup, if Wi‑Fi is available and there’s a pending update, ProfileSyncS
 
 # Local Storage Solutions
 
+## Solution #1
+
+**Settings, cached domain data, and in-memory session state.**  
+It is intended for quick reference and can be pasted into the repository docs.
+
+---
+
+### 🧩 Overview
+
+- **Settings (persistent, lightweight):** `SharedPreferences` (key–value).  
+- **Domain data cache (persistent, TTL-based):** `CacheService` (per-user keys, offline-first).  
+- **Session state (in-memory, reactive):** `UserSession` (`ValueListenables` for current user/data).  
+- **Network-aware background loading:** Connectivity-aware, isolate-based fetch with cache hydration.
+
+---
+
+### ⚙️ Layers
+
+#### 1. Settings persistence (`SharedPreferences`)
+
+- **Service:** `SettingsService` *(singleton)*  
+- **Initialization:** Must call `init()` once at startup.  
+- **Data stored:**
+  - `data_saver_mode_enabled` (bool)
+  - `notifications_enabled` (bool)
+  - `push_notifications_enabled` (bool)
+  - `email_notifications_enabled` (bool)
+  - `has_prompted_data_saver` (bool)
+  - `last_mobile_data_prompt_time` (ISO-8601 string)
+- **Used by:** `SettingsProvider` for reactive UI and toggles.
+
+##### Example (source)
+
+```
+// ...existing code...
+static const String _data_saver_modeKey = 'data_saver_mode_enabled';
+
+// ...existing code...
+Future<void> init() async {
+  _prefs = await SharedPreferences.getInstance();
+}
+
+// ...existing code...
+bool getDataSaverMode() => _prefs.getBool(_data_saver_modeKey) ?? false;
+```
+
+#### 2. Network-aware background loading
+
+- Connectivity: ConnectivityService.checkConnectivity() (hard check before fetch).
+
+- Background work: BackgroundLoader.loadUserDataConcurrent(...) (isolate, concurrent fetch).
+
+- Debounce: Prevent duplicate loads while _isLoadingBackground == true.
+
+- Optional manual refresh debounce: _lastRefreshTime (2s window).
+
+- Offline behavior: Skip network, use cache, notify user on manual refresh attempts (forceRefresh == true).
+
+- Tabs/UI: Uses RefreshIndicator and AppBar refresh button to trigger reload (non-forced by default).
+
+Example (source)
+```
+if (!await connectivity.checkConnectivity()) {
+  // offline → cache only
+  return;
+}
+
+if (!forceRefresh && _hasLoadedFromCache && cacheService.isValid(cacheKey)) {
+  // valid cache → skip fetch
+  return;
+}
+
+// background fetch in isolate
+final result = await BackgroundLoader
+
+```
+
+#### 3. Data Saver Mode
+- Toggle location: Settings drawer → “Modo Ahorro de Datos”.
+- Persistence: data_saver_mode_enabled in SharedPreferences.
+- Auto-detection: DataSaverAutoDetector can prompt to enable when on mobile data.
+- Side effects (current behavior in code):
+  - When DISABLED (turned off): CacheService.clear() is called.
+  - When ENABLED (turned on): cache is NOT cleared (comment suggests otherwise; see “Caveats”).
+
+Example (source):
+
+```
+Future<void> toggleDataSaverMode(bool value) async {
+  _dataSaverModeEnabled = value;
+  // ...
+  if (value) {
+    // Note: no cache clear here (comment suggests it)
+  } else {
+    _cacheService.clear(); // Clear cache when disabling Data Saver
+  }
+}
+```
 # Multi-threading Solutions
 
 # Caching Solutions
