@@ -196,4 +196,74 @@ Future<void> toggleDataSaverMode(bool value) async {
 ```
 # Multi-threading Solutions
 
+## Solution #1
+
+### TL;DR
+
+- UI stays on the **main isolate**; all UI mutations are gated by `mounted` checks and `setState` guards.  
+- CPU/IO-heavy data hydration runs in a **background isolate** via `BackgroundLoader.loadUserDataConcurrent`, returning results back to the main isolate.  
+- **No shared memory** across isolates — communication is **message-passing only**.  
+- **Persistent storage** (`SharedPreferences`) is accessed **only from the main isolate**.  
+- **Re-entrancy** is controlled via flags (e.g., `_isLoadingBackground`, `_isSyncing`) and **short debouncing windows** to prevent duplicate work.  
+- **Connectivity events** (streams) and **Data Saver state transitions** decide when to sync or skip.
+
+---
+
+### Where Concurrency Is Used
+
+#### Profile Sync (connectivity- and state-driven)
+
+**Goal:**  
+Defer profile writes while Data Saver is ON or mobile data is disallowed; auto-sync later.
+
+**Components:**
+- **`ProfileCacheService` (main isolate):**  
+  Stores pending profile updates in `SharedPreferences` (JSON), with timestamps and retry counters.
+- **`ProfileSyncService` (main isolate):**  
+  - Listens to `ConnectivityService.connectionStream`.  
+  - Tracks Data Saver state transitions.  
+  - Triggers `_attemptSync()` when:
+    - Wi-Fi is available → always sync pending updates.  
+    - Mobile data is available **and** Data Saver is **OFF**.  
+    - Data Saver was just disabled **and** there’s any connection.
+  - **Re-entrancy guard:** `_isSyncing` prevents concurrent syncs.  
+  - **Retry loop:** up to 3 attempts with a 5s delay between tries.
+
+---
+
+### Example (source)
+
+```
+// ...existing code...
+Future<void> _attemptSync() async {
+  if (_isSyncing) return; // re-entrancy guard
+  if (!await _profileCacheService.hasPendingUpdate()) return;
+
+  _isSyncing = true;
+  try {
+    // retry loop with delays
+    var attempts = 0;
+    while (attempts < _maxRetries) {
+      try {
+        await _usuarioRepository.update(userData);
+        await _profileCacheService.clearPendingUpdate();
+        // fire success event
+        break;
+      } catch (_) {
+        attempts++;
+        if (attempts < _maxRetries) await Future.delayed(_retryDelay);
+      }
+    }
+  } finally {
+    _isSyncing = false;
+  }
+}
+// ...existing code...
+```
+
+Important constraints:
+
+- SharedPreferences operations (ProfileCacheService) are on the main isolate.
+- Connectivity stream callbacks run on the main isolate; they must not block.
+
 # Caching Solutions
