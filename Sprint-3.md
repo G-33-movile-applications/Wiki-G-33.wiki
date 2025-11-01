@@ -179,6 +179,17 @@ Valid session + enabled preference = bypass login screen
 3. Not persisting session (repeated logins)
 4. Plain-text credential storage in SharedPreferences
 
+```
+// Session management implementation
+suspend fun shouldAutoLogin(context: Context): Boolean {
+    val prefs = context.dataStore.data.first()
+    val keep = prefs[KEEP_SIGNED_IN] ?: false
+    val ts = prefs[LAST_LOGIN_TS] ?: 0L
+    if (!keep || ts == 0L) return false
+    return (System.currentTimeMillis() - ts) <= DAYS_7_MS
+}
+```
+
 6. Example folder / module structure
 /data
   /local
