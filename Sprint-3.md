@@ -106,27 +106,29 @@ Use of a storage queue for pending submissions (e.g., submit a review when conne
 #### 5.1 Upload Prescription via NFC
 
 Scenario: User scans an NFC tag containing prescription data but loses connection before upload to Firebase Firestore.
-Strategy (System stimuli and responses):
 
-System detects network availability before attempting upload
-Offline path:
+1) Strategy (System stimuli and responses):
+* System detects network availability before attempting upload
 
-Prescription data serialized to JSON (Gson) and saved to Room database as NfcPrescriptionEntity
-WorkManager schedules background sync with network constraints
-Visual feedback: "✅ Guardado localmente. Se sincronizará cuando haya conexión."
+2) Offline path:
 
-
-- Online path:
-Direct upload to Firebase Firestore
-Data cleared from local state after success
+* Prescription data serialized to JSON (Gson) and saved to Room database as NfcPrescriptionEntity
+* WorkManager schedules background sync with network constraints
+* Visual feedback: "✅ Guardado localmente. Se sincronizará cuando haya conexión."
 
 
-- Reconnection:
-1. WorkManager automatically triggers NfcSyncWorker
-2. Uploads all pending prescriptions
-3. Removes successfully synced entries from Room database
+3) Online path:
+* Direct upload to Firebase Firestore
+* Data cleared from local state after success
 
-- Caching and Retrieving Strategy:
+
+4) Reconnection:
+*  WorkManager automatically triggers NfcSyncWorker
+*  Uploads all pending prescriptions
+*  Removes successfully synced entries from Room database
+
+5) Caching and Retrieving Strategy:
+
  ``` // Check network first
 if (isNetworkAvailable()) {
     saveToFirebase(currentUserId, dataToSave, onComplete)
@@ -144,40 +146,42 @@ if (isNetworkAvailable()) {
 }
 ```
 
-- Possible Antipatterns:
+6) Possible Antipatterns:
 
-1. Not informing users about local storage, causing confusion
-2. Attempting upload without checking network status
-3. Not cleaning up synced data, risking duplicate uploads
-4. Blocking UI thread during network operations
+*  Not informing users about local storage, causing confusion
+*  Attempting upload without checking network status
+*  Not cleaning up synced data, risking duplicate uploads
+*  Blocking UI thread during network operations
 
 ### 5.2 Login and Session Management
 
 Scenario: User tries to log in without connection or wants to maintain session across app restarts.
-Strategy (System stimuli and responses):
 
-Firebase Authentication handles credential validation (requires network)
-Session persistence:
+1) Strategy (System stimuli and responses):
 
-DataStore Preferences stores "Keep me signed in" flag
-Last login timestamp enables auto-login for 7 days
-Valid session + enabled preference = bypass login screen
+* Firebase Authentication handles credential validation (requires network)
 
+2)Session persistence:
 
-- Offline handling:
-
-1. If logged in: stored session allows app access (main screen loads cached data)
-2. If not logged in + no network: "No connection. Please log in when the network is restored."
-3. Logout clears session data completely
+* DataStore Preferences stores "Keep me signed in" flag
+* Last login timestamp enables auto-login for 7 days
+* Valid session + enabled preference = bypass login screen
 
 
+3) Offline handling:
 
-- Possible Antipatterns:
+*  If logged in: stored session allows app access (main screen loads cached data)
+*  If not logged in + no network: "No connection. Please log in when the network is restored."
+*  Logout clears session data completely
 
-1. Generic connection errors without actionable guidance
-2. App freezing on login screen without network
-3. Not persisting session (repeated logins)
-4. Plain-text credential storage in SharedPreferences
+4) Possible Antipatterns:
+
+*  Generic connection errors without actionable guidance
+*  App freezing on login screen without network
+*  Not persisting session (repeated logins)
+*  Plain-text credential storage in SharedPreferences
+
+5) Caching and Retrieving Strategy:
 
 ```
 // Session management implementation
@@ -189,6 +193,124 @@ suspend fun shouldAutoLogin(context: Context): Boolean {
     return (System.currentTimeMillis() - ts) <= DAYS_7_MS
 }
 ```
+### 5.3  Create and Manage Orders
+Scenario: User creates medication order but loses connection before Firebase sync.
+
+1) Strategy (System stimuli and responses):
+
+*  Orders always created in local Room database first
+*  Background sync attempts to upload to Firebase when network available
+*  Orders track sync status with syncedToFirebase boolean flag
+*  Receipt files generated locally in JSON format for all orders
+*  Visual feedback shows order creation success even when offline
+*  Pending sync indicator shows on order list items
+*  Automatic retry logic attempts sync when connection restored
+
+2) Possible Antipatterns:
+
+*  Preventing order creation when offline, limiting functionality
+*  Not providing clear indicators of sync status
+* Losing order data if app closes before sync
+*  Creating duplicate orders on retry without idempotency checks
+
+3) Caching and Retrieving Strategy:
+
+*  Room database serves as single source of truth for orders
+* Orders created locally get unique local ID (auto-increment)
+*  On successful Firebase sync, Firebase document ID stored as firebaseOrderId
+*  Periodic sync checks filter orders where syncedToFirebase = false
+*  Order items stored in separate table with foreign key relationship
+
+4) Storage Type:
+* Room Database for order data
+* Local file system for receipts (JSON)
+
+5) Stored Data:
+
+a. OrderEntity:
+
+ * orderId: Long (Primary key, auto-increment)
+*  userId: String
+*  orderDate: Long (timestamp)
+*  deliveryType: String (HOME_DELIVERY, PICKUP, PRIORITY)
+* deliveryAddress: String?
+*  status: String
+*  totalItems: Int
+* notes: String?
+*  syncedToFirebase: Boolean
+*  firebaseOrderId: String?
+*  createdAt: Long
+
+b. OrderItemEntity:
+
+ *  itemId: Long (Primary key, auto-increment)
+*  orderId: Long (Foreign key)
+*  medicationId: String
+*  medicationName: String
+*  doseMg: Int
+*  quantity: Int
+
+Justification: Offline-first architecture ensures users can always create orders regardless of connectivity. Two-tier storage (Room + Files) provides both structured querying and document archival. Receipt files serve as backup and can be shared or exported.
+
+### 5.4 View Medications - Global Medication Cache
+Scenario: User browses available medications without network connection.
+
+1) Strategy (System stimuli and responses):
+
+* Implements lazy loading with cache-aside pattern
+* On first access, fetches medications from Firebase Firestore
+* Stores complete medication list in Room database
+* Subsequent accesses read from local cache first
+* Background refresh updates cache when network available
+* If network unavailable during refresh, continues using cached data
+* Flow-based observation automatically updates UI when cache changes
+
+2) Possible Antipatterns:
+
+*  Always requiring network to view medications
+*  Not providing feedback when showing stale data
+*  Blocking UI while fetching from network
+*  Not implementing proper error handling for network failures
+
+3) Caching and Retrieving Strategy:
+```
+class GlobalMedicationRepository(
+    private val firestore: FirebaseFirestore,
+    private val globalMedicationDao: GlobalMedicationDao
+) {
+    // Flow from cache - instant access
+    val allMedications: Flow<List<GlobalMedication>> = 
+        globalMedicationDao.getAll()
+
+    // Manual refresh from Firestore
+    suspend fun refreshMedications() {
+        try {
+            val remoteMedications = firestore
+                .collection("medicamentosGlobales")
+                .get()
+                .await()
+                .toObjects(GlobalMedication::class.java)
+
+            globalMedicationDao.insertAll(remoteMedications)
+            Log.d(TAG, "Cache refreshed with ${remoteMedications.size} items")
+        } catch (e: Exception) {
+            // Continue using cached data on failure
+            Log.e(TAG, "Failed to refresh cache: ${e.message}")
+        }
+    }
+}
+```
+
+4) Stored Data (GlobalMedication Entity):
+
+* id: String (Primary key, Firestore document ID)
+* nombre: String (medication name)
+* contenido: String
+* descripcion: String
+* Additional medication details fields
+
+Justification: Provides fast, reliable access to medication catalog regardless of network status. Flow-based architecture enables reactive UI updates. Cache-aside pattern minimizes network usage while keeping data fresh.
+
 
 6. Example folder / module structure
 /data
