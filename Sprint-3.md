@@ -64,7 +64,7 @@ func fetchData(endpoint) -> Data {
     }
   }
 }
-
+```
 4.3 Expiration / validity policy
 
 When caching, record timestampLastFetch.
