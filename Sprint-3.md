@@ -428,6 +428,110 @@ Source: reminders grouped by userId.
 - How many sessions try to add >20 medicines; avg basket size of those sessions?
 - Source: client events cart_add grouped by sessionId.
 
+## Features Overview
+
+a. Core Features
+
+1) Authentication System
+
+* Login, Register, Logout via Firebase Auth
+* Session persistence with auto-login (7-day validity)
+* Secure credential handling with DataStore
+
+
+2) Prescription Management
+
+* Upload via NFC: Scan NFC tags with prescription data
+* Upload via PDF: Extract prescription from PDF documents
+* Upload via Photo: OCR text extraction from images
+* Prescription History: Browse and manage past prescriptions
+
+
+3) Medication Orders
+
+* Create orders with multiple medications
+* Order history and tracking
+* Offline order creation with automatic sync
+* Receipt generation (JSON format)
+* Multiple delivery options (Home, Pickup, Priority)
+
+
+4) Medication Catalog
+
+* Browse available medications from global database
+* Search and filter functionality
+* Offline access with intelligent caching
+* Real-time inventory updates
+
+
+5) Pharmacy Services
+
+* Pharmacy inventory management
+* Location-based pharmacy finder
+* Map view with nearby pharmacies
+* Distance and route calculation
+
+
+5) Delivery System
+
+* Multiple delivery types with user preferences
+* Delivery address management
+* Priority delivery options
+
+
+6) User Profile
+
+* View and edit profile information
+* Order history access
+* Offline profile viewing
+* Session and preference management
+
+
+
+b. Context-Aware Features
+
+1) Driving Detection
+
+* Accelerometer-based motion detection
+* Automatic notification suppression during driving
+* Configurable sensitivity thresholds
+* Battery-efficient implementation
+
+
+2) Location-Based Services
+
+* GPS integration for pharmacy location
+* Distance-based pharmacy recommendations
+* Route optimization
+* Geofencing for delivery zones
+
+
+
+c. Smart Features
+
+1) Automatic Background Sync
+
+* WorkManager handles deferred uploads
+* Network-aware scheduling (WiFi preferred)
+* Battery-efficient retry logic with exponential backoff
+* Automatic conflict resolution
+
+
+2) Offline-First Architecture
+
+* All critical features work without internet
+* Automatic sync when connection restored
+* User-friendly offline indicators throughout UI
+* No data loss guarantee
+
+
+3) Intelligent Caching
+
+* Multi-layer caching strategy
+*  Automatic cache invalidation
+*  LRU eviction policies
+*  Optimized for performance and storage
+
 ## Ethics Video 
 
 https://github.com/user-attachments/assets/7297d4e2-7f78-44d9-baee-d31aaa882432
