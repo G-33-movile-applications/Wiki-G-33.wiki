@@ -40,7 +40,7 @@
 ### 4.2 Lógica de petición de red  
 Pseudocódigo:
 
-```text
+```Dart
 func fetchData(endpoint) -> Data {
   if (networkAvailable()) {
     try {
@@ -64,7 +64,7 @@ func fetchData(endpoint) -> Data {
     }
   }
 }
-
+```
 4.3 Política de expiración / validez
 
 Al almacenar en caché, registrar timestampLastFetch.
