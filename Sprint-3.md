@@ -66,7 +66,7 @@ func fetchData(endpoint) -> Data {
   }
 }
 ```
-4.3 Expiration / validity policy
+#### 4.3 Expiration / validity policy
 
 When caching, record timestampLastFetch.
 
@@ -74,7 +74,7 @@ When retrieving from cache with network available, evaluate if the data is “to
 
 Optional: use “cache invalidation” for certain critical endpoints (for example, lists that change frequently).
 
-4.4 Network detection / reconnection
+#### 4.4 Network detection / reconnection
 
 Monitor changes in connectivity (WiFi, 4G/5G, offline).
 
@@ -84,7 +84,7 @@ Send queued offline-written actions.
 
 Refresh cached data if appropriate.
 
-4.5 Cache/network state UI
+#### 4.5 Cache/network state UI
 
 Show the user that they are “offline” or “viewing cached data” when applicable.
 
@@ -92,13 +92,11 @@ Use a “pull to refresh” UI so the user can force an update when the network 
 
 Avoid indefinite spinners or blocking screens without explanation.
 
-4.6 Implementation examples (taken from the sprints)
+#### 4.6 Implementation examples 
 
 In one of the projects, for the “Home Page” screen: if there is no connection, it displays directly the cached data and enables “pull to refresh” to try again.
 
 For another functionality (“notifications”): the data is cached the first time it is obtained with network, then displayed offline and when the network returns new notifications are synchronized.
-
-Use of a storage queue for pending submissions (e.g., submit a review when connection is recovered).
 
 
 ### 5. Eventual Connectivity Scenarios
@@ -312,21 +310,7 @@ class GlobalMedicationRepository(
 Justification: Provides fast, reliable access to medication catalog regardless of network status. Flow-based architecture enables reactive UI updates. Cache-aside pattern minimizes network usage while keeping data fresh.
 
 
-6. Example folder / module structure
-/data
-  /local
-    CacheManager.swift / CacheManager.kt / cache_manager.dart
-    PendingActionsQueue.js
-  /remote
-    ApiService.swift / ApiService.kt / api_service.dart
-  /repository
-    UserRepository.swift / UserRepository.kt / user_repository.dart
-/screens
-  HomeScreen.dart / HomeActivity.kt
-/utils
-  NetworkChecker.kt / network_checker.dart
-
-7. Full data flow
+#### 6.  Full data flow
 
 User opens screen → check connectivity.
 
@@ -354,7 +338,7 @@ If network not available → store the action in the local queue with status “
 
 When reconnection detected → process the pending queue: try to send. If success → remove from queue; if fails → keep or mark error. Also then, if appropriate, refresh main data from network and update cache.
 
-8. Validation / Security Considerations
+###7. Validation / Security Considerations
 
 Ensure that cached data does not include sensitive information without encryption (for example tokens, credentials).
 
@@ -363,33 +347,6 @@ Define maximum time that it is safe to use cached data before requiring an updat
 Handle synchronization conflicts properly: for example, if a pending action was done offline but when reconnecting the server state changed (slot already reserved, data modified). The user should be notified of the result.
 
 Avoid memory leaks or unlimited growth of the cache or offline queue.
-
-9. Team Check-list
-
- Identify endpoints suitable for caching.
-
- Define cache capacity and policies (expiration, LRU, etc).
-
- Implement connectivity detection module.
-
- Implement “on network response → cache” flow.
-
- Implement “fallback to cache” flow on network failure.
-
- Implement queue of pending actions for offline writes.
-
- Add UI to show offline state / cached data.
-
- Add metrics / logs for caching behavior.
-
- Test offline/online scenarios (registration, login, read, pending write).
-
- Document the strategy in the project wiki.
-
-10. Conclusion
-
-Adopting a consistent caching strategy will significantly improve the user experience when the network is unstable or absent, and will add robustness to your application. Make sure to adapt the details to your technology stack (native Android, Flutter, React Native, etc.), but the key principles — network request, storage, fallback, synchronization — remain the same.
-
 
 ## Bussines Questions
 
