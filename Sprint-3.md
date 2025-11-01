@@ -291,6 +291,9 @@ Source: reminders grouped by userId.
 - What times of the month do most patients request refills?
 - Source: refill_requests by day‑of‑month histogram.
 
+- How many sessions attempt to add >20 medicines, and what is the average basket size of these sessions? Type 4
+- ***Responsible:*** Castro
+
 - Which pharmacies fulfill the highest % of items on first attempt?
 - Source: order_items w/ fulfilledAt and attempt=1 flag.
 
