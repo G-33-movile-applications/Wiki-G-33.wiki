@@ -103,91 +103,38 @@ Use of a storage queue for pending submissions (e.g., submit a review when conne
 
 ### 5. Eventual Connectivity Scenarios
 
-#### 5.1 Register
+#### #### 5.1 Upload Prescription via NFC
 
-Scenario: Tap Registrar; network drops before request.
+Scenario: User scans an NFC tag containing prescription data but loses connection before upload to Firebase Firestore.
+Strategy (System stimuli and responses):
 
-Strategy
+System detects network availability before attempting upload
+Offline path:
 
-Persist the form as a draft in Room (signup_drafts).
-
-Banner/toast: “Guardando tu registro… podrás reintentar cuando haya internet.”
-
-On reopen: prefill from draft. On success: delete draft. Idempotent by email.
-
-Antipatterns
-
-No feedback; advancing past server‑validation while offline; not persisting the form.
-
-Data: all form fields, timestamps, form version.
-Justification: prevents data loss; clear retry path.
-
-#### 5.2 Login
-
-Scenario: Login without connection.
-
-Strategy
-
-Keep last authenticated session (Encrypted DataStore + user_snapshots).
-
-If session exists → limited offline mode (read‑only). Else, block with clear message.
-
-Cerrar sesión wipes local session and tokens.
-
-#### 5.3 Profile
-
-Cache profile; render cached instantly if offline.
-
-Live sections show requires connection placeholders.
-
-When online, merge and clear “stale” markers.
-
-#### 5.4 Home Dashboard
-
-Render last known good state from Room + in‑memory LRU.
-
-Pull‑to‑refresh and background retries with banners (Sin conexión, Reintentando…).
-
-#### 5.5 Upload Prescription (PDF/Photo + OCR)
-
-Save locally first (encrypted file + metadata status local_only|queued|processing|synced|failed).
-
-Defer cloud OCR via PrescriptionUploadWorker when network is available.
-
-UI badge: Pendiente de sincronizar with retry/cancel.
-
-#### 5.6 Create Cart & Checkout (Order)
-
-If offline, disable Confirmar; offer Guardar como borrador.
-
-Persist order_drafts with idempotency key. OrderSyncWorker posts on reconnect.
-
-Never capture payments offline; if capture later fails, mark payment_pending and notify.
-
-#### 5.7 Delete Prescription (online‑only rule)
-
-Block deletion without internet; explain inline. Allow local archive (soft‑hide) until server confirms hard delete.
-
-#### 5.8 Pharmacy Catalog & Inventory
-
-Cache last catalog per pharmacy with version; after TTL mark stale and show availability buckets (Low/Med/High) instead of exact counts. 
+Prescription data serialized to JSON (Gson) and saved to Room database as NfcPrescriptionEntity
+WorkManager schedules background sync with network constraints
+Visual feedback: "✅ Guardado localmente. Se sincronizará cuando haya conexión."
 
 
-6. Recommendations for your project
+- Online path:
+> Direct upload to Firebase Firestore
+> Data cleared from local state after success
 
-Define which endpoints should follow this strategy: data lists, catalogs, user profile, etc.
 
-Define which data should not be cached or should be accessible only online (for example login/registration data that requires backend verification).
+-Reconnection:
 
-Define maximum cache capacity (e.g., number of items, size in MB) and eviction policies (e.g., LRU).
+> WorkManager automatically triggers NfcSyncWorker
+> Uploads all pending prescriptions
+> Removes successfully synced entries from Room database
 
-Implement tests with offline/online state simulation to verify that the app behaves correctly.
 
-Provide visual feedback to the user when in offline mode or using cached data, to avoid confusion.
+-Possible Antipatterns:
 
-Monitor metrics: failure rate due to connectivity, percentage of users using the app offline, time since last synchronization.
+> Not informing users about local storage, causing confusion
+> Attempting upload without checking network status
+> Not cleaning up synced data, risking duplicate uploads
+> Blocking UI thread during network operations
 
-Document the strategy in the team so other developers know when to use cache, when to invalidate, etc.
 
 6. Example folder / module structure
 /data
