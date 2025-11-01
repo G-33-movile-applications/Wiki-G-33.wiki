@@ -6,7 +6,7 @@
 #### Sprint 2
 #### Sprint 3
 
-## Pablo:
+
 # Flutter Asynchronous, Local Storage, and Eventual Connectivity Strategies (implemented by Pablo Martínez)
 
 ## Key Achievements
