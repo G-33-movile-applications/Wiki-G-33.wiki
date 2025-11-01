@@ -4,7 +4,198 @@
 
 ## Juan Diego:
 #### Sprint 2
+
+Feature | Description
+-- | --
+ Home Tab Integration | Added a new tab in the Home screen to organize navigation and quick access to main app features like prescriptions, pharmacies, and stats.
+ Driving Detection Mode | Detects when the user is driving to limit distractions, restrict certain UI actions, or send automatic reminders.
+ Prescription Upload (Image) | Allows users to upload prescriptions as images, processes them asynchronously, and stores them locally before syncing with the server.
+ Prescription Upload via NFC | Enables uploading prescriptions using NFC scanning in a background isolate for better performance and smooth UI.
+ User Stats Page | Displays user statistics such as most ordered pharmacies and frequently used features, supporting dark mode and local caching.
+ Prescription Page | Shows all user prescriptions with upload status (pending, uploaded, or synced), supports offline mode using local storage.
+
+
+
 #### Sprint 3
+
+Feature | Description
+-- | --
+Favorite Pharmacies System | Allows users to mark pharmacies as favorites or frequent pharmacies, improving reordering and offline access.
+Sync on Login/Logout | Clears or restores local user data (favorites, cached prescriptions) based on profile changes.
+Persistent Offline Access | Stores all favorite and frequent pharmacy data in a local SQLite database using sqflite.
+Backend Sync for orders view and prescription creation | Keeps favorites synced with Firestore when online via eventual connectivity queues.
+Cocurrent prescription Uploads | Prevents the app from  being stuck when uploading a new prescription. 
+
+1) Eventual Connectivity Strategy
+Goals
+
+* Always show something: cache-first, then refresh when online.
+* Never block UI: background sync.
+* Local-first writes; sync later when online.
+Key patterns
+
+* Connectivity gate before network calls.
+* Background sync when connection is restored.
+* Services update UserSession ValueNotifiers so all screens react.
+* Example: cache-first + background sync (Orders)
+```dart
+StreamSubscription? _connSub;
+
+void startConnectivityWatchers(String userId) {
+  _connSub?.cancel();
+  _connSub = ConnectivityService().onStatusChanged.listen((online) async {
+    if (!online) return;
+
+    // Fire-and-forget background syncs
+    unawaited(OrdersSyncService().forceRefresh(userId));
+    unawaited(FavoritesService().syncWithBackend(userId));
+    unawaited(PrescriptionImageStorage().syncPending(userId));
+  });
+}
+```
+Auto-sync on connectivity restored
+```dart
+StreamSubscription? _connSub;
+
+void startConnectivityWatchers(String userId) {
+  _connSub?.cancel();
+  _connSub = ConnectivityService().onStatusChanged.listen((online) async {
+    if (!online) return;
+
+    // Fire-and-forget background syncs
+    unawaited(OrdersSyncService().forceRefresh(userId));
+    unawaited(FavoritesService().syncWithBackend(userId));
+    unawaited(PrescriptionImageStorage().syncPending(userId));
+  });
+}
+```
+Offline-friendly reads (ignore TTL when offline)
+```dart
+final isOffline = !await ConnectivityService().isOnline();
+final cached = await OrdersCacheService()
+    .getCachedOrders(userId, ignoreExpiry: isOffline);
+```
+2) Local Storage Strategies
+
+* Hive for orders/prescriptions cache (fast, simple, TTL-based).
+* SQLite for favorites and image metadata (relational, queryable).
+* File system for raw prescription images (via path_provider).
+* All stores are user-scoped and cleared on logout when required.
+Hive (orders/prescriptions cache)
+```dart
+await OrdersCacheService().cacheOrders(
+  userId,
+  orders,
+  lastSync: DateTime.now(),
+);
+```
+// Cache read (offline-first)
+final orders = await OrdersCacheService()
+    .getCachedOrders(userId, ignoreExpiry: isOffline);
+SQLite (favorites)
+```dart
+await FavoritesService().toggleFavorite(
+  userId: userId,
+  pharmacy: pharmacy,
+);
+```
+// Read favorites (offline)
+final favorites = await FavoritesService().getFavorites(userId);
+File system + SQLite (prescription images)
+
+```dart
+final saved = await PrescriptionImageStorage()
+    .saveLocalImage(userId: userId, bytes: imageBytes);
+
+// Later, when online, upload and mark as synced
+await PrescriptionImageStorage()
+    .tryUploadAndMarkSynced(userId: userId, localId: saved.localId);
+```
+3) Multithreading Strategies
+
+
+* compute() for CPU-bound pure functions (easy isolate).
+* Isolate.spawn for long-running / streaming tasks (e.g., NFC parsing).
+* Always keep UI responsive; return results via Future/ports.
+compute for OCR/image parsing
+
+```dart
+Future<OcrResult> _parseImage(Uint8List bytes) async {
+  return compute(_doParseImage, bytes);
+}
+
+OcrResult _doParseImage(Uint8List bytes) {
+  // Heavy OCR logic here...
+  return OcrResult(text: 'RX...', confidence: 0.97);
+}
+```
+Isolate.spawn for NFC
+
+```dart
+Future<NfcResult> parseNfcBackground(Uint8List ndef) async {
+  final receivePort = ReceivePort();
+  await Isolate.spawn(_nfcWorker, [receivePort.sendPort, ndef]);
+  return await receivePort.first as NfcResult;
+}
+
+void _nfcWorker(List<dynamic> args) {
+  final send = args[0] as SendPort;
+  final ndef = args[1] as Uint8List;
+
+  try {
+    // Heavy NFC decode...
+    final res = NfcResult(payload: {/*...*/}, ok: true);
+    send.send(res);
+  } catch (e, st) {
+    send.send(NfcResult(error: e.toString(), ok: false));
+  }
+}
+```
+4) Caching Strategies
+
+* Persistent cache (Hive) with TTL for orders/prescriptions.
+* In-memory LRU caches (separate for NFC and Image uploads) using LinkedHashMap.
+* UI cache via UserSession ValueNotifiers to avoid redundant loads.
+* Prefer cache when offline; refresh when online.
+
+Hive with TTL
+```dart
+final orders = await OrdersCacheService()
+    .getCachedOrders(userId, ignoreExpiry: isOffline);
+```
+In-memory LRU cache (two instances)
+```dart
+final nfcCache = NFCUploadCache(maxEntries: 20);
+final imageCache = ImageUploadCache(maxEntries: 50);
+
+nfcCache.put(prescriptionId, nfcBytes);
+
+final cached = nfcCache.get(prescriptionId);
+
+class NFCUploadCache extends LRUCache<String, Uint8List> {
+  NFCUploadCache({int maxEntries = 20}) : super(maxEntries: maxEntries);
+}
+```
+UserSession as UI cache (reactive)
+```dart
+ValueListenableBuilder(
+  valueListenable: UserSession().currentPedidos,
+  builder: (_, orders, __) => OrdersList(orders: orders),
+);
+```
+LRU eviction logging (instrumented)
+```dart
+final cache = ImageUploadCache(maxEntries: 50)
+  ..onEvict = (k, v) => debugPrint('LRU evicted: $k');
+
+cache.enableStats = true; // logs hits/misses
+```
+TL;DR
+Eventual connectivity: cache-first; connectivity-gated refresh; background sync on online events.
+Local storage: Hive (orders/prescriptions), SQLite (favorites, image metadata), File system (images).
+Multithreading: compute() for pure CPU tasks, Isolate.spawn for heavier/streaming work.
+Caching: Hive with TTL + two in-memory LRU caches (NFC/Image) + reactive UI cache via UserSession.
+These strategies keep the app responsive, resilient offline, and consistent when connectivity returns.
 
 
 # Flutter Asynchronous, Local Storage, and Eventual Connectivity Strategies (implemented by Pablo Martínez)
