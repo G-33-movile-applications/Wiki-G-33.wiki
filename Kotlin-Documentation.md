@@ -5,7 +5,7 @@
 <!--StartFragment--><html><head></head><body><h1>MyMeds - Sprint Technical Documentation</h1>
 
 ## [multithreading](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation#multithreading-implementation)
-## [local-storage-strategies](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation/_edit#local-storage-strategies)
+## [local-storage-strategies](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation#persistence-strategies)
 
 <h2>Kotlin Multithreading and Local Storage Strategies (implemented by Mariana Lozano)</h2>
 <hr>
