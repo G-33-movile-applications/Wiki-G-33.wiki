@@ -197,7 +197,7 @@ Adopting a consistent caching strategy will significantly improve the user exper
 ## Bussines Questions
 
 ### Type 2 
-- How many medicines does a user request & last time the user claimed las medicine?
+- How many medicines does a user request & when was te last time the user claimed a medicine?
 ### Type 3
 - What is the demand split (delivery vs pickup) by city and hour-of-day, and where would scheduling/options add most value?
 ### Type 4
