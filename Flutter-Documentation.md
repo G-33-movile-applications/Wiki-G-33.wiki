@@ -1,3 +1,44 @@
+# Features List
+
+## Juan Diego:
+### Sprint 2:
+### Sprint 3:
+## Pablo:
+### Sprint 2:
+### Sprint 3:
+## Santiago:
+### Sprint 2:
+
+1) Analytics View
+2) PDF upload
+3) Dark Mode
+
+### Sprint 3:
+
+1. Settings View (Left Drawer from Home Screen)
+
+      Added a dedicated configuration screen accessible from the left side of the Home Screen.
+      This view contains the Data Saver Mode toggle and placeholders for future settings such as notifications and account info.
+
+- Strategies covered: Local Storage
+
+2. Settings View (Left Drawer from Home Screen)
+
+      Added a dedicated configuration screen accessible from the left side of the Home Screen.
+      This view contains the Data Saver Mode toggle and placeholders for future settings such as notifications and account info.
+
+- Strategies covered: Local Storage, Concurrency, Caching, Eventual Connectivity.
+
+3. Eventual Connectivity & Map Cache Feedback
+      
+      Improved the Home Screen to display clear messages about network status and cache availability:
+
+      1) When the app starts with no internet connection → banner appears: “No internet connection. Some features may be unavailable.”
+      2) In the map view, if no cached map data exists and there’s no internet → message appears: “Connect to the internet to download the map for offline use.”
+
+- Strategies covered: Eventual Connectivity, Caching
+
+---
 # Eventual Conectivity Solutions
 
 ## Solution #1
@@ -103,7 +144,7 @@ It is intended for quick reference and can be pasted into the repository docs.
 
 ---
 
-### 🧩 Overview
+### Overview
 
 - **Settings (persistent, lightweight):** `SharedPreferences` (key–value).  
 - **Domain data cache (persistent, TTL-based):** `CacheService` (per-user keys, offline-first).  
@@ -112,7 +153,7 @@ It is intended for quick reference and can be pasted into the repository docs.
 
 ---
 
-### ⚙️ Layers
+### Layers
 
 #### 1. Settings persistence (`SharedPreferences`)
 
@@ -268,7 +309,7 @@ Important constraints:
 
 # Caching Solutions
 
-## 🧱 Layers
+## Layers
 
 ### Profile Pending-Update Cache (Deferred Sync)
 
