@@ -34,7 +34,7 @@
 
 [Week 8 - Sprint 2 ](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/SPRINT-2)
 
-### SPRINT #
+### SPRINT 3
 [General Sprint 3 WIki](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-3)
 
 [Kotlin Documentation](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Kotlin-Documentation)
