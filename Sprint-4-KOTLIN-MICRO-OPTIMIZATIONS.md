@@ -43,10 +43,44 @@
 <h3><strong>Performance Analysis (Before Optimization)</strong></h3>
 <h4>Data from Profiling Tool (Figures 1.x):</h4>
 <p><strong>Figure 1 - Janky Frames</strong>: Shows significant frame drops during app initialization, indicating UI thread blocking.</p>
+<img width="1078" height="130" alt="image" src="https://github.com/user-attachments/assets/7b640634-cd9a-4caf-8f67-5a6306997146" />
+
 <p><strong>Figure 1.1 - CPU Usage</strong>: High CPU spikes during initialization, suggesting expensive operations on the main thread.</p>
+<img width="1051" height="116" alt="image" src="https://github.com/user-attachments/assets/77157792-8ed1-4604-87dd-17cf48476852" />
+
+<p><strong>Figure 1.2 – “m.mobile.mymeds” threading during app initialization </p>
+
+<img width="1092" height="260" alt="image" src="https://github.com/user-attachments/assets/28d01505-2263-485c-a427-7ce498bd13ac" />
+
+
+<p><strong>Figure 1.3 – “RenderThread” threading during app initialization </p>
+<img width="1096" height="215" alt="image" src="https://github.com/user-attachments/assets/06cf6ee8-55fa-4111-8c86-0477b64112f8" />
+
+
+<p><strong>Figure 1.3 – “RenderThread” threading during app initialization </p>
+<img width="1096" height="215" alt="image" src="https://github.com/user-attachments/assets/8302e081-fe91-4dc5-a6e8-4dac88d1ec3c" />
+
+<p><strong>Figure 1.4 – “GPU Completion” threading during app initialization  </p>
+<img width="1092" height="80" alt="image" src="https://github.com/user-attachments/assets/a0087892-71dd-413a-a9fa-56a91f5a1ca5" />
+
+
+
 <p><strong>Figure 1.5 - Main Thread Summary</strong>: The "m.mobile.mymeds" thread shows long-running tasks blocking UI rendering.</p>
+
+<img width="561" height="575" alt="image" src="https://github.com/user-attachments/assets/1bd09465-fcb9-4d9b-b8f7-9aedcef47438" />
+
+
+<p><strong>Figure 1.6 – “GPU Completion” thread summary during app initialization </p>
+
+<img width="561" height="553" alt="image" src="https://github.com/user-attachments/assets/11f4a8f3-aa39-4528-b0dd-eda03f67f06a" />
+
+
 <p><strong>Figure 1.7 - Memory Heap</strong>: Memory allocation spikes indicate object creation overhead during composition.</p>
+<img width="470" height="516" alt="image" src="https://github.com/user-attachments/assets/61a81e74-fece-4882-b704-2e47c40e0a89" />
+
 <p><strong>Figure 1.8 - Overdrawing</strong>: Evidence of unnecessary view layer overdraw, particularly in card components.</p>
+<img width="250" height="547" alt="image" src="https://github.com/user-attachments/assets/59f5896e-6cf6-426b-b91b-9b3653937e1f" />
+
 <h3><strong>Identified Performance Issues in HomeActivity.kt</strong></h3>
 <ol>
 <li><strong>Excessive Recomposition</strong>: The <code>HomeScreen</code> composable recreates state unnecessarily</li>
@@ -85,6 +119,8 @@
 
 <img width="853" height="600" alt="image" src="https://github.com/user-attachments/assets/b3e1dc07-8e47-4d40-b5fd-5aecf0f485a2" />
 
+
+### Results
 
 <h2><strong>Case 2: Order Management Visualization and Processing</strong></h2>
 <h3><strong>Performance Analysis (Before Optimization)</strong></h3>
