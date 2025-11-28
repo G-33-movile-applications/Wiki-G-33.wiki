@@ -125,10 +125,40 @@
 <h2><strong>Case 2: Order Management Visualization and Processing</strong></h2>
 <h3><strong>Performance Analysis (Before Optimization)</strong></h3>
 <h4>Data from Profiling Tool (Figures 2.x):</h4>
+
+
 <p><strong>Figure 2 - CPU Usage</strong>: Heavy CPU load during order list rendering and inventory merging operations.</p>
+<img width="542" height="41" alt="image" src="https://github.com/user-attachments/assets/bb8e7fb6-5546-46e6-be1c-0633f9f86c24" />
+
+
 <p><strong>Figure 2.1 - Janky Frames</strong>: Significant frame drops when scrolling through orders and medications.</p>
+
+<img width="542" height="81" alt="image" src="https://github.com/user-attachments/assets/4d2570fb-c236-4408-b3c4-abac881cc35e" />
+
 <p><strong>Figure 2.2 - Main Thread</strong>: Long-running tasks on main thread during Firestore queries and data processing.</p>
+<img width="547" height="127" alt="image" src="https://github.com/user-attachments/assets/943a9a3b-0639-4240-9e6b-8b3461d23908" />
+
+<p><strong>  Figure 2.3 – “RenderThread” threading during app initialization</p> 
+<img width="545" height="122" alt="image" src="https://github.com/user-attachments/assets/be3ad323-ca14-473d-830f-7cce989a456b" />
+
+<p><strong>  Figure  2.4 – “GPU Completion” threading during app initialization</p> 
+<img width="547" height="42" alt="image" src="https://github.com/user-attachments/assets/01c13888-212d-4afc-b2a9-90ada7a2a6ac" />
+
+
+<p><strong>  Figure 2.5 – “m.mobile.mymeds” thread summary during app initialization</p> 
+<img width="437" height="542" alt="image" src="https://github.com/user-attachments/assets/87d87fbd-f17d-412e-88a0-e085136c5f10" />
+
+
+<p><strong> Figure 2.6 – “GPU Completion” thread summary during app initialization </p>
+
+<img width="450" height="547" alt="image" src="https://github.com/user-attachments/assets/d6dd3237-94a3-43d4-a487-2d36d841d416" />
+
 <p><strong>Figure 2.7 - Memory Heap</strong>: Memory spikes when loading prescription medications and pharmacy inventory.</p>
+<img width="543" height="260" alt="image" src="https://github.com/user-attachments/assets/52d85cde-27af-4aff-8e22-8ac00b807277" />
+<p><strong>Figure 2.8 </p>
+<img width="496" height="550" alt="image" src="https://github.com/user-attachments/assets/7d671bdc-870a-41f1-a53d-35baf702281d" />
+
+
 <h3><strong>Identified Performance Issues in OrderManagementActivity.kt</strong></h3>
 <ol>
 <li><strong>Blocking Firestore Operations</strong>: Synchronous database reads on main dispatcher</li>
