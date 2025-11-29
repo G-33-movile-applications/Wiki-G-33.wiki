@@ -247,8 +247,113 @@ Effect:
 Fewer pixels redrawn per frame → smoother scrolling and lower GPU/power usage 
 # Implemented new views
 
+This section documents the new features introduced in both the Kotlin and Flutter versions of the application. 
+
+The three views implemented are:
+
+1. Reminder View  
+2. Bill Generation View
+3. 
+
+Each view has been developed natively in Kotlin and also recreated in Flutter to ensure functional parity across platforms.
+
+---
+
+## 1. Reminder View
+
+### Overview
+The Reminder View allows users to create and manage medication reminders based on their personal preferences. This feature was introduced to support medication adherence and ensure users do not miss their scheduled doses.
+
+Users can configure reminders with multiple scheduling modes, including:
+- Daily reminders at a specific time.
+- Weekly reminders on selected days.
+- One-time reminders.
+
+### Key Functionalities
+
+#### Create New Reminder
+Users are able to:
+- Select one of their medicines.
+- Pick the reminder type.
+- Choose the scheduling time and frequency.
+- Activate in-app notifications.
+
+#### Reminder Types Supported
+
+| Type | Description |
+|------|-------------|
+| Daily Reminder | Sends a notification every day at the chosen time. |
+| Weekly Reminder | Sends notifications only on specific days selected by the user. |
+| One-Time Reminder | Triggers an alert on a single chosen date and time. |
+|Personalised Reminder | The user is able to choose how he recieves the reminder |
+
+#### Reminder Management
+The view also includes:
+- A list of all saved reminders.
+- Options to edit, disable/enable, or delete reminders.
+- Proper validation and feedback for incorrect inputs.
+
+### Kotlin Implementation
+- Uses WorkManager or AlarmManager to schedule notifications in the background.
+- Reminder configurations are stored in Firestore and locally for reliability.
+- UI developed with Jetpack Compose or XML layouts.
+
+### Flutter Implementation
+- Implements scheduling using the `flutter_local_notifications` package.
+- Synchronizes reminder data with Firestore through a common repository pattern.
+- Responsive UI built with Flutter Material components.
+
+---
+
+## 2. Bill Generation View
+
+### Overview
+The Bill Generation View enables users to create a digital bill once they finalize their medicine order. When the user chooses the medicines from their active prescription, the system compiles them into a bill and provides payment options.
+
+The bill provides a complete summary including quantities, costs, and the selected payment method.
+
+### Key Functionalities
+
+#### Select Payment Method
+Users may choose any of the available payment methods, including:
+- Debit or credit card
+- Cash
+- On delivery Payment
+
+The app validates input and stores the selected method.
+
+#### Bill Creation
+When generating the bill:
+- A unique bill object is created.
+- All medicines from the user's prescription are included with their prices.
+- The system performs the full cost calculation.
+- Taxes or adjustments are applied if necessary.
+- The final bill is saved in the Firestore collection `facturas`.
+
+#### Bill Summary
+The view displays:
+- Bill ID
+- Medicines included (with quantities and unit prices)
+- Total cost
+- Generation date and time
+- Selected payment method
+
+
+### Kotlin Implementation
+- A dedicated ViewModel handles reading prescriptions and medicines.
+- Firestore integration is used to save bill records.
+- UI designed with Material Components.
+- Uses Kotlin Coroutines for asynchronous processes.
+
+### Flutter Implementation
+- Firestore integration mirrors the Kotlin implementation.
+- Material-based UI with confirmation dialogs and bill summary screens.
+
+---
+
 # Implemented Functionalities
 ## Sprint 2
+
 ## Sprint 3
 ## Sprint 4
 
