@@ -643,7 +643,7 @@ Thanks to Firestore’s offline persistence, we can count how many records were 
 
 In the case of the Flutter side using the same offline‑first and eventual‑connectivity infrastructure used across MyMeds for prescriptions, orders, and reminders.
 
-## How BQ2 Is Solved in Flutter
+### How BQ2 Is Solved in Flutter
 
 ### 1. Tracking Offline Creation
 Whenever an order is created in Flutter, the system records:
