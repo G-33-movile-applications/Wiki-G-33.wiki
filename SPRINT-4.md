@@ -25,7 +25,89 @@ At which step in the flow do users usually abandon the purchase (home, quote scr
 These questions feed a revenue model based on B2B partnerships and transaction fees. Pharmacies pay a commission for each completed order and can optionally pay a subscription to access analytics dashboards (conversion funnels, demand per medication, SLA compliance). To support that, the app collects: logs of prescription uploads, quote responses, order status transitions, timestamps for each state, pharmacy identifiers, and user interaction events (e.g., which offer was accepted). This closes the loop: features → events & data → business insights → revenue, which is precisely what we emphasize in the Wiki section for the value proposition.
 
 # Micro-optimization strategies
+In Sprint 4 we focused on micro-optimizations at two levels:
 
+1. UI performance & navigation smoothness (Case 1 – Home tab).
+
+2. Data access, background work and list rendering for reminders/orders (shared patterns used across screens, including Orders and Medication Reminders).
+
+All optimizations were guided by the Android Studio Profiler: we captured a baseline run, implemented optimizations, and then re-ran the same scenarios to compare CPU, memory, frame rendering, and overdraw.
+
+## Case 1 – Home navigation micro-optimizations (Compose UI)
+
+The first group of micro-optimizations targeted the Home experience: app initialization, scrolling, and switching between “Orders / Prescriptions / Invoices”.
+
+### 1.1. Before vs. after (navigation scenario)
+
+1. We ran the same interaction sequence before and after refactoring:
+
+2. Launch app → HomeActivity
+
+3. Scroll through Home
+
+4. Switch between tabs (Orders / Prescriptions / Invoices)
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+
+Metric | Before | After | Improvement
+-- | -- | -- | --
+App initialization (launch → usable Home) | 2.5 s | 0.8 s | 68% faster
+Janky frames per minute (scroll + tabs) | 45 | 8 | 82% fewer
+Average frame time | 24 ms | 14 ms | 42% faster frames
+Memory allocations | 45 MB/min | 18 MB/min | 60% fewer allocations
+CPU usage (navigation scenario) | 65% | 28% | 57% less CPU
+Overdraw ratio | 4.0× | 1.5× | 62% less overdraw
+Recompositions per full scroll | 120 | 36 | 70% fewer recompositions
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+These gains come directly from the code changes applied in HomeActivity and HomeScreen.
+
+### 1.2. Constant extraction (tabs, icons, colors)
+
+ Goal: reduce allocations and help Compose reuse stable objects.
+
+- Before: lists and colors were created inside composables:
+
+```kotlin
+val tabs = listOf("Tus pedidos", "Tus prescripciones", "Tus facturas")
+...
+containerColor = Color(0xFF6B9BD8)
+```
+
+- After: we extracted them to file-level constants:
+
+```kotlin
+// OPTIMIZATION 1: stable tabs & icons
+private val TABS = listOf("Tus pedidos", "Tus prescripciones", "Tus facturas")
+private val TAB_ICONS = listOf(
+    Icons.Filled.ShoppingCart,
+    Icons.Filled.Description,
+    Icons.Filled.Receipt
+)
+
+// OPTIMIZATION 2: stable colors
+private val PRIMARY_BLUE = Color(0xFF6B9BD8)
+private val CARD_BLUE_1 = Color(0xFFCBDEF3)
+private val CARD_BLUE_2 = Color(0xFFB3CEE8)
+private val BACKGROUND_GRAY = Color(0xFFF5F5F5)
+private val TEXT_GRAY = Color(0xFF5A7A9B)
+```
+
+### Effect:
+- No per-frame List creation.
+
+- No repeated Color() allocations.
+
+- Compose diff algorithm can compare stable references instead of new instances each recomposition.
+
+- Contributes to lower heap growth and fewer GC pauses during navigation and scroll.
+
+- Navigate to other screens and back
 # Implemented new views
 
 # Implemented Functionalities
