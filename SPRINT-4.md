@@ -629,4 +629,8 @@ private fun RemindersList(
 This combination (Firestore cache + ViewModel state + LazyColumn with stable keys) reduces memory allocations and recompositions while scrolling, aligning with the caching and micro-optimization goals.
 
 
+# Ethics Video
+
+https://github.com/user-attachments/assets/eadafebf-b8fd-498e-8781-8c796a7f0197
+
 
