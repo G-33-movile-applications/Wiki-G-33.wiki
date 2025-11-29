@@ -352,6 +352,75 @@ The view displays:
 
 ---
 
+## 3. Smart Notifications View
+
+### Overview
+The Smart Notifications feature enhances user experience by delivering reminders and alerts at times when the user is most likely to engage with them. Instead of sending notifications at fixed or arbitrary times, the system learns from the user's past interactions to identify optimal engagement windows. All learning, decision-making, and data storage are performed entirely on-device, ensuring user privacy and full offline functionality.This view is not a single screen but a "headless" feature integrated into the app's settings and background processing, governed by the platform's native scheduling and local database capabilities.
+
+### Key Functionalities
+
+#### On-Device Interaction Tracking
+The system captures events when a user opens or dismisses a notification. Each event is recorded locally, storing the notification type, the result ("OPENED" or "DISMISSED"), and a precise timestamp.
+
+#### Predictive Scheduling Logic
+A background task periodically triggers a repository that analyzes the stored interaction history to calculate the open probability P(t) for different time slots. To avoid skewed results with limited data, the calculation uses Laplace smoothing.
+
+#### Context-Aware Notification Delivery
+When a notification needs to be sent (e.g., a low stock alert), a background worker first consults the smart repository. If the current time is optimal, the notification is delivered immediately. If not, the task is rescheduled to run during the next high-probability window. A fallback mechanism with default rules (e.g., no notifications between 10 PM and 7 AM) is used if there is not enough data.
+
+#### User Control and Settings
+A dedicated Settings screen gives the user full control, allowing them to enable/disable the feature and enforce a strict "Do Not Disturb" window.
+
+### Kotlin Implementation
+- Database: Room is used for local persistence. The AppDatabase is configured with a UserInteraction entity and a UserInteractionDao to store all notification events.
+- Business Logic: A SmartNotificationRepository encapsulates all probability calculations, running them on background threads using Kotlin Coroutines (Dispatchers.IO).
+- Event Tracking: A BroadcastReceiver is registered in the AndroidManifest.xml to listen for intents fired when a notification is opened (setContentIntent) or dismissed (setDeleteIntent).
+- Scheduling: WorkManager and custom CoroutineWorker classes are used to both check for conditions that trigger notifications and to intelligently schedule (or reschedule) their delivery.
+- User Preferences: DataStore Preferences are used to manage the user's on/off choice for the feature.
+
+### Flutter Implementation
+- Database: Hive is used for fast, on-device key-value storage. A "box" is created to store UserInteraction model objects.
+- Business Logic: A SmartNotificationService contains the logic to calculate P(t) and decide whether to send or postpone a notification. Heavy computations are run in a separate Isolate to avoid blocking the UI thread.
+- Event Tracking: Callbacks provided by plugins like flutter_local_notifications (e.g., onDidReceiveNotificationResponse) are used to detect user interactions.
+- Scheduling: Background tasks are managed using a plugin like background_fetch or by scheduling alarms with android_alarm_manager_plus to periodically check and deliver notifications.
+- User Preferences: The shared_preferences plugin is used to store the user's settings for the feature.
+
+---
+
+## 4. Smart Autofill View
+
+### Overview
+The Smart Autofill feature streamlines user workflows by reducing repetitive data entry. It locally learns the user's most frequent inputs in forms—such as selecting a pharmacy or a doctor—and offers them as proactive suggestions. The entire feature is self-contained on the user's device, operating without any backend communication to guarantee privacy and instant, offline-first performance.This is primarily a "headless" feature that enhances existing UI components rather than being a standalone screen.
+
+### Key Functionalities
+
+#### Local Frequency Learning
+When a user navigates to a form, the app requests suggestions for relevant fields from a repository. The suggestion is then displayed unobtrusively in the UI, for example, as a pre-filled placeholder in a text field or as a readily selectable Chip.
+
+#### Non-Intrusive Suggestions
+A background task periodically triggers a repository that analyzes the stored interaction history to calculate the open probability P(t) for different time slots. To avoid skewed results with limited data, the calculation uses Laplace smoothing.
+
+#### Seamless UI Integration
+The suggestions are integrated directly into the UI components. A single tap on a suggestion populates the field, saving the user from manually typing or searching through a list. The suggestion logic is designed to be asynchronous and not impact UI responsiveness.
+
+#### User Empowerment via Settings
+A new section in the app's settings allows users to manage the Smart Autofill feature, letting them toggle it on/off and clear all learned autofill history.
+
+### Kotlin Implementation
+- Database: Room and the AppDatabase are extended with an AutofillHistory entity and a DAO to manage the frequency and recency of user selections.
+- Business Logic: An AutofillRepository, running within a Coroutine, provides methods like recordSelection(fieldId, value) and getSuggestionFor(fieldId). The logic considers both frequency and recency.
+- ViewModel Integration: ViewModels use Kotlin Coroutines (viewModelScope) to call the repository and fetch suggestions without blocking the main thread. Results are exposed to the UI via StateFlow.
+- UI: Existing Jetpack Compose Composables are enhanced to display the suggestions from the StateFlow. For example, an OutlinedTextField might show the suggestion as its initial value, or a Row of FilterChip composables could display top suggestions.
+- User Preferences: The on/off state of the feature is managed using DataStore Preferences.
+
+### Flutter Implementation
+- Database: Hive is used to create a "box" for storing AutofillHistory models, tracking usage counts and timestamps.
+- Business Logic: An AutofillService provides methods to record selections and calculate the top suggestions for a given field. The ranking logic is executed in a separate Isolate using the compute function to prevent UI jank.
+- State Management: A state management solution like Provider or Riverpod is used to fetch suggestions from the service and expose them to the UI widgets.
+- UI: Existing form Widgets (like TextFormField or DropdownButton) are enhanced to display suggestions. For example, a Chip can be displayed above a text field, or the hintText can be dynamically updated with the top suggestion.
+- User Preferences: The shared_preferences plugin stores the user's decision to enable or disable the feature.
+---
+
 # Implemented Functionalities
 ---
 
