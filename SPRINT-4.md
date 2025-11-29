@@ -98,7 +98,7 @@ private val BACKGROUND_GRAY = Color(0xFFF5F5F5)
 private val TEXT_GRAY = Color(0xFF5A7A9B)
 ```
 
-### Effect:
+#### Effect:
 - No per-frame List creation.
 
 - No repeated Color() allocations.
@@ -108,6 +108,143 @@ private val TEXT_GRAY = Color(0xFF5A7A9B)
 - Contributes to lower heap growth and fewer GC pauses during navigation and scroll.
 
 - Navigate to other screens and back
+
+### 1.3. Decomposing the Home UI into smaller composables
+
+Goal: shrink recomposition scope so that changes only affect the parts that actually depend on state.
+
+We split the monolithic HomeScreen into:
+
+* HomeTopBar(...)
+
+* TabSelectorCard(...)
+
+* FunctionalityCard(...)
+
+Example – TopBar
+
+* Before: TopAppBar defined inline inside HomeScreen, so changing selectedTab or any part of the body could trigger recomposition of the whole app bar.
+
+* After: HomeTopBar is its own composable:
+
+```kotlin
+@Composable
+private fun HomeTopBar(
+    onAnalyticsClick: () -> Unit,
+    onRemindersClick: () -> Unit,
+    onNotificationsClick: () -> Unit,
+    onLogoutClick: () -> Unit
+) {
+    TopAppBar(
+        title = { Text("HOME", ...) },
+        actions = { ... },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = PRIMARY_BLUE
+        )
+    )
+}
+```
+And in HomeScreen:
+
+```kotlin
+Scaffold(
+    topBar = {
+        HomeTopBar(
+            onAnalyticsClick = onAnalyticsClick,
+            onRemindersClick = onRemindersClick,
+            onNotificationsClick = onNotificationsClick,
+            onLogoutClick = onLogoutClick
+        )
+    }
+) { paddingValues -> ... }
+```
+
+#### Effect: 
+- Tab changes and scrolling only recompute the body, not the TopBar.
+
+- Fewer recompositions on the main thread → fewer janky frames and lower CPU.
+
+### 1.4. Optimized tab selector with memoized click handler
+
+Goal: avoid recreating lambdas and doing unnecessary work for every recomposition.
+
+We moved the tab selector into TabSelectorCard and added a remember for the CTA button:
+
+```kotlin
+@Composable
+private fun TabSelectorCard(
+    selectedTab: Int,
+    onTabSelected: (Int) -> Unit,
+    onOrdersClick: () -> Unit,
+    onPrescriptionsClick: () -> Unit,
+    onInvoicesClick: () -> Unit
+) {
+    ...
+    TabRow(...) {
+        TABS.forEachIndexed { index, title ->
+            Tab(
+                selected = selectedTab == index,
+                onClick = { onTabSelected(index) },
+                text = { Text(title, ...) },
+                icon = { Icon(TAB_ICONS[index], contentDescription = null) }
+            )
+        }
+    }
+
+    Spacer(Modifier.height(12.dp))
+
+    // OPTIMIZATION 8: Memoize button click handler
+    val buttonClickHandler = remember(selectedTab) {
+        when (selectedTab) {
+            0 -> onOrdersClick
+            1 -> onPrescriptionsClick
+            2 -> onInvoicesClick
+            else -> onOrdersClick
+        }
+    }
+
+    Button(
+        onClick = buttonClickHandler,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp),
+        ...
+    ) {
+        Icon(imageVector = TAB_ICONS[selectedTab], ...)
+        Text(
+            text = when (selectedTab) {
+                0 -> "Ver pedidos"
+                1 -> "Ver prescripciones"
+                2 -> "Ver facturas"
+                else -> "Ver"
+            },
+            ...
+        )
+    }
+}
+```
+
+#### Effect:
+* buttonClickHandler is recomputed only when selectedTab changes, not on every frame.
+
+* Fewer lambda allocations and less branching work in the UI thread.
+
+* Directly contributes to the drop from 45 → 8 janky frames in the navigation scenario.
+
+
+###1.5. Reduced overdraw and cleaner layout hierarchy
+
+We also:
+
+* Centralized the background color on the Column (BACKGROUND_GRAY) instead of layering multiple overlapping backgrounds.
+
+* Standardized Card colors (CARD_BLUE_1, CARD_BLUE_2) and reused them efficiently in FunctionalityCard.
+
+Effect:
+
+* GPU overdraw decreased from 4.0× → 1.5× in the Home screen.
+
+Fewer pixels redrawn per frame → smoother scrolling and lower GPU/power usage 
 # Implemented new views
 
 # Implemented Functionalities
