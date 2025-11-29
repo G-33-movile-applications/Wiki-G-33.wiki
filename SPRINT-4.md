@@ -253,7 +253,8 @@ The three views implemented are:
 
 1. Reminder View  
 2. Bill Generation View
-3. 
+3. Smart Notifications View
+4. Autofill View
 
 Each view has been developed natively in Kotlin and also recreated in Flutter to ensure functional parity across platforms.
 
@@ -532,6 +533,19 @@ Enhances the user interface by reducing typing effort:
 - Autofills common user data such as addresses, personal details, and frequently entered fields.
 - Applies context-sensitive suggestions (e.g., frequently used medical terms).
 - Minimizes user friction during registration, delivery setup, and form completion.
+
+## 4. Smart Notifications System
+
+Optimizes medication reminder delivery by learning from user interaction patterns:
+
+- **Adaptive Scheduling**: Uses Bayesian probability calculations to determine the optimal time slot for each notification based on historical user behavior (when users are most likely to open reminders).
+- **Pattern Recognition**: Analyzes day-of-week variations to adapt to different daily routines (e.g., different schedules for weekdays vs. weekends).
+- **Event Tracking**: Records user interactions (opened, ignored, dismissed) with notifications to continuously refine the prediction model.
+- **Offline Learning**: All probability calculations and event recording work completely offline, with data persisted locally in Hive for long-term pattern analysis.
+- **Intelligent Filtering**: Automatically avoids sending notifications during low-probability time slots (<10%) and penalizes nighttime hours (23:00-07:00) to prevent disruptions.
+- **User Preferences**: Allows users to enable/disable the smart system and reset their learning history as needed.
+- **Minimizes Notification Fatigue**: By sending reminders at times when users are statistically most likely to respond, the system reduces ignored notifications and improves medication adherence rates.
+
 
 ---
 
