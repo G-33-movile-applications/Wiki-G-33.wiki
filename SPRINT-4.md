@@ -1067,7 +1067,7 @@ void main() async {
 
 ## Local Storage
 
-For notification-related flows (medication reminders), we use **local storage** at two levels:
+For notification-related flows (medication reminders), in Kotlin we use **local storage** at two levels:
 
 1. **Firestore local persistence**:
    Firestore caches documents on the device, so the list of reminders is available even without connectivity.
@@ -1261,7 +1261,7 @@ This pattern ensures a responsive UX: users see instant feedback for all operati
 ---
 ## Multithreading
 
-We explicitly use **coroutines and dispatchers** to separate UI work from I/O work:
+We explicitly use in Kotlin **coroutines and dispatchers** to separate UI work from I/O work:
 
 * All Firestore reads/writes run on `Dispatchers.IO` inside `viewModelScope`.
 * Compose UI observes state via `State<RemindersUiState>` and is never blocked by network or disk operations.
@@ -1535,7 +1535,7 @@ This design matches the **micro-optimization** requirement: heavy operations nev
 ---
 ## Caching
 
-Caching is implemented in multiple layers:
+Kotlin caching is implemented in multiple layers:
 
 1. **Firestore cache** (disk + memory)
    Once reminders are fetched, Firestore keeps them locally, so repeated calls to `getReminders()` are cheap and often served from cache.
