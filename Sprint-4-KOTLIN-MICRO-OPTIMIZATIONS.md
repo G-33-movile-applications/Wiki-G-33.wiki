@@ -86,11 +86,11 @@
 <body>
 
 This is <strong>only Case Scenario </strong>, and it includes:</p>
-<p>✔ Deep metric comparison (before vs after)<br>
-✔ Technical interpretation of results<br>
-✔ Navigation-wide impact (initialization + scrolling + tab switching)<br>
-✔ Code-level comparison (before vs after) with explanations<br>
-✔ Why each optimization reduces CPU, memory, recompositions, and overdraw</p>
+<p>- Deep metric comparison (before vs after)<br>
+- Technical interpretation of results<br>
+- Navigation-wide impact (initialization + scrolling + tab switching)<br>
+- Code-level comparison (before vs after) with explanations<br>
+- Why each optimization reduces CPU, memory, recompositions, and overdraw</p>
 <hr>
 <h1><strong>Case Scenario 1 –Detailed Before/After Comparison</strong></h1>
 <h3><strong>Home Tab Initialization, Navigation Flow, and Scrolling Performance</strong></h3>
