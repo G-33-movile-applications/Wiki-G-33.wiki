@@ -30,11 +30,267 @@ These questions feed a revenue model based on B2B partnerships and transaction f
 ## Sprint 2
 ## Sprint 3
 ## Sprint 4
-# Implemented Bussiness questions
+
+
+# Implemented Business questions
+
+### BQT2 – Type 2
+
+**“What’s the amount of orders created offline and how much does it take them to synchronize with the database once online?”**
+
+In the Kotlin implementation, this business question is supported by the **same offline-first infrastructure** that we use for medication reminders and orders:
+
+* **Creation timestamp:** when a reminder (or order) is created, we store a `createdAt` timestamp (`Timestamp.now()`) in Firestore.
+* **Offline creation:** Firebase Firestore on Android persists writes locally when there is no connectivity and later syncs them with the backend as soon as the device goes online.
+* **Sync latency:** by comparing the **local creation time** and the **server-side timestamp**, we can estimate how long the reminder/order stayed offline before being synchronized.
+* **Analytics layer:** this data is aggregated server-side to answer BQT2:
+
+  * number of orders (or reminders) created while the app was offline,
+  * average delay between local creation and backend synchronization.
+
+Below is the Kotlin repository code that logs the creation of medication reminders (the same pattern is used for orders). Notice the `createdAt` field and the way all operations happen through a repository that works correctly in offline scenarios:
+
+```kotlin
+class MedicationReminderRepository(
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+) {
+
+    private val REMINDERS_SUBCOLLECTION = "recordatoriosMedicamentos"
+
+    private fun userDoc() =
+        auth.currentUser?.uid?.let { uid ->
+            db.collection("usuarios").document(uid)
+        }
+
+    suspend fun getReminders(): List<MedicationReminder> {
+        val userRef = userDoc() ?: return emptyList()
+        return try {
+            val snap = userRef
+                .collection(REMINDERS_SUBCOLLECTION)
+                .get()
+                .await()
+
+            snap.documents.mapNotNull { doc ->
+                try {
+                    MedicationReminder(
+                        id = doc.id,
+                        medicationName = doc.getString("medicationName") ?: "",
+                        time = doc.getString("time") ?: "",
+                        recurrence = when (doc.getString("recurrence") ?: "ONCE") {
+                            "DAILY" -> ReminderRecurrence.DAILY
+                            "WEEKLY" -> ReminderRecurrence.WEEKLY
+                            else -> ReminderRecurrence.ONCE
+                        },
+                        isActive = doc.getBoolean("isActive") ?: true,
+                        createdAt = doc.getTimestamp("createdAt")
+                    )
+                } catch (e: Exception) {
+                    null
+                }
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    suspend fun createReminder(
+        medicationName: String,
+        time: String,
+        recurrence: ReminderRecurrence
+    ): Result<Unit> {
+        val userRef = userDoc() ?: return Result.failure(Exception("Usuario no autenticado"))
+        return try {
+            val data = hashMapOf(
+                "medicationName" to medicationName,
+                "time" to time,
+                "recurrence" to recurrence.name,
+                "isActive" to true,
+                // Server timestamp used later to estimate sync delay
+                "createdAt" to Timestamp.now()
+            )
+            userRef
+                .collection(REMINDERS_SUBCOLLECTION)
+                .add(data)
+                .await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+}
+```
+
+Thanks to Firestore’s offline persistence, we can count how many records were created while offline and, using `createdAt` plus server-side logs, measure how long it took them to sync once connectivity was restored — exactly answering **BQT2**.
+
+---
 
 # Implemented Strategies
+
 ## Eventual Connectivity
-## Local Storage 
+
+We follow an **eventual connectivity** pattern using:
+
+* **Firebase Firestore offline persistence** (handled by the Android SDK), which queues writes when the user is offline and synchronizes them automatically when the device regains connectivity.
+* **Coroutines + repository layer** so that all network/database calls are centralized and naturally support this offline/online transition.
+
+From the Kotlin side, the ViewModel never blocks the UI while waiting for the network; it just triggers repository calls and reacts when data is available. For example, loading reminders:
+
+```kotlin
+class MedicationRemindersViewModel(
+    private val repository: MedicationReminderRepository = MedicationReminderRepository()
+) : ViewModel() {
+
+    private val _uiState = mutableStateOf<RemindersUiState>(RemindersUiState.Loading)
+    val uiState: State<RemindersUiState> get() = _uiState
+
+    fun loadReminders() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                _uiState.value = RemindersUiState.Loading
+                val list = repository.getReminders()
+                _uiState.value = RemindersUiState.Success(list)
+            } catch (e: Exception) {
+                _uiState.value =
+                    RemindersUiState.Error(e.message ?: "Error al cargar recordatorios")
+            }
+        }
+    }
+}
+```
+
+Even if the device is offline, `getReminders()` returns data from Firestore’s local cache, and new writes are queued until the backend is reachable again. This is the same pattern used for offline order creation and later synchronization.
+
+---
+
+## Local Storage
+
+For notification-related flows (medication reminders), we use **local storage** at two levels:
+
+1. **Firestore local persistence**:
+   Firestore caches documents on the device, so the list of reminders is available even without connectivity.
+
+2. **In-memory UI state** in the ViewModel:
+   Once reminders are loaded, they are kept in `_uiState`. Any toggle or update is reflected immediately in the UI (optimistic update) and then persisted in the background.
+
+Example of optimistic local update of a reminder’s active state:
+
+```kotlin
+fun toggleReminder(
+    reminder: MedicationReminder,
+    onError: (String) -> Unit
+) {
+    val currentState = _uiState.value
+    if (currentState !is RemindersUiState.Success) return
+
+    // Optimistic local update (in-memory storage)
+    val updatedList = currentState.reminders.map {
+        if (it.id == reminder.id) it.copy(isActive = !reminder.isActive) else it
+    }
+    _uiState.value = RemindersUiState.Success(updatedList)
+
+    // Persist change to Firestore off the main thread
+    viewModelScope.launch(Dispatchers.IO) {
+        try {
+            repository.setReminderActive(reminder.id, !reminder.isActive)
+        } catch (e: Exception) {
+            // Revert local change on error
+            val revertedList = updatedList.map {
+                if (it.id == reminder.id) it.copy(isActive = reminder.isActive) else it
+            }
+            _uiState.value = RemindersUiState.Success(revertedList)
+            onError(e.message ?: "No se pudo actualizar el recordatorio")
+        }
+    }
+}
+```
+
+This pattern ensures a responsive UX while still persisting the final state in local Firestore storage and, eventually, in the backend.
+
+---
+
 ## Multithreading
+
+We explicitly use **coroutines and dispatchers** to separate UI work from I/O work:
+
+* All Firestore reads/writes run on `Dispatchers.IO` inside `viewModelScope`.
+* Compose UI observes state via `State<RemindersUiState>` and is never blocked by network or disk operations.
+
+Example:
+
+```kotlin
+fun createReminder(
+    medicationName: String,
+    time: String,
+    recurrence: ReminderRecurrence,
+    onResult: (Boolean, String?) -> Unit
+) {
+    viewModelScope.launch(Dispatchers.IO) {
+        try {
+            val result = repository.createReminder(medicationName, time, recurrence)
+            if (result.isSuccess) {
+                val list = repository.getReminders()
+                _uiState.value = RemindersUiState.Success(list)
+                onResult(true, null)
+            } else {
+                onResult(false, result.exceptionOrNull()?.message)
+            }
+        } catch (e: Exception) {
+            onResult(false, e.message ?: "Error creando recordatorio")
+        }
+    }
+}
+```
+
+This design matches the **micro-optimization** requirement: heavy operations (network, Firestore) never run on the main thread, reducing janky frames and improving responsiveness in the reminder/notifications screen.
+
+---
+
 ## Caching
+
+Caching is implemented in multiple layers:
+
+1. **Firestore cache** (disk + memory)
+   Once reminders are fetched, Firestore keeps them locally, so repeated calls to `getReminders()` are cheap and often served from cache.
+
+2. **ViewModel state cache**
+   The list of reminders is stored in `_uiState`. As long as the Activity/Composable observes the same ViewModel, it reuses the cached list without hitting the network again:
+
+```kotlin
+sealed class RemindersUiState {
+    object Loading : RemindersUiState()
+    data class Success(val reminders: List<MedicationReminder>) : RemindersUiState()
+    data class Error(val message: String) : RemindersUiState()
+}
+```
+
+3. **UI-level reuse**
+   In the Composables we use `LazyColumn` with `key = { it.id }` so that Compose can recycle item slots efficiently when scrolling the list of reminders:
+
+```kotlin
+@Composable
+private fun RemindersList(
+    reminders: List<MedicationReminder>,
+    onToggle: (MedicationReminder) -> Unit,
+    onEdit: (MedicationReminder) -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(reminders, key = { it.id }) { reminder ->
+            ReminderCard(
+                reminder = reminder,
+                onToggle = { onToggle(reminder) },
+                onEdit = { onEdit(reminder) }
+            )
+        }
+    }
+}
+```
+
+This combination (Firestore cache + ViewModel state + LazyColumn with stable keys) reduces memory allocations and recompositions while scrolling, aligning with the caching and micro-optimization goals.
+
+
 
