@@ -552,6 +552,28 @@ Optimizes medication reminder delivery by learning from user interaction pattern
 
 # Implemented Business questions
 
+Type 1
+Business Question:
+
+Which pharmacy receives the highest number of orders?
+
+Context:
+
+Understanding the distribution of order volume across pharmacies helps evaluate operational workload and demand concentration. High-volume pharmacies may require more staff, inventory adjustments, or optimized logistics.
+
+Objective:
+
+Identify which pharmacies have the largest number of orders and compare demand across locations.
+
+Analytical Approach:
+
+Use the pedido table and join with punto_fisico to associate each order with its pharmacy.
+
+Count total orders per pharmacy.
+
+Rank pharmacies by total number of orders to highlight the busiest locations.
+
+
 ### **Type 2**
 
 **“What’s the amount of orders created offline and how much does it take them to synchronize with the database once online?”**
