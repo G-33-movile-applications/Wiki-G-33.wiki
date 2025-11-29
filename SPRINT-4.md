@@ -811,6 +811,19 @@ Measure adoption and usage ratio of OCR and NFC prescription uploads.
 - Filter prescriptions by metadata indicating `OCR` or `NFC` origin.  
 - Aggregate totals and trends in BigQuery.
 
+**Business Question:**
+At what time of day are our users most receptive to notifications?
+
+**Context:**  
+The "Smart Notifications" feature aims to reduce notification fatigue by sending alerts at optimal times. To validate and improve this feature, we need to understand the existing user behavior regarding notification interactions.
+
+**Objective:**  
+Identify the time slots ("golden hours") with the highest notification open rate to maximize engagement and minimize interruptions.
+
+**Analytical Approach:**  
+- Use the local user_interactions table in the Room database, which is populated by the NfcPrescriptionDao and other DAOs tracking notification events.
+- Analyze the timestamp and result ("OPENED" vs. "DISMISSED") columns for each entry.
+- Aggregate the open rates for different time slots (e.g., 2-hour blocks) to identify which periods have the highest probability of engagement P(t).
 
 ### **Type 4**
 **Business Question:**  
