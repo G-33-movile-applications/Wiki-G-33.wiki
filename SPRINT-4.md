@@ -352,20 +352,188 @@ The view displays:
 ---
 
 # Implemented Functionalities
-## Sprint 2
+---
 
-- PDF reader
-- Dark mode
+# Sprint 2 Functionalities
 
-## Sprint 3
+Sprint 2 focused on establishing the foundational user flows of the application, enabling basic access, profile management, and interaction with distribution points.
 
-- Data saver
-- Settings
+## 1. Login
+Provides users with access to the application using their registered credentials.  
+Features include:
+- Email and password authentication.
+- Error handling for incorrect credentials.
+- Session verification before accessing restricted areas.
 
-## Sprint 4
+## 2. User Registration
+Enables new users to create an account by submitting required personal information.  
+Includes:
+- Validation of email, password, and identification fields.
+- Secure storage of user identity.
+- Automatic initialization of a profile document.
 
-- Autofill
-- Smart Notifications
+## 3. Profile Management
+Allows users to view and edit their personal details.  
+Supports:
+- Updating contact information.
+- Changing profile preferences.
+- Viewing account metadata.
+
+## 4. Authorizations
+Manages the verification of medical authorizations required for access to certain medicines.  
+Functionality includes:
+- Upload, view, and validate authorization documents.
+- Notifying users when an authorization is expiring or invalid.
+
+## 5. Home Delivery Request
+Enables users to request the delivery of medicines to a selected address.  
+Supports:
+- Selecting from saved addresses.
+- Tracking delivery request status.
+- Delivery method selection (standard/prioritized).
+
+## 6. Distribution Points Visualization
+Displays an interactive list or map of distribution points and their statuses.  
+Includes:
+- Up-to-date availability information.
+- Distance calculations based on user location.
+- Search and filter tools (e.g., by zone, availability).
+
+---
+
+## B. Context-Aware Features (All Introduced in Sprint 2)
+
+### 1. Driving Detection
+Enhances safety by suppressing notifications automatically while the user is driving:
+- Motion detection using accelerometer data.
+- Custom sensitivity threshold configuration.
+- Battery-efficient monitoring during normal use.
+
+### 2. Location-Based Services
+Adds advanced geospatial capabilities:
+- GPS integration for precise location reading.
+- Distance-based recommendations for pharmacies.
+- Route optimization for directions.
+- Geofencing to determine delivery eligibility based on location.
+
+---
+
+## C. Smart Features (All Introduced in Sprint 2)
+
+### 1. Automatic Background Sync
+Ensures data remains consistent across devices:
+- Fire-and-forget syncing via WorkManager.
+- Schedules synchronization only when network conditions are good.
+- Battery-optimized retries using exponential backoff.
+- Automatic resolution of data conflicts.
+
+### 2. Offline-First Architecture
+Guarantees usability without internet connection:
+- All critical features remain functional offline.
+- Automatic synchronization when connection is restored.
+- Persistent local caching for forms, orders, and prescriptions.
+- UI indicators for the user's online/offline state.
+
+### 3. Intelligent Caching
+Implements multi-layer data caching for improved performance:
+- Cache invalidation rules to avoid outdated data.
+- LRU eviction for optimal space management.
+- Improves loading speed for catalogs, profiles, and orders.
+
+---
+---
+
+# Sprint 3 Functionalities
+
+Sprint 3 focused on building the operational core of the application, expanding prescription handling, catalog navigation, delivery workflows, and introducing advanced context-aware and smart features.  
+Any features that already existed in Sprint 1 are not repeated here.
+
+---
+
+
+### 1. Authentication System (Expanded)
+Introduces a complete authentication workflow powered by Firebase Auth:
+- Login, registration, and logout.
+- Session persistence with automatic login for up to 7 days.
+- Secure credential handling using DataStore.
+- Handling of token refresh and session integrity.
+
+### 2. Prescription Management
+Comprehensive system to upload, validate, and manage prescriptions through multiple input methods:
+- **Upload via NFC:** Reads prescription data encoded in NFC tags.  
+- **Upload via PDF:** Extracts structured prescription data from PDF documents.  
+- **Upload via Photo (OCR):** Uses text recognition to interpret prescription photos.  
+- **Prescription History:** Allows users to browse, review, and manage all previously uploaded prescriptions.
+
+### 3. Medication Orders
+Complete workflow for creating and tracking medication orders:
+- Add one or more medications to a new order.
+- Review and confirm order details before submission.
+- Offline creation capabilities with automatic sync when the device reconnects.
+- Order history including statuses and timestamps.
+- Delivery method selection.
+- Automatic creation of JSON-format receipts.
+
+### 4. Medication Catalog
+Global searchable catalog of medicines:
+- Search by name, category, or filters.
+- Real-time synchronization with Firestore inventory.
+- Intelligent offline caching for quick access when offline.
+- Efficient loading of catalog images and metadata.
+
+### 5. Pharmacy Services
+Provides tools for interacting with nearby pharmacies:
+- Inventory visualization per pharmacy.
+- GPS-based pharmacy finder showing nearby options.
+- Map view that visualizes pharmacy locations.
+- Distance calculation and route suggestions.
+
+### 6. Delivery System
+Infrastructure for managing how medications are delivered:
+- Support for home delivery, pickup, and priority delivery.
+- Delivery address management with editing and validation.
+- Rules and restrictions based on service availability.
+
+### 7. User Profile (Expanded)
+Adds new profile tools beyond Sprint 2:
+- Viewing detailed order history.
+- Managing personal preferences and saved settings.
+- Offline access to profile information.
+- Automatic profile synchronization.
+
+
+
+# Sprint 4 Functionalities
+
+Sprint 4 focused on expanding user utility by implementing reminders, bill creation, payment workflows, and user-assisted autofill solutions. All features were developed for both the Kotlin and Flutter versions of the app.
+
+---
+
+## 1. Reminder System
+Introduces a full reminder creation and management interface:
+- Users can set medication reminders based on time and schedule.
+- Supports daily reminders, specific-day reminders, and one-time reminders.
+- Background scheduling triggers notifications even when the app is closed.
+- Management interface to edit, disable, or delete reminders.
+- Kotlin uses WorkManager/AlarmManager; Flutter uses local notification scheduling.
+
+## 2. Bill Generation and Payment
+Implements a complete billing workflow integrated with medication orders:
+- Allows users to generate a bill for any order derived from a prescription.
+- Gathers all medication quantities, unit prices, and totals.
+- Supports multiple payment methods (card, cash, transfer, etc.).
+- Creates and stores a structured bill document inside Firestore (`facturas`).
+- Displays a detailed bill summary including order ID, prices, pharmacy details, and timestamp.
+- Ensures consistent behavior across Kotlin and Flutter implementations.
+
+## 3. Autofill of Text
+Enhances the user interface by reducing typing effort:
+- Uses device-level text prediction and cached user input patterns.
+- Autofills common user data such as addresses, personal details, and frequently entered fields.
+- Applies context-sensitive suggestions (e.g., frequently used medical terms).
+- Minimizes user friction during registration, delivery setup, and form completion.
+
+---
 
 
 # Implemented Business questions
