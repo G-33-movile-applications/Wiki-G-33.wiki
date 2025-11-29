@@ -641,6 +641,69 @@ class MedicationReminderRepository(
 
 Thanks to Firestore’s offline persistence, we can count how many records were created while offline and, using `createdAt` plus server-side logs, measure how long it took them to sync once connectivity was restored — exactly answering **BQT2**.
 
+In the case of the Flutter side using the same offline‑first and eventual‑connectivity infrastructure used across MyMeds for prescriptions, orders, and reminders.
+
+## How BQ2 Is Solved in Flutter
+
+### 1. Tracking Offline Creation
+Whenever an order is created in Flutter, the system records:
+- **createdAtLocal**: The local creation timestamp (DateTime.now())
+- **wasCreatedOffline**: A boolean that indicates whether the device had no connectivity at the moment of creation
+- **syncStatus**: pending, synced, failed
+
+These values are stored in:
+- **Hive (local NoSQL store)**
+- **SQLite (local relational DB for analytics)**
+- **Firestore (after synchronization)**
+
+### 2. Eventual Connectivity Sync
+When the device comes back online:
+- The **OrdersSyncService** reads all cached orders whose syncStatus is *pending*
+- Each order is pushed to Firestore
+- Once the push succeeds, we also write:
+  - **firstSyncedAt** (backend timestamp)
+  - Update status to *synced*
+
+At this point, we can compute:
+**syncDelay = firstSyncedAt - createdAtLocal**
+
+### 3. Analytics Layer
+The Flutter side contributes two datasets to Business Question Type 2:
+
+#### A. Count of Offline Orders
+We can compute:
+- Total orders created
+- Orders where wasCreatedOffline == true
+- Percentage = offlineOrders / totalOrders
+
+#### B. Sync Delay (Average Time to Sync)
+For each offline-created order:
+- Compute `(firstSyncedAt - createdAtLocal)`
+- Store aggregated metrics inside SQLite for fast analytics
+- Expose these metrics to the **Statistics Screen** accessible from the home navbar
+
+### 4. Integration With the Statistics Screen
+The statistics tab in the Flutter UI displays:
+- Number of offline-created orders
+- Percentage of total orders
+- Average delay before synchronization
+
+This allows examiners to test the feature by:
+1. Turning off Wi-Fi/data
+2. Creating several orders
+3. Reconnecting
+4. Watching the dashboard update automatically
+
+### 5. Relation to Kotlin Implementation
+The Kotlin code from our teammate follows the same logic, but the Flutter implementation explicitly tracks offline creation at the domain layer and persists analytics in:
+- Hive
+- SQLite relational DB
+- Firestore (for cross-device sync)
+
+The principle is the same:
+- A record is created locally
+- Firestore syncs later
+- Comparing timestamps reveals how long it remained offline
 ---
 ### **Type 3**
 **Business Question:**  
