@@ -1,3 +1,5 @@
+## [Kotlin Home navigation micro optimizations](https://github.com/G-33-movile-applications/Wiki-G-33/wiki/Sprint-4-KOTLIN-MICRO-OPTIMIZATIONS)
+
 # Value proposition
 
 MyMeds is a mobile pharmacy companion that connects patients with nearby drugstores and simplifies the full medication journey: from uploading a prescription, to comparing offers, to tracking the order until delivery. The core value proposition is “reduce friction and uncertainty in buying medication” for both patients and pharmacies.
