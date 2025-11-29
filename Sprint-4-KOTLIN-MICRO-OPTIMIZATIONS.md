@@ -513,7 +513,7 @@ private fun HomeTopBar(...) {
 #### 1.1. Global Performance (Full Navigation Flow)
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Metric | Before Optimization | After Optimization | Improvement | Explanation|
 |-- | -- | -- | -- | --|
 |App initialization time | 2.5s | 0.8s | 68% faster | Heavy recomposition removed; constants reused; smaller composition tree|
@@ -524,7 +524,6 @@ private fun HomeTopBar(...) {
 |GPU overdraw ratio | 4.0× | 1.5× | 62% reduction | Simplified layout structure|
 |Recompositions per scroll | 120 | 36 | 70% reduction | Composable extraction + memoization|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -533,7 +532,7 @@ private fun HomeTopBar(...) {
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Component | Before | After | Impact|
 |-- | -- | -- | --|
 |HomeScreen | Entire UI defined inside one huge composable | UI split into 4 sub-composables | Smaller recomposition scope|
@@ -543,7 +542,6 @@ private fun HomeTopBar(...) {
 |Color creation | Created inside composables | Predefined as constants | Avoids object allocations|
 |Tabs list | Created on every recomposition | Predefined once | Avoids list creation overhead|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -551,7 +549,7 @@ private fun HomeTopBar(...) {
 #### 3.1. State + Recomposition Behavior
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Area | Before | After | Benefit|
 |-- | -- | -- | --|
 |Tab selection | Causes full HomeScreen recomposition | Only recomposes TabSelectorCard() | 70% fewer recompositions|
@@ -560,7 +558,6 @@ private fun HomeTopBar(...) {
 |Icon definitions | Created inline | Stable constants | Improves Compose diffing|
 |Colors | New Color object each render | Single shared color constants | GC load reduced|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -568,7 +565,7 @@ private fun HomeTopBar(...) {
 #### 4.1. Memory Impact
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Source of Memory Use | Before | After | Explanation |
 |-- | -- | -- | --|
 |Tab list allocations | New List per recomposition | Single constant TABS | Removes dozens of allocations per second|
@@ -576,14 +573,13 @@ private fun HomeTopBar(...) {
 |UI tree size | Large monolithic tree | Decomposed into 4 stable nodes | Compose diffing becomes cheaper|
 |Click lambdas | Recreated constantly | Memoized handlers | Less heap churn|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
 #### 4.2. CPU Impact
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |CPU Cost Driver | Before | After | Improvement Reason|
 |-- | -- | -- | --|
 |TopBar rendering | Full recomposition | Zero recomposition | Moved to standalone composable|
@@ -592,7 +588,6 @@ private fun HomeTopBar(...) {
 |Scroll handling | Recompute all children | Only recomposes visible items | Major reduction in main-thread work|
 |Column composition | All children recalculated | Children isolated | 57% CPU reduction|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -601,7 +596,7 @@ private fun HomeTopBar(...) {
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Interaction | Before | After | Benefit|
 |-- | -- | -- | --|
 |Home → Orders | Noticeable delay (~200ms) | Immediate (<50ms) | Less UI thread load|
@@ -610,7 +605,7 @@ private fun HomeTopBar(...) {
 |Scroll from top to bottom | 45 janky frames | 8 janky frames | UI is now stable @ ~60FPS|
 |Fast scroll up/down | Stuttering | Smooth | Reduced frame time & recomposition|
 
-</body></html><!--EndFragment-->
+
 </body>
 </html>
 
@@ -618,41 +613,41 @@ private fun HomeTopBar(...) {
 #### 6.1. Constants and Configuration
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Element | Before | After | Benefit|
 |-- | -- | -- | --|
 |Tabs list | Inside HomeScreen | At file root | Zero reallocations|
 |Icons list | Inside TabRow logic | One-time constant | Faster rendering|
 |Colors | Inline Color() constructions | Predefined constants | Reduced GPU + memory cost|
 
-</body></html><!--EndFragment-->
+
 </body>
 </html>
 
 #### 6.2. Top Bar
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Feature | Before | After|
 |-- | -- | --|
 |Placement | Inline inside HomeScreen | Extracted into HomeTopBar()|
 |Recomposition | Always | Never (unless parameters change)|
 |Performance | High CPU during tab switching | No CPU usage during switching|
 
-</body></html><!--EndFragment-->
+
 </body>
 </html>
 #### 6.3. Tab Selector
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Feature | Before | After|
 |-- | -- | --|
 |TabRow | Rebuilt with dynamic lists | Uses constant TABS + stable icons|
 |CTA button | when() evaluated inline | Memoized handler with remember()|
 |Recomposition | Full-screen | Only TabSelectorCard|
 
-</body></html><!--EndFragment-->
+
 </body>
 </html>
 
@@ -660,28 +655,25 @@ private fun HomeTopBar(...) {
 #### 6.4. Functionality Cards
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
 |Aspect | Before | After|
 |-- | -- | --|
 |Structure | Inline blocks | Extracted FunctionalityCard()|
 |Recomposition | All cards recomposed when state changed | Only cards that depend on changed state|
 |Rendering cost | Higher | Significantly lower|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
 ### 7. GPU Overdraw Comparison
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Layer | Before | After | Explanation|
 |-- | -- | -- | --|
 |Background | Multiple nested backgrounds | Single parent background | 1 layer removed|
 |Card backgrounds | TopBar + Card + Column | Reduced redundant backgrounds | Less fill work|
 |Overdraw result | 4.0× | 1.5× | GPU now draws fewer pixels per frame|
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
@@ -689,7 +681,7 @@ private fun HomeTopBar(...) {
 #### Navigation-Wide Improvements
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+
 |Category | Before | After | Difference|
 |-- | -- | -- | --|
 |UI Responsiveness | Laggy during tabs + scroll | Smooth & immediate | Major UX upgrade|
@@ -699,6 +691,6 @@ private fun HomeTopBar(...) {
 |Recomposition Load | High (120 events) | Low (36 events) | 70% reduction|
 |Initialization Time | 2.5 seconds | 0.8 seconds | 68% faster startup|
 
-</body></html><!--EndFragment-->
+
 </body>
 </html>
