@@ -354,8 +354,18 @@ The view displays:
 # Implemented Functionalities
 ## Sprint 2
 
+- PDF reader
+- Dark mode
+
 ## Sprint 3
+
+- Data saver
+- Settings
+
 ## Sprint 4
+
+- Autofill
+- Smart Notifications
 
 
 # Implemented Business questions
