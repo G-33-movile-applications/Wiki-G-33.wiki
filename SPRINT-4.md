@@ -552,7 +552,7 @@ Optimizes medication reminder delivery by learning from user interaction pattern
 
 # Implemented Business questions
 
-### BQT2 – Type 2
+### **Type 2**
 
 **“What’s the amount of orders created offline and how much does it take them to synchronize with the database once online?”**
 
@@ -642,7 +642,67 @@ class MedicationReminderRepository(
 Thanks to Firestore’s offline persistence, we can count how many records were created while offline and, using `createdAt` plus server-side logs, measure how long it took them to sync once connectivity was restored — exactly answering **BQT2**.
 
 ---
+### **Type 3**
+**Business Question:**  
+How many prescriptions are uploaded using OCR versus NFC?
 
+**Context:**  
+The app allows users to upload prescriptions either through OCR scanning or NFC reading. Understanding which method users prefer helps optimize UX and technical investment.
+
+**Objective:**  
+Measure adoption and usage ratio of OCR and NFC prescription uploads.
+
+**Analytical Approach:**  
+- Use **usuarios/{uid}/prescripciones** to identify prescription entries.  
+- Filter prescriptions by metadata indicating `OCR` or `NFC` origin.  
+- Aggregate totals and trends in BigQuery.
+
+
+### **Type 4**
+**Business Question:**  
+Which pharmacies fail to fulfill prescriptions more often?
+
+**Context:**  
+App reliability depends on pharmacy performance. High failure rates lead to user dissatisfaction and delays.
+
+**Objective:**  
+Identify pharmacies with high failure rates and understand key reasons.
+
+**Analytical Approach:**  
+- Join **prescripciones**, **pedidos**, and **inventario**.  
+- Detect failure patterns and compute failure percentages.  
+- Rank pharmacies by reliability.
+
+
+### **Type 5**
+**Business Question:**  
+How many users choose to walk to each pharmacy?
+
+**Context:**  
+Users can decide to walk to a nearby pharmacy rather than request delivery. Understanding this helps analyze user behavior and proximity preferences.
+
+**Objective:**  
+Quantify how many walk-in selections each pharmacy receives.
+
+**Analytical Approach:**  
+- Use **pedidos** to detect orders labeled as walk-in or pick-up.  
+- Link orders to **puntosFisicos** to count selection per pharmacy.
+
+
+### **Type 5 – Hybrid (Feature + Operational Insight)**
+**Business Question:**  
+How many users choose a pharmacy based on its inventory availability?
+
+**Context:**  
+Users may select pharmacies with better stock levels to avoid fulfillment failures. Understanding this helps optimize recommendations.
+
+**Objective:**  
+Measure the correlation between pharmacy inventory and user selection behavior.
+
+**Analytical Approach:**  
+- Use **inventario** to determine stock levels.  
+- Join with **pedidos** to analyze user selections.  
+- Compare selection rates between high-stock and low-stock pharmacies.
 # Implemented Strategies
 
 ## Eventual Connectivity
