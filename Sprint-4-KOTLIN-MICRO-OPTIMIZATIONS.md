@@ -39,7 +39,7 @@
 <!--StartFragment--><html><head></head><body><h1>Micro-Optimization Analysis and Implementation</h1>
 
 <hr>
-<h2><strong>Case 1: Home Tab Initialization and Scrolling</strong></h2>
+<h2><strong>Case: Home Tab Initialization, Navigation Flow, and Scrolling Performance</strong></h2>
 <h3><strong>Performance Analysis (Before Optimization)</strong></h3>
 <h4>Data from Profiling Tool (Figures 1.x):</h4>
 <p><strong>Figure 1 - Janky Frames</strong>: Shows significant frame drops during app initialization, indicating UI thread blocking.</p>
