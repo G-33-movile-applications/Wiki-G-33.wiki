@@ -81,9 +81,22 @@
 <p><strong>Figure 1.8 - Overdrawing</strong>: Evidence of unnecessary view layer overdraw, particularly in card components.</p>
 <img width="250" height="547" alt="image" src="https://github.com/user-attachments/assets/59f5896e-6cf6-426b-b91b-9b3653937e1f" />
 
-
 <html>
 <body>
+
+## AFTER MICRO OPTIMIZATIONS 
+
+![cf648644-dc1b-4fee-ba53-4490108b159d](https://github.com/user-attachments/assets/21d588f9-51b4-4951-91fe-6b6f037920be)
+
+![19868649-1e3b-41c9-b54d-4807c4493b5a](https://github.com/user-attachments/assets/e265d0eb-f3d6-4f0d-9eec-ee4809ab614e)
+![14bf2d91-3021-4da8-848c-3a4e36b550c3](https://github.com/user-attachments/assets/aa1a5ee4-9442-43f6-9436-41ec8a0b78b6)
+![a92aeb99-d7f9-45b6-9d75-35818b0bd1f5](https://github.com/user-attachments/assets/d15436ab-3e90-43c6-84ed-e9e436b58aca)
+![2f4f53b3-cb10-42ef-96fe-4cb828f08252](https://github.com/user-attachments/assets/1b19affb-bbc3-421a-8f97-6e6a43f39c18)
+![aa8c3a85-40bd-4585-bc81-eed2eb75fbd0](https://github.com/user-attachments/assets/d5529d85-c4db-410c-9921-4c708df2ab79)
+![580c4169-3606-4750-bd39-9ee454fa9802](https://github.com/user-attachments/assets/abc77961-ded8-485f-9133-7e983daeb6ec)
+![9d122cd3-0271-4fa3-a854-4a0b5b264806](https://github.com/user-attachments/assets/391fbf9b-c370-4236-bdb7-01bdf4476b3b)
+![504ef8d0-2d9f-41db-8d6f-6ebb76d0fda3](https://github.com/user-attachments/assets/ee15cd67-5392-49c6-825a-94e1404489bb)
+![a1cb4e48-271b-4405-8aa8-61b8d4c982d2](https://github.com/user-attachments/assets/ff2fc22b-c9b4-4cd2-baaf-f8c8c172d6fa)
 
 This is <strong>only Case Scenario </strong>, and it includes:</p>
 <p>- Deep metric comparison (before vs after)<br>
